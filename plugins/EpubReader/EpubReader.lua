@@ -1,7 +1,7 @@
 plugin.define({
     id = "example.epub_reader",
     name = "EPUB Reader",
-    version = "2.2.0",
+    version = "2.3.0",
     api_min = 19,
 })
 
@@ -29,13 +29,15 @@ local T = {
         ["Refresh library"] = "Bibliothek aktualisieren",
         ["Section %d"] = "Abschnitt %d",
         ["EPUB Reader"] = "EPUB-Leser",
-        ["Failed to read container.xml"] = "container.xml konnte nicht gelesen werden",
         ["No OPF in container.xml"] = "Kein OPF in container.xml",
-        ["Failed to read OPF"] = "OPF konnte nicht gelesen werden",
         ["Missing manifest item"] = "Manifest-Eintrag fehlt",
         ["Failed to read chapter"] = "Kapitel konnte nicht gelesen werden",
         ["Failed to parse chapter"] = "Kapitel konnte nicht verarbeitet werden",
         ["unavailable"] = "nicht verfügbar",
+        ["This book is too large to open"] = "Dieses Buch ist zu groß zum Öffnen",
+        ["This book is damaged or not a valid EPUB"] = "Dieses Buch ist beschädigt oder keine gültige EPUB-Datei",
+        ["This book is protected (DRM) and cannot be opened"] = "Dieses Buch ist geschützt (DRM) und kann nicht geöffnet werden",
+        ["Could not open this book"] = "Dieses Buch konnte nicht geöffnet werden",
     },
     es = {
         ["Chapters"] = "Capítulos",
@@ -57,13 +59,15 @@ local T = {
         ["Refresh library"] = "Refrescar biblioteca",
         ["Section %d"] = "Sección %d",
         ["EPUB Reader"] = "Lector EPUB",
-        ["Failed to read container.xml"] = "No se pudo leer container.xml",
         ["No OPF in container.xml"] = "No hay OPF en container.xml",
-        ["Failed to read OPF"] = "No se pudo leer el OPF",
         ["Missing manifest item"] = "Falta un elemento del manifiesto",
         ["Failed to read chapter"] = "No se pudo leer el capítulo",
         ["Failed to parse chapter"] = "No se pudo procesar el capítulo",
         ["unavailable"] = "no disponible",
+        ["This book is too large to open"] = "Este libro es demasiado grande para abrirlo",
+        ["This book is damaged or not a valid EPUB"] = "Este libro está dañado o no es un EPUB válido",
+        ["This book is protected (DRM) and cannot be opened"] = "Este libro está protegido (DRM) y no se puede abrir",
+        ["Could not open this book"] = "No se pudo abrir este libro",
     },
     fi = {
         ["Chapters"] = "Luvut",
@@ -85,13 +89,15 @@ local T = {
         ["Refresh library"] = "Päivitä kirjasto",
         ["Section %d"] = "Osa %d",
         ["EPUB Reader"] = "EPUB-lukija",
-        ["Failed to read container.xml"] = "container.xml-tiedoston luku epäonnistui",
         ["No OPF in container.xml"] = "container.xml:ssä ei ole OPF-tiedostoa",
-        ["Failed to read OPF"] = "OPF-tiedoston luku epäonnistui",
         ["Missing manifest item"] = "Manifestin kohde puuttuu",
         ["Failed to read chapter"] = "Luvun lukeminen epäonnistui",
         ["Failed to parse chapter"] = "Luvun jäsentäminen epäonnistui",
         ["unavailable"] = "ei saatavilla",
+        ["This book is too large to open"] = "Tämä kirja on liian suuri avattavaksi",
+        ["This book is damaged or not a valid EPUB"] = "Tämä kirja on vioittunut tai ei ole kelvollinen EPUB",
+        ["This book is protected (DRM) and cannot be opened"] = "Tämä kirja on suojattu (DRM), eikä sitä voi avata",
+        ["Could not open this book"] = "Kirjaa ei voitu avata",
     },
     fr = {
         ["Chapters"] = "Chapitres",
@@ -113,13 +119,15 @@ local T = {
         ["Refresh library"] = "Actualiser la bibliothèque",
         ["Section %d"] = "Section %d",
         ["EPUB Reader"] = "Lecteur EPUB",
-        ["Failed to read container.xml"] = "Échec de lecture de container.xml",
         ["No OPF in container.xml"] = "Pas d'OPF dans container.xml",
-        ["Failed to read OPF"] = "Échec de lecture de l'OPF",
         ["Missing manifest item"] = "Élément du manifeste manquant",
         ["Failed to read chapter"] = "Échec de lecture du chapitre",
         ["Failed to parse chapter"] = "Échec d'analyse du chapitre",
         ["unavailable"] = "indisponible",
+        ["This book is too large to open"] = "Ce livre est trop volumineux pour être ouvert",
+        ["This book is damaged or not a valid EPUB"] = "Ce livre est endommagé ou n'est pas un EPUB valide",
+        ["This book is protected (DRM) and cannot be opened"] = "Ce livre est protégé (DRM) et ne peut pas être ouvert",
+        ["Could not open this book"] = "Impossible d'ouvrir ce livre",
     },
     it = {
         ["Chapters"] = "Capitoli",
@@ -141,13 +149,15 @@ local T = {
         ["Refresh library"] = "Aggiorna libreria",
         ["Section %d"] = "Sezione %d",
         ["EPUB Reader"] = "Lettore EPUB",
-        ["Failed to read container.xml"] = "Lettura di container.xml non riuscita",
         ["No OPF in container.xml"] = "Nessun OPF in container.xml",
-        ["Failed to read OPF"] = "Lettura dell'OPF non riuscita",
         ["Missing manifest item"] = "Elemento del manifest mancante",
         ["Failed to read chapter"] = "Lettura del capitolo non riuscita",
         ["Failed to parse chapter"] = "Analisi del capitolo non riuscita",
         ["unavailable"] = "non disponibile",
+        ["This book is too large to open"] = "Questo libro è troppo grande per essere aperto",
+        ["This book is damaged or not a valid EPUB"] = "Questo libro è danneggiato o non è un EPUB valido",
+        ["This book is protected (DRM) and cannot be opened"] = "Questo libro è protetto (DRM) e non può essere aperto",
+        ["Could not open this book"] = "Impossibile aprire questo libro",
     },
     ja = {
         ["Chapters"] = "章",
@@ -169,13 +179,15 @@ local T = {
         ["Refresh library"] = "ライブラリを更新",
         ["Section %d"] = "セクション %d",
         ["EPUB Reader"] = "EPUB リーダー",
-        ["Failed to read container.xml"] = "container.xml を読み込めませんでした",
         ["No OPF in container.xml"] = "container.xml に OPF がありません",
-        ["Failed to read OPF"] = "OPF を読み込めませんでした",
         ["Missing manifest item"] = "マニフェスト項目がありません",
         ["Failed to read chapter"] = "章を読み込めませんでした",
         ["Failed to parse chapter"] = "章を解析できませんでした",
         ["unavailable"] = "利用できません",
+        ["This book is too large to open"] = "この本は大きすぎて開けません",
+        ["This book is damaged or not a valid EPUB"] = "この本は破損しているか、有効な EPUB ではありません",
+        ["This book is protected (DRM) and cannot be opened"] = "この本は保護(DRM)されているため開けません",
+        ["Could not open this book"] = "この本を開けませんでした",
     },
     nl = {
         ["Chapters"] = "Hoofdstukken",
@@ -197,13 +209,15 @@ local T = {
         ["Refresh library"] = "Bibliotheek vernieuwen",
         ["Section %d"] = "Sectie %d",
         ["EPUB Reader"] = "EPUB-lezer",
-        ["Failed to read container.xml"] = "container.xml lezen mislukt",
         ["No OPF in container.xml"] = "Geen OPF in container.xml",
-        ["Failed to read OPF"] = "OPF lezen mislukt",
         ["Missing manifest item"] = "Manifestitem ontbreekt",
         ["Failed to read chapter"] = "Hoofdstuk lezen mislukt",
         ["Failed to parse chapter"] = "Hoofdstuk verwerken mislukt",
         ["unavailable"] = "niet beschikbaar",
+        ["This book is too large to open"] = "Dit boek is te groot om te openen",
+        ["This book is damaged or not a valid EPUB"] = "Dit boek is beschadigd of geen geldige EPUB",
+        ["This book is protected (DRM) and cannot be opened"] = "Dit boek is beveiligd (DRM) en kan niet worden geopend",
+        ["Could not open this book"] = "Dit boek kon niet worden geopend",
     },
     pt = {
         ["Chapters"] = "Capítulos",
@@ -225,13 +239,15 @@ local T = {
         ["Refresh library"] = "Atualizar biblioteca",
         ["Section %d"] = "Seção %d",
         ["EPUB Reader"] = "Leitor de EPUB",
-        ["Failed to read container.xml"] = "Falha ao ler container.xml",
         ["No OPF in container.xml"] = "Sem OPF em container.xml",
-        ["Failed to read OPF"] = "Falha ao ler o OPF",
         ["Missing manifest item"] = "Item do manifesto ausente",
         ["Failed to read chapter"] = "Falha ao ler o capítulo",
         ["Failed to parse chapter"] = "Falha ao analisar o capítulo",
         ["unavailable"] = "indisponível",
+        ["This book is too large to open"] = "Este livro é grande demais para abrir",
+        ["This book is damaged or not a valid EPUB"] = "Este livro está danificado ou não é um EPUB válido",
+        ["This book is protected (DRM) and cannot be opened"] = "Este livro é protegido (DRM) e não pode ser aberto",
+        ["Could not open this book"] = "Não foi possível abrir este livro",
     },
     ru = {
         ["Chapters"] = "Главы",
@@ -253,13 +269,15 @@ local T = {
         ["Refresh library"] = "Обновить библиотеку",
         ["Section %d"] = "Раздел %d",
         ["EPUB Reader"] = "Читалка EPUB",
-        ["Failed to read container.xml"] = "Не удалось прочитать container.xml",
         ["No OPF in container.xml"] = "В container.xml нет OPF",
-        ["Failed to read OPF"] = "Не удалось прочитать OPF",
         ["Missing manifest item"] = "Отсутствует элемент манифеста",
         ["Failed to read chapter"] = "Не удалось прочитать главу",
         ["Failed to parse chapter"] = "Не удалось разобрать главу",
         ["unavailable"] = "недоступно",
+        ["This book is too large to open"] = "Эта книга слишком большая, чтобы её открыть",
+        ["This book is damaged or not a valid EPUB"] = "Эта книга повреждена или не является корректным EPUB",
+        ["This book is protected (DRM) and cannot be opened"] = "Эта книга защищена (DRM) и не может быть открыта",
+        ["Could not open this book"] = "Не удалось открыть эту книгу",
     },
     uk = {
         ["Chapters"] = "Розділи",
@@ -281,13 +299,15 @@ local T = {
         ["Refresh library"] = "Оновити бібліотеку",
         ["Section %d"] = "Розділ %d",
         ["EPUB Reader"] = "Читалка EPUB",
-        ["Failed to read container.xml"] = "Не вдалося прочитати container.xml",
         ["No OPF in container.xml"] = "У container.xml немає OPF",
-        ["Failed to read OPF"] = "Не вдалося прочитати OPF",
         ["Missing manifest item"] = "Відсутній елемент маніфесту",
         ["Failed to read chapter"] = "Не вдалося прочитати розділ",
         ["Failed to parse chapter"] = "Не вдалося розібрати розділ",
         ["unavailable"] = "недоступно",
+        ["This book is too large to open"] = "Ця книга завелика, щоб її відкрити",
+        ["This book is damaged or not a valid EPUB"] = "Ця книга пошкоджена або не є коректним EPUB",
+        ["This book is protected (DRM) and cannot be opened"] = "Ця книга захищена (DRM) і не може бути відкрита",
+        ["Could not open this book"] = "Не вдалося відкрити цю книгу",
     },
     vi = {
         ["Chapters"] = "Chương",
@@ -309,13 +329,15 @@ local T = {
         ["Refresh library"] = "Làm mới thư viện",
         ["Section %d"] = "Phần %d",
         ["EPUB Reader"] = "Trình đọc EPUB",
-        ["Failed to read container.xml"] = "Không đọc được container.xml",
         ["No OPF in container.xml"] = "container.xml không có OPF",
-        ["Failed to read OPF"] = "Không đọc được OPF",
         ["Missing manifest item"] = "Thiếu mục trong manifest",
         ["Failed to read chapter"] = "Không đọc được chương",
         ["Failed to parse chapter"] = "Không phân tích được chương",
         ["unavailable"] = "không khả dụng",
+        ["This book is too large to open"] = "Sách này quá lớn để mở",
+        ["This book is damaged or not a valid EPUB"] = "Sách này bị hỏng hoặc không phải EPUB hợp lệ",
+        ["This book is protected (DRM) and cannot be opened"] = "Sách này được bảo vệ (DRM) nên không thể mở",
+        ["Could not open this book"] = "Không mở được sách này",
     },
     zh_CN = {
         ["Chapters"] = "章节",
@@ -337,13 +359,15 @@ local T = {
         ["Refresh library"] = "刷新书库",
         ["Section %d"] = "第 %d 节",
         ["EPUB Reader"] = "EPUB 阅读器",
-        ["Failed to read container.xml"] = "无法读取 container.xml",
         ["No OPF in container.xml"] = "container.xml 中没有 OPF",
-        ["Failed to read OPF"] = "无法读取 OPF",
         ["Missing manifest item"] = "缺少清单项",
         ["Failed to read chapter"] = "无法读取章节",
         ["Failed to parse chapter"] = "无法解析章节",
         ["unavailable"] = "不可用",
+        ["This book is too large to open"] = "这本书太大,无法打开",
+        ["This book is damaged or not a valid EPUB"] = "这本书已损坏或不是有效的 EPUB",
+        ["This book is protected (DRM) and cannot be opened"] = "这本书受保护(DRM),无法打开",
+        ["Could not open this book"] = "无法打开这本书",
     },
 }
 local function tr(s)
@@ -903,6 +927,9 @@ local function find_opf_path(container_xml)
     end
 end
 
+-- Spine and table of contents are capped to bound memory.
+local MAX_SPINE = 10000
+
 local function parse_opf(opf, book_path)
     local unclosed = {}
     local dc_title, fallback_title, creator
@@ -967,7 +994,7 @@ local function parse_opf(opf, book_path)
         elseif lname == "itemref" then
             local idref = parse_attributes(opf:sub(lt, gt))["idref"]
             if idref and idref ~= "" then
-                if #spine_ids < 500 then
+                if #spine_ids < MAX_SPINE then
                     spine_ids[#spine_ids + 1] = idref
                 elseif not spine_truncated then
                     plugin.show_toast(tr("Spine truncated"))
@@ -996,8 +1023,7 @@ local function parse_opf(opf, book_path)
     }
 end
 
--- The table of contents, flattened in reading order, is capped like the spine.
-local MAX_TOC_ENTRIES = 500
+local MAX_TOC_ENTRIES = MAX_SPINE
 
 -- Adds an entry that points into a spine chapter; links elsewhere are dropped.
 -- frag is the link's #id, "" when it has none.
@@ -1079,41 +1105,84 @@ local function parse_nav_toc(nav, resolve, book)
     end
 end
 
+-- Parsing costs about the same per tag on the player, so these counts keep
+-- one plugin call well under its time limit (about 3000 chapters).
+local MAX_OPF_ITEMS = 6500 -- manifest items plus spine itemrefs
+local MAX_TOC_LINKS = 3000
+
+-- Occurrences of pattern in s, counted without parsing. Patterns allow a
+-- namespace prefix (opf:item) like the parser does.
+local function count_matches(s, pattern)
+    return select(2, s:gsub(pattern, ""))
+end
+
+-- User text for a zip failure reason.
+local function open_error_text(reason)
+    if reason == "entry_too_large" then
+        return tr("This book is too large to open")
+    elseif reason == "corrupt" or reason == "not_found" or reason == "zip64_unsupported"
+        or reason == "unsupported_method" or reason == "crc_mismatch" then
+        return tr("This book is damaged or not a valid EPUB")
+    elseif reason == "encrypted" then
+        return tr("This book is protected (DRM) and cannot be opened")
+    end
+    return tr("Could not open this book")
+end
+
 -- Container and OPF only: title, author, manifest, spine and cover.
 -- quiet skips the error toasts (background cover preparation). Returns
 -- nil and the reason on failure.
 local function read_opf(book_path, quiet)
-    local function fail(message)
+    -- Returns the raw reason (cover retries check it); the toast is readable.
+    local function fail(reason, message)
         if not quiet then
-            plugin.show_toast(message)
+            plugin.show_toast(message or open_error_text(reason))
         end
-        return nil, message
+        return nil, reason
     end
     local container_data, err = plugin.zip_read(book_path, "META-INF/container.xml")
     if not container_data then
-        return fail(err or tr("Failed to read container.xml"))
+        return fail(err)
     end
 
     local opf_path = find_opf_path(container_data)
     if not opf_path then
-        return fail(tr("No OPF in container.xml"))
+        local message = tr("No OPF in container.xml")
+        return fail(message, message)
     end
 
     local opf_bytes, opf_err = plugin.zip_read(book_path, opf_path)
     if not opf_bytes then
-        return fail(opf_err or tr("Failed to read OPF"))
+        return fail(opf_err)
+    end
+    if count_matches(opf_bytes, "<[%w_%.%-]*:?item") > MAX_OPF_ITEMS then
+        return fail("entry_too_large")
     end
 
     local book = parse_opf(opf_bytes, book_path)
     local opf_dir = document_dir(opf_path)
     if opf_dir == nil then
-        return fail(tr("No OPF in container.xml"))
+        local message = tr("No OPF in container.xml")
+        return fail(message, message)
     end
     book.opf_dir = opf_dir
     return book
 end
 
+-- Decode failures worth another try: the decoder or its memory was taken by
+-- the player's own artwork.
+local function is_temporary(err)
+    return err == "busy" or err == "nomem"
+end
+
+-- The last book read, so the chapter list only adds the table of contents.
+local book_memo = { path = nil, book = nil }
+
+-- OPF only: cheap enough for one plugin call even with thousands of chapters.
 local function parse_book(book_path)
+    if book_memo.path == book_path then
+        return book_memo.book
+    end
     local book = read_opf(book_path)
     if not book then
         return nil
@@ -1132,21 +1201,45 @@ local function parse_book(book_path)
     book.titles = titles
     book.toc = {}
     book.spine_of = spine_of
+    book_memo.path, book_memo.book = book_path, book
+    return book
+end
 
-    local function read_toc(item, parse)
+-- The book with its table of contents, which is parsed once. A read that
+-- may work later (or a call cut short) leaves it to be parsed again.
+local function parse_book_toc(book_path)
+    local book = parse_book(book_path)
+    if not book or book.toc_read then
+        return book
+    end
+    book.toc = {}
+    for href in pairs(book.titles) do
+        book.titles[href] = ""
+    end
+    local retry = false
+
+    local function read_toc(item, parse, link_pattern)
         local path = resolved_href(item, book.opf_dir)
-        local data = path and plugin.zip_read(book_path, path)
+        local data, err = nil, nil
+        if path then
+            data, err = plugin.zip_read(book_path, path)
+        end
+        retry = retry or is_temporary(err) or err == "io_error"
+        if data and count_matches(data, link_pattern) > MAX_TOC_LINKS then
+            data = nil -- chapters are listed by number instead
+        end
         local dir = data and document_dir(path)
         if dir then
-            parse(data, new_title_resolver(dir, titles), book)
+            parse(data, new_title_resolver(dir, book.titles), book)
         end
     end
     if book.ncx_item then
-        read_toc(book.ncx_item, parse_ncx_toc)
+        read_toc(book.ncx_item, parse_ncx_toc, "<[%w_%.%-]*:?navPoint")
     end
     if #book.toc == 0 and book.nav_item then
-        read_toc(book.nav_item, parse_nav_toc)
+        read_toc(book.nav_item, parse_nav_toc, "<[%w_%.%-]*:?a[%s>]")
     end
+    book.toc_read = not retry
     return book
 end
 
@@ -1218,11 +1311,6 @@ local jobs, job_running, job_timer = {}, false, nil
 local jobs_held = false -- after a busy decoder, wait for the next tick
 local run_jobs
 
--- Decode failures worth another try: the decoder or its memory was taken by
--- the player's own artwork.
-local function is_temporary(err)
-    return err == "busy" or err == "nomem"
-end
 local MAX_ATTEMPTS = 5
 
 local function ensure_timer()
@@ -1452,6 +1540,15 @@ end
 local chapter_generation = 0
 local LAST_PAGE = 9999 -- the view lands on its last page
 
+-- The first non-empty heading of a chapter, clipped for a list row or title.
+local function first_heading(blocks)
+    for _, b in ipairs(blocks) do
+        if b.kind == "h" and b.text and b.text ~= "" then
+            return clip_text(b.text, MAX_LABEL_BYTES)
+        end
+    end
+end
+
 -- Opens spine item index, or the next one with content in direction step.
 -- start = { offset = bytes } or { page = n } or { title = heading text },
 -- or nil for the first page. ctx = { list = handle of the screen it was
@@ -1528,7 +1625,9 @@ local function open_chapter(book_path, book, index, step, start, ctx)
 
         local title = book.titles[href]
         if not title or title == "" then
-            title = clip_text(book.title, MAX_LABEL_BYTES)
+            -- Without a table of contents (or before a large book reads it), the chapter's own heading.
+            title = ((not book.toc_read or #book.toc == 0) and first_heading(blocks))
+                or clip_text(book.title, MAX_LABEL_BYTES)
         end
         local opts = {
             images = images,
@@ -1609,9 +1708,12 @@ local function open_chapter(book_path, book, index, step, start, ctx)
 end
 
 -- The table of contents as a list; without one, the spine items that have
--- text, labeled by their first heading.
+-- text, labeled by their first heading. Past MAX_LIST_ROWS entries, a list
+-- of ranges comes first.
+local MAX_LIST_ROWS = 500
+
 local function open_chapters(book_path)
-    local book = parse_book(book_path)
+    local book = parse_book_toc(book_path)
     if not book then
         return
     end
@@ -1630,17 +1732,16 @@ local function open_chapters(book_path)
                 entries[#entries + 1] = { label = t.title, index = index, heading = heading }
             end
         end
+    elseif #book.spine_ids > MAX_LIST_ROWS then
+        -- Reading every chapter would take too long.
+        for i = 1, #book.spine_ids do
+            entries[i] = { label = string.format(tr("Section %d"), i), index = i }
+        end
     else
         for i = 1, #book.spine_ids do
             local blocks = read_blocks(book_path, book, i)
             if blocks and block_content(blocks) then
-                local label = string.format(tr("Section %d"), i)
-                for _, b in ipairs(blocks) do
-                    if b.kind == "h" and b.text and b.text ~= "" then
-                        label = clip_text(b.text, MAX_LABEL_BYTES)
-                        break
-                    end
-                end
+                local label = first_heading(blocks) or string.format(tr("Section %d"), i)
                 entries[#entries + 1] = { label = label, index = i }
             end
         end
@@ -1650,23 +1751,42 @@ local function open_chapters(book_path)
         return
     end
 
-    -- Long chapter titles wrap instead of scrolling.
-    local labels = {}
-    for i = 1, #entries do
-        labels[i] = { label = entries[i].label, wrap = true }
-    end
     local list_title = book.title
     if book.author and book.author ~= "" then
         list_title = list_title .. " - " .. book.author
     end
     list_title = clip_text(list_title, 80)
 
-    chapter_generation = chapter_generation + 1 -- drops a chapter still preparing pictures
-    local list_handle
-    list_handle = plugin.show_list(list_title, labels, function(i)
-        local e = entries[i]
-        if e then
-            open_chapter(book_path, book, e.index, 1, e.heading and { title = e.heading } or nil, { list = list_handle })
+    -- Entries first..last as one list. Long chapter titles wrap instead of scrolling.
+    local function show_entries(first, last)
+        local labels = {}
+        for i = first, last do
+            labels[#labels + 1] = { label = entries[i].label, wrap = true }
+        end
+        chapter_generation = chapter_generation + 1 -- drops a chapter still preparing pictures
+        local list_handle
+        list_handle = plugin.show_list(list_title, labels, function(i)
+            local e = entries[first + i - 1]
+            if e then
+                open_chapter(book_path, book, e.index, 1, e.heading and { title = e.heading } or nil, { list = list_handle })
+            end
+        end)
+    end
+
+    if #entries <= MAX_LIST_ROWS then
+        show_entries(1, #entries)
+        return
+    end
+    local ranges, bounds = {}, {}
+    for first = 1, #entries, MAX_LIST_ROWS do
+        local last = math.min(first + MAX_LIST_ROWS - 1, #entries)
+        ranges[#ranges + 1] = { label = first .. "-" .. last }
+        bounds[#bounds + 1] = { first, last }
+    end
+    plugin.show_list(list_title, ranges, function(i)
+        local b = bounds[i]
+        if b then
+            show_entries(b[1], b[2])
         end
     end)
 end
@@ -1674,6 +1794,10 @@ end
 -- Opens the book at the saved spot, or its start.
 local function open_book(book_path, list_handle)
     local book = parse_book(book_path)
+    -- Up to this size the table of contents fits in the same call and names chapters.
+    if book and #book.spine_ids <= 1000 then
+        book = parse_book_toc(book_path)
+    end
     if not book then
         return
     end
@@ -1743,6 +1867,9 @@ end
 
 -- Long press on a book.
 local function open_book_menu(book_path)
+    -- The OPF is read here so Chapters only adds the table of contents:
+    -- one plugin call cannot afford both for a book of thousands of chapters.
+    parse_book(book_path)
     local title = book_details(book_path)
     show_menu(clip_text(title, 80), { tr("Chapters"), tr("Font size"), tr("Background colour") }, function(i)
         if i == 1 then
@@ -1775,6 +1902,7 @@ end
 -- The library: a grid of cover cards, the book read last first. Each book
 -- opens at its own saved position; a long press offers its menu.
 local function open_library()
+    book_memo.path, book_memo.book = nil, nil
     local paths = scan_epub_files()
     if #paths == 0 then
         local items = {

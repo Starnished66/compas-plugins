@@ -1918,12 +1918,13 @@ this way (like Last.fm).
 - `plugin.zip_read(path, entry)`: one entry's contents (`entry` is the exact,
   case-sensitive name), as `bytes, info` with `info.method` (0 stored, 8
   deflate), `info.compressed` and `info.uncompressed`. Both the compressed and
-  the uncompressed size must be at most 256 KB.
+  the uncompressed size must be at most 1 MB.
 
 Both return `nil, reason` on failure: `not_found`, `encrypted`,
 `zip64_unsupported`, `unsupported_method`, `corrupt`, `crc_mismatch`,
-`entry_too_large`, `io_error` or `nomem`. Archives with more than 2000 entries
-or a directory larger than 256 KB count as `corrupt`.
+`entry_too_large`, `io_error` or `nomem`. Archives with more than 32768
+entries or a directory larger than 2 MB return `entry_too_large` (`corrupt`
+on older players).
 
 ### Image thumbnails
 
