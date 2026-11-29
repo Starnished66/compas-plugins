@@ -1,12 +1,28 @@
 plugin.define({
     id = "compas.jellyfin_emby",
     name = "Jellyfin & Emby",
-    version = "1.3.0",
+    version = "1.4.0",
     api_min = 19,
 })
 
 local T = {
     de = {
+        ["Download album"] = "Album herunterladen",
+        ["Download all albums"] = "Alle Alben herunterladen",
+        ["Downloads"] = "Downloads",
+        ["Added %d tracks to downloads"] = "%d Titel zu Downloads hinzugefügt",
+        ["Already downloaded"] = "Bereits heruntergeladen",
+        ["Downloading %d of %d: %s"] = "Titel %d von %d wird geladen: %s",
+        ["Waiting for Wi-Fi"] = "Warten auf WLAN",
+        ["No downloads"] = "Keine Downloads",
+        ["Open downloaded music"] = "Heruntergeladene Musik öffnen",
+        ["Cancel downloads"] = "Downloads abbrechen",
+        ["Cancel downloads?"] = "Downloads abbrechen?",
+        ["Downloads finished"] = "Downloads abgeschlossen",
+        ["%d failed"] = "%d fehlgeschlagen",
+        ["Download queue full; the rest was not added"] = "Download-Warteschlange voll; Rest nicht hinzugefügt",
+        ["Skipped %d tracks"] = "%d Titel übersprungen",
+        ["Preparing downloads"] = "Downloads vorbereiten",
         ["Jellyfin & Emby"] = "Jellyfin & Emby",
         ["Jellyfin / Emby"] = "Jellyfin / Emby",
         ["Jellyfin & Emby requires remote playback"] = "Jellyfin & Emby erfordert Remote-Wiedergabe",
@@ -143,6 +159,22 @@ local T = {
         ["Search: %s"] = "Suche: %s",
     },
     es = {
+        ["Download album"] = "Descargar álbum",
+        ["Download all albums"] = "Descargar todos los álbumes",
+        ["Downloads"] = "Descargas",
+        ["Added %d tracks to downloads"] = "Se añadieron %d pistas a las descargas",
+        ["Already downloaded"] = "Ya descargado",
+        ["Downloading %d of %d: %s"] = "Descargando %d de %d: %s",
+        ["Waiting for Wi-Fi"] = "Esperando Wi-Fi",
+        ["No downloads"] = "No hay descargas",
+        ["Open downloaded music"] = "Abrir música descargada",
+        ["Cancel downloads"] = "Cancelar descargas",
+        ["Cancel downloads?"] = "¿Cancelar descargas?",
+        ["Downloads finished"] = "Descargas finalizadas",
+        ["%d failed"] = "%d fallidas",
+        ["Download queue full; the rest was not added"] = "Cola de descargas llena; no se añadió el resto",
+        ["Skipped %d tracks"] = "Se omitieron %d pistas",
+        ["Preparing downloads"] = "Preparando descargas",
         ["Jellyfin & Emby"] = "Jellyfin y Emby",
         ["Jellyfin / Emby"] = "Jellyfin / Emby",
         ["Jellyfin & Emby requires remote playback"] = "Jellyfin y Emby requiere reproducción remota",
@@ -279,6 +311,22 @@ local T = {
         ["Search: %s"] = "Búsqueda: %s",
     },
     fi = {
+        ["Download album"] = "Lataa albumi",
+        ["Download all albums"] = "Lataa kaikki albumit",
+        ["Downloads"] = "Lataukset",
+        ["Added %d tracks to downloads"] = "%d kappaletta lisätty latauksiin",
+        ["Already downloaded"] = "Jo ladattu",
+        ["Downloading %d of %d: %s"] = "Ladataan %d/%d: %s",
+        ["Waiting for Wi-Fi"] = "Odotetaan Wi-Fi-yhteyttä",
+        ["No downloads"] = "Ei latauksia",
+        ["Open downloaded music"] = "Avaa ladattu musiikki",
+        ["Cancel downloads"] = "Peruuta lataukset",
+        ["Cancel downloads?"] = "Peruutetaanko lataukset?",
+        ["Downloads finished"] = "Lataukset valmistuivat",
+        ["%d failed"] = "%d epäonnistui",
+        ["Download queue full; the rest was not added"] = "Latausjono täynnä; loppuja ei lisätty",
+        ["Skipped %d tracks"] = "Ohitettiin %d kappaletta",
+        ["Preparing downloads"] = "Valmistellaan latauksia",
         ["Jellyfin & Emby"] = "Jellyfin & Emby",
         ["Jellyfin / Emby"] = "Jellyfin / Emby",
         ["Jellyfin & Emby requires remote playback"] = "Jellyfin & Emby vaatii etätoiston",
@@ -415,6 +463,22 @@ local T = {
         ["Search: %s"] = "Haku: %s",
     },
     fr = {
+        ["Download album"] = "Télécharger l’album",
+        ["Download all albums"] = "Télécharger tous les albums",
+        ["Downloads"] = "Téléchargements",
+        ["Added %d tracks to downloads"] = "%d pistes ajoutées aux téléchargements",
+        ["Already downloaded"] = "Déjà téléchargé",
+        ["Downloading %d of %d: %s"] = "Téléchargement %d sur %d : %s",
+        ["Waiting for Wi-Fi"] = "En attente du Wi-Fi",
+        ["No downloads"] = "Aucun téléchargement",
+        ["Open downloaded music"] = "Ouvrir la musique téléchargée",
+        ["Cancel downloads"] = "Annuler les téléchargements",
+        ["Cancel downloads?"] = "Annuler les téléchargements ?",
+        ["Downloads finished"] = "Téléchargements terminés",
+        ["%d failed"] = "%d échecs",
+        ["Download queue full; the rest was not added"] = "File de téléchargement pleine ; le reste n’a pas été ajouté",
+        ["Skipped %d tracks"] = "%d pistes ignorées",
+        ["Preparing downloads"] = "Préparation des téléchargements",
         ["Jellyfin & Emby"] = "Jellyfin & Emby",
         ["Jellyfin / Emby"] = "Jellyfin / Emby",
         ["Jellyfin & Emby requires remote playback"] = "Jellyfin & Emby nécessite la lecture à distance",
@@ -551,6 +615,22 @@ local T = {
         ["Search: %s"] = "Recherche : %s",
     },
     it = {
+        ["Download album"] = "Scarica album",
+        ["Download all albums"] = "Scarica tutti gli album",
+        ["Downloads"] = "Download",
+        ["Added %d tracks to downloads"] = "%d brani aggiunti ai download",
+        ["Already downloaded"] = "Già scaricato",
+        ["Downloading %d of %d: %s"] = "Download %d di %d: %s",
+        ["Waiting for Wi-Fi"] = "In attesa del Wi-Fi",
+        ["No downloads"] = "Nessun download",
+        ["Open downloaded music"] = "Apri musica scaricata",
+        ["Cancel downloads"] = "Annulla download",
+        ["Cancel downloads?"] = "Annullare i download?",
+        ["Downloads finished"] = "Download completati",
+        ["%d failed"] = "%d non riusciti",
+        ["Download queue full; the rest was not added"] = "Coda download piena; gli altri brani non sono stati aggiunti",
+        ["Skipped %d tracks"] = "%d brani saltati",
+        ["Preparing downloads"] = "Preparazione download",
         ["Jellyfin & Emby"] = "Jellyfin & Emby",
         ["Jellyfin / Emby"] = "Jellyfin / Emby",
         ["Jellyfin & Emby requires remote playback"] = "Jellyfin & Emby richiede la riproduzione remota",
@@ -687,6 +767,22 @@ local T = {
         ["Search: %s"] = "Ricerca: %s",
     },
     ja = {
+        ["Download album"] = "アルバムをダウンロード",
+        ["Download all albums"] = "すべてのアルバムをダウンロード",
+        ["Downloads"] = "ダウンロード",
+        ["Added %d tracks to downloads"] = "%d 曲をダウンロードに追加しました",
+        ["Already downloaded"] = "ダウンロード済み",
+        ["Downloading %d of %d: %s"] = "ダウンロード中 %d / %d: %s",
+        ["Waiting for Wi-Fi"] = "Wi-Fi 接続を待っています",
+        ["No downloads"] = "ダウンロードはありません",
+        ["Open downloaded music"] = "ダウンロードした音楽を開く",
+        ["Cancel downloads"] = "ダウンロードをキャンセル",
+        ["Cancel downloads?"] = "ダウンロードをキャンセルしますか？",
+        ["Downloads finished"] = "ダウンロード完了",
+        ["%d failed"] = "%d 件失敗",
+        ["Download queue full; the rest was not added"] = "ダウンロードキューがいっぱいのため、残りは追加されませんでした",
+        ["Skipped %d tracks"] = "%d 曲をスキップしました",
+        ["Preparing downloads"] = "ダウンロードを準備中",
         ["Jellyfin & Emby"] = "Jellyfin & Emby",
         ["Jellyfin / Emby"] = "Jellyfin / Emby",
         ["Jellyfin & Emby requires remote playback"] = "Jellyfin & Emby にはリモート再生機能が必要です",
@@ -823,6 +919,22 @@ local T = {
         ["Search: %s"] = "検索: %s",
     },
     nl = {
+        ["Download album"] = "Album downloaden",
+        ["Download all albums"] = "Alle albums downloaden",
+        ["Downloads"] = "Downloads",
+        ["Added %d tracks to downloads"] = "%d nummers toegevoegd aan downloads",
+        ["Already downloaded"] = "Al gedownload",
+        ["Downloading %d of %d: %s"] = "Downloaden %d van %d: %s",
+        ["Waiting for Wi-Fi"] = "Wachten op wifi",
+        ["No downloads"] = "Geen downloads",
+        ["Open downloaded music"] = "Gedownloade muziek openen",
+        ["Cancel downloads"] = "Downloads annuleren",
+        ["Cancel downloads?"] = "Downloads annuleren?",
+        ["Downloads finished"] = "Downloads voltooid",
+        ["%d failed"] = "%d mislukt",
+        ["Download queue full; the rest was not added"] = "Downloadwachtrij vol; de rest is niet toegevoegd",
+        ["Skipped %d tracks"] = "%d nummers overgeslagen",
+        ["Preparing downloads"] = "Downloads voorbereiden",
         ["Jellyfin & Emby"] = "Jellyfin & Emby",
         ["Jellyfin / Emby"] = "Jellyfin / Emby",
         ["Jellyfin & Emby requires remote playback"] = "Jellyfin & Emby vereist afspelen op afstand",
@@ -959,6 +1071,22 @@ local T = {
         ["Search: %s"] = "Zoeken: %s",
     },
     pt = {
+        ["Download album"] = "Descarregar álbum",
+        ["Download all albums"] = "Descarregar todos os álbuns",
+        ["Downloads"] = "Transferências",
+        ["Added %d tracks to downloads"] = "%d faixas adicionadas às transferências",
+        ["Already downloaded"] = "Já descarregado",
+        ["Downloading %d of %d: %s"] = "A descarregar %d de %d: %s",
+        ["Waiting for Wi-Fi"] = "À espera de Wi-Fi",
+        ["No downloads"] = "Sem transferências",
+        ["Open downloaded music"] = "Abrir música descarregada",
+        ["Cancel downloads"] = "Cancelar transferências",
+        ["Cancel downloads?"] = "Cancelar transferências?",
+        ["Downloads finished"] = "Transferências concluídas",
+        ["%d failed"] = "%d falharam",
+        ["Download queue full; the rest was not added"] = "Fila de transferências cheia; as restantes não foram adicionadas",
+        ["Skipped %d tracks"] = "%d faixas ignoradas",
+        ["Preparing downloads"] = "A preparar transferências",
         ["Jellyfin & Emby"] = "Jellyfin & Emby",
         ["Jellyfin / Emby"] = "Jellyfin / Emby",
         ["Jellyfin & Emby requires remote playback"] = "Jellyfin & Emby requer reprodução remota",
@@ -1095,6 +1223,22 @@ local T = {
         ["Search: %s"] = "Pesquisa: %s",
     },
     ru = {
+        ["Download album"] = "Скачать альбом",
+        ["Download all albums"] = "Скачать все альбомы",
+        ["Downloads"] = "Загрузки",
+        ["Added %d tracks to downloads"] = "В очередь загрузки добавлено треков: %d",
+        ["Already downloaded"] = "Уже скачано",
+        ["Downloading %d of %d: %s"] = "Загрузка %d из %d: %s",
+        ["Waiting for Wi-Fi"] = "Ожидание Wi-Fi",
+        ["No downloads"] = "Нет загрузок",
+        ["Open downloaded music"] = "Открыть скачанную музыку",
+        ["Cancel downloads"] = "Отменить загрузки",
+        ["Cancel downloads?"] = "Отменить загрузки?",
+        ["Downloads finished"] = "Загрузки завершены",
+        ["%d failed"] = "Ошибок: %d",
+        ["Download queue full; the rest was not added"] = "Очередь загрузки заполнена; остальные треки не добавлены",
+        ["Skipped %d tracks"] = "Пропущено треков: %d",
+        ["Preparing downloads"] = "Подготовка загрузок",
         ["Jellyfin & Emby"] = "Jellyfin и Emby",
         ["Jellyfin / Emby"] = "Jellyfin / Emby",
         ["Jellyfin & Emby requires remote playback"] = "Для Jellyfin и Emby требуется удалённое воспроизведение",
@@ -1231,6 +1375,22 @@ local T = {
         ["Search: %s"] = "Поиск: %s",
     },
     uk = {
+        ["Download album"] = "Завантажити альбом",
+        ["Download all albums"] = "Завантажити всі альбоми",
+        ["Downloads"] = "Завантаження",
+        ["Added %d tracks to downloads"] = "До черги завантажень додано треків: %d",
+        ["Already downloaded"] = "Уже завантажено",
+        ["Downloading %d of %d: %s"] = "Завантаження %d з %d: %s",
+        ["Waiting for Wi-Fi"] = "Очікування Wi-Fi",
+        ["No downloads"] = "Немає завантажень",
+        ["Open downloaded music"] = "Відкрити завантажену музику",
+        ["Cancel downloads"] = "Скасувати завантаження",
+        ["Cancel downloads?"] = "Скасувати завантаження?",
+        ["Downloads finished"] = "Завантаження завершено",
+        ["%d failed"] = "Помилок: %d",
+        ["Download queue full; the rest was not added"] = "Черга завантажень заповнена; решту не додано",
+        ["Skipped %d tracks"] = "Пропущено треків: %d",
+        ["Preparing downloads"] = "Підготовка завантажень",
         ["Jellyfin & Emby"] = "Jellyfin та Emby",
         ["Jellyfin / Emby"] = "Jellyfin / Emby",
         ["Jellyfin & Emby requires remote playback"] = "Для Jellyfin та Emby потрібне віддалене відтворення",
@@ -1367,6 +1527,22 @@ local T = {
         ["Search: %s"] = "Пошук: %s",
     },
     vi = {
+        ["Download album"] = "Tải album",
+        ["Download all albums"] = "Tải tất cả album",
+        ["Downloads"] = "Tải xuống",
+        ["Added %d tracks to downloads"] = "Đã thêm %d bài vào hàng đợi tải xuống",
+        ["Already downloaded"] = "Đã tải xuống",
+        ["Downloading %d of %d: %s"] = "Đang tải %d trên %d: %s",
+        ["Waiting for Wi-Fi"] = "Đang chờ Wi-Fi",
+        ["No downloads"] = "Không có lượt tải xuống",
+        ["Open downloaded music"] = "Mở nhạc đã tải",
+        ["Cancel downloads"] = "Hủy tải xuống",
+        ["Cancel downloads?"] = "Hủy tải xuống?",
+        ["Downloads finished"] = "Tải xuống hoàn tất",
+        ["%d failed"] = "%d thất bại",
+        ["Download queue full; the rest was not added"] = "Hàng đợi tải xuống đã đầy; phần còn lại chưa được thêm",
+        ["Skipped %d tracks"] = "Đã bỏ qua %d bài",
+        ["Preparing downloads"] = "Đang chuẩn bị tải xuống",
         ["Jellyfin & Emby"] = "Jellyfin & Emby",
         ["Jellyfin / Emby"] = "Jellyfin / Emby",
         ["Jellyfin & Emby requires remote playback"] = "Jellyfin & Emby yêu cầu phát từ xa",
@@ -1503,6 +1679,22 @@ local T = {
         ["Search: %s"] = "Tìm kiếm: %s",
     },
     zh_CN = {
+        ["Download album"] = "下载专辑",
+        ["Download all albums"] = "下载所有专辑",
+        ["Downloads"] = "下载",
+        ["Added %d tracks to downloads"] = "已将 %d 首歌曲加入下载队列",
+        ["Already downloaded"] = "已下载",
+        ["Downloading %d of %d: %s"] = "正在下载 %d / %d：%s",
+        ["Waiting for Wi-Fi"] = "等待 Wi-Fi",
+        ["No downloads"] = "没有下载任务",
+        ["Open downloaded music"] = "打开已下载的音乐",
+        ["Cancel downloads"] = "取消下载",
+        ["Cancel downloads?"] = "取消下载？",
+        ["Downloads finished"] = "下载完成",
+        ["%d failed"] = "%d 个失败",
+        ["Download queue full; the rest was not added"] = "下载队列已满；未添加剩余歌曲",
+        ["Skipped %d tracks"] = "已跳过 %d 首歌曲",
+        ["Preparing downloads"] = "正在准备下载",
         ["Jellyfin & Emby"] = "Jellyfin & Emby",
         ["Jellyfin / Emby"] = "Jellyfin / Emby",
         ["Jellyfin & Emby requires remote playback"] = "Jellyfin & Emby 需要远程播放支持",
@@ -1883,8 +2075,12 @@ local function get_clamped_page_size()
     return size == 10 and 10 or 25
 end
 
--- Invalidate all auth state immediately
-local function clear_auth_state()
+local cancel_downloads, suspend_downloads
+
+-- Invalidate all auth state immediately; keep_transfer leaves a running file
+-- download alone when the same account signs straight back in.
+local function clear_auth_state(keep_transfer)
+    if suspend_downloads then suspend_downloads(keep_transfer) end
     account_generation = account_generation + 1
     nav_generation = nav_generation + 1
     cancel_active_requests()
@@ -1962,7 +2158,10 @@ local function forget_active_server_token()
 end
 
 local function activate_server(server)
-    clear_auth_state()
+    local same = server.url == plugin.storage.get("server_url", "")
+        and server.kind == plugin.storage.get("server_kind", "jellyfin")
+        and tostring(server.username or ""):lower() == plugin.storage.get("username", ""):lower()
+    clear_auth_state(same)
     plugin.storage.set("server_url", server.url)
     plugin.storage.set("server_kind", server.kind)
     plugin.storage.set("username", server.username)
@@ -1983,6 +2182,7 @@ local function remove_server(index)
     end
     save_servers(list)
     if active_index == index then
+        if cancel_downloads then cancel_downloads() end
         clear_auth_state()
         plugin.storage.delete("server_url")
         plugin.storage.delete("username")
@@ -2345,6 +2545,7 @@ local function do_login(server_url, username, password, on_done)
 end
 
 local function do_logout()
+    if cancel_downloads then cancel_downloads() end
     clear_auth_state()
     plugin.show_toast(tr("Logged out"))
 end
@@ -2585,22 +2786,6 @@ local function track_metadata(item, token, server_kind)
     }
 end
 
-local function build_remote_track(item, compat, token, server_kind)
-    local track = track_metadata(item, token, server_kind)
-    track.stream_url = stream_link(item, compat, token, server_kind)
-    track.codec = compat.codec
-    track.sample_rate = compat.sample_rate
-    track.bit_depth = compat.bit_depth
-    track.channels = compat.channels
-    track.bitrate_kbps = compat.bitrate_kbps
-    return track
-end
-
--- With playback.remote_resolve the player asks for each link when the track
--- is about to play, so a whole album or page can be queued at once.
-local ON_DEMAND = plugin.has_capability("playback.remote_resolve")
-local EAGER_QUEUE_CAP = 12
-
 local function stream_error_reason(err)
     err = tostring(err or "")
     local net_prefix = tr("Network error: %s"):match("^([^%%]+)") or "Network error"
@@ -2633,6 +2818,445 @@ local function stream_error_reason(err)
     end
     return "unavailable"
 end
+
+-- Downloads are ordinary SD music files; credentials are never persisted with jobs.
+local DOWNLOADS = plugin.download_file_async and plugin.mkdir and plugin.list_dir
+local ROOT = DOWNLOADS and (plugin.sd_root() .. "/Jellyfin") or nil
+local downloads = { queue = {}, generation = 0, failed = 0, skipped = 0, done = 0,
+    total = 0, saved = 0, bytes = 2, covers = {}, media = {} }
+local service_downloads, show_downloads, ensure_download_interval
+
+local function safe_path_component(s)
+    s = tostring(s or ""):gsub('[%z\1-\31\127/\\:*?"<>|]', "_")
+    s = s:match("^%s*(.-)%s*$"):gsub("[. ]+$", "")
+    local limit = math.min(#s, 80)
+    if #s > limit then
+        while limit > 0 and s:byte(limit + 1) >= 128 and s:byte(limit + 1) < 192 do
+            limit = limit - 1
+        end
+    end
+    s = s:sub(1, limit):gsub("[. ]+$", "")
+    return (s == "" or s == "." or s == "..") and "Unknown" or s
+end
+
+local function download_identity()
+    return { url = plugin.storage.get("server_url", ""),
+        kind = plugin.storage.get("server_kind", "jellyfin"),
+        username = plugin.storage.get("username", ""):lower() }
+end
+
+local function download_owner_matches()
+    local owner, identity = downloads.owner, download_identity()
+    return not owner or (owner.url == identity.url and owner.kind == identity.kind
+        and owner.username == identity.username)
+end
+
+-- Include one array separator per job, conservatively overestimating by one byte.
+local function download_job_size(job)
+    return #plugin.json_encode({ id = job.id, dest = job.dest, title = job.title }) + 1
+end
+
+-- Auth resets drop API callbacks too; retain jobs and restart their metadata work.
+-- A running file transfer does not use the API callbacks, so it may continue.
+suspend_downloads = function(keep_transfer)
+    if downloads.batch then downloads.batch.pending = false end
+    if keep_transfer and downloads.handle then return end
+    downloads.generation = downloads.generation + 1
+    if downloads.handle then plugin.cancel(downloads.handle) end
+    downloads.handle, downloads.active, downloads.resolving = nil, nil, false
+end
+
+local function persist_downloads()
+    local pending = {}
+    for _, job in ipairs(downloads.queue) do
+        pending[#pending + 1] = { id = job.id, dest = job.dest, title = job.title }
+    end
+    local encoded = plugin.json_encode(pending)
+    if downloads.owner and not plugin.storage.set("download_queue_owner",
+        plugin.json_encode(downloads.owner)) then return false end
+    return plugin.storage.set("download_queue", encoded)
+end
+
+local function downloads_offline()
+    return plugin.has_capability("network.status") and plugin.network_status
+        and not plugin.network_status().connected
+end
+
+cancel_downloads = function()
+    suspend_downloads()
+    downloads.batch = nil
+    downloads.resolving, downloads.paused = false, false
+    downloads.queue, downloads.media, downloads.covers = {}, {}, {}
+    downloads.total, downloads.done, downloads.failed, downloads.skipped = 0, 0, 0, 0
+    downloads.started, downloads.owner = false, nil
+    downloads.bytes, downloads.saved = 2, 0
+    plugin.storage.delete("download_queue_owner")
+    plugin.storage.delete("download_queue")
+    if downloads.interval then plugin.clear_interval(downloads.interval) end
+    downloads.interval = nil
+    if downloads.screen then ensure_download_interval() end
+end
+
+local function finish_download_job(job, success, unsupported)
+    downloads.active, downloads.handle = nil, nil
+    if not success and downloads_offline() then downloads.paused = true return end
+    table.remove(downloads.queue, 1)
+    downloads.bytes = downloads.bytes - job.bytes
+    if success then downloads.saved = downloads.saved + 1 end
+    local batch = downloads.batch
+    local dir, name = job.dest:match("^(.*)/([^/]+)$")
+    if success and batch and batch.files[dir] then batch.files[dir][name] = true end
+    if unsupported then
+        downloads.skipped = downloads.skipped + 1
+        downloads.done = downloads.done + 1
+        downloads.media[job.dest] = nil
+    elseif not success and not job.retried then
+        job.retried = true
+        downloads.queue[#downloads.queue + 1] = job
+        downloads.bytes = downloads.bytes + job.bytes
+    else
+        downloads.done = downloads.done + 1
+        if not success then downloads.failed = downloads.failed + 1 end
+        downloads.media[job.dest] = nil
+    end
+    persist_downloads()
+end
+
+local function transfer_download(job, url, dest, cover)
+    local gen = downloads.generation
+    local called = false
+    local function completed(path)
+        called = true
+        if gen ~= downloads.generation or downloads.active ~= job then return end
+        downloads.handle = nil
+        if cover then job.cover_done = true
+        else finish_download_job(job, path ~= nil) end
+    end
+    local handle, err = plugin.download_file_async(url:gsub("#.*$", ""), dest,
+        is_tls_verify_enabled(), completed)
+    if called then return true end
+    downloads.handle = handle
+    if not handle and not tostring(err):find("too many active HTTP requests", 1, true) then
+        completed(nil)
+    end
+    return handle ~= nil or called
+end
+
+local function download_cover(job, item)
+    local dir = job.dest:match("^(.*)/[^/]+$")
+    if downloads.covers[dir] or not item.AlbumId then return false end
+    for _, entry in ipairs(plugin.list_dir(dir) or {}) do
+        if entry.name == "cover.jpg" then downloads.covers[dir] = true return false end
+    end
+    local kind = plugin.storage.get("server_kind", "jellyfin")
+    local url = api_url("Items/" .. tostring(item.AlbumId) .. "/Images/Primary", {
+        maxWidth = 600, format = "Jpg",
+        [kind == "emby" and "api_key" or "ApiKey"] = plugin.secrets.get("access_token"),
+    })
+    if not url then return false end
+    if transfer_download(job, url, dir .. "/cover.jpg", true) then downloads.covers[dir] = true end
+    return true
+end
+
+local function resolve_download(job)
+    local gen = downloads.generation
+    downloads.resolving = true
+    resolve_item_media({ Id = job.id }, function(item, compat, err)
+        if gen ~= downloads.generation then return end
+        downloads.resolving = false
+        if not compat then
+            finish_download_job(job, false, stream_error_reason(err) == "quality")
+            return
+        end
+        downloads.media[job.dest] = { item = item, compat = compat }
+    end, true)
+end
+
+local function run_download_job(job)
+    downloads.active = job
+    local media = downloads.media[job.dest]
+    if not media then resolve_download(job) return end
+    if not plugin.mkdir(job.dest:match("^(.*)/[^/]+$")) then
+        finish_download_job(job, false) return
+    end
+    if not job.cover_done and download_cover(job, media.item) then return end
+    local url = stream_link(media.item, media.compat, plugin.secrets.get("access_token"),
+        plugin.storage.get("server_kind", "jellyfin"))
+    transfer_download(job, url, job.dest, false)
+end
+
+local function download_destination(album, track, compat, multi)
+    local artist = type(album.AlbumArtist) == "string" and album.AlbumArtist:match("%S")
+        and album.AlbumArtist or safe_artist_name(track)
+    local dir = ROOT .. "/" .. safe_path_component(artist) .. "/"
+        .. safe_path_component(album.Name or safe_album_name(track))
+    local title = track.Name or safe_track_name(track)
+    local index = to_positive_integer(track.IndexNumber)
+    local name = index > 0 and string.format("%02d %s", index, title) or title
+    if multi and index > 0 then
+        name = tostring(math.max(1, to_positive_integer(track.ParentIndexNumber))) .. "-" .. name
+    end
+    return dir, dir .. "/" .. safe_path_component(name) .. "." .. compat.container
+end
+
+local function add_download_track(batch, track, compat)
+    local dir, dest = download_destination(batch.album, track, compat, batch.multi)
+    if not batch.files[dir] then
+        batch.files[dir] = {}
+        for _, entry in ipairs(plugin.list_dir(dir) or {}) do
+            batch.files[dir][entry.name] = true
+        end
+    end
+    if batch.files[dir][dest:match("[^/]+$")] then return end
+    for _, job in ipairs(downloads.queue) do if job.dest == dest then return end end
+    if #downloads.queue >= 2000 then batch.capped = true return end
+    local job = { id = item_id(track), dest = dest, title = safe_track_name(track) }
+    job.bytes = download_job_size(job)
+    if downloads.bytes + job.bytes > 256 * 1024 then batch.capped = true return end
+    downloads.queue[#downloads.queue + 1] = job
+    downloads.bytes = downloads.bytes + job.bytes
+    downloads.media[dest] = { item = track, compat = compat }
+    batch.added = batch.added + 1
+    batch.album_added = (batch.album_added or 0) + 1
+    downloads.total = downloads.total + 1
+    downloads.started = true
+end
+
+local function finish_download_batch(batch)
+    downloads.batch = nil
+    local parts = { batch.added > 0 and string.format(tr("Added %d tracks to downloads"), batch.added)
+        or tr("Already downloaded") }
+    if batch.capped then parts[#parts + 1] = tr("Download queue full; the rest was not added") end
+    if batch.skipped > 0 then parts[#parts + 1] = string.format(tr("Skipped %d tracks"), batch.skipped) end
+    plugin.show_toast(table.concat(parts, " · "))
+end
+
+local function fetch_download_album(batch)
+    batch.album = batch.albums[batch.album_index]
+    if not batch.album then finish_download_batch(batch) return end
+    batch.pending = true
+    local gen = downloads.generation
+    request_api("GET", "Items", { ParentId = batch.album.Id, IncludeItemTypes = "Audio",
+        Recursive = "true", SortBy = "ParentIndexNumber,IndexNumber,SortName", Limit = 500,
+        Fields = REQUEST_FIELDS, UserId = plugin.storage.get("user_id", "") }, nil, function(data, err)
+        if gen ~= downloads.generation then return end
+        batch.pending = false
+        if err then
+            if downloads_offline() then downloads.paused = true return end
+            plugin.show_toast(err)
+            batch.album_index = batch.album_index + 1
+            return
+        end
+        batch.tracks, batch.track_index, batch.multi = data.Items or {}, 1, false
+        for _, track in ipairs(batch.tracks) do
+            if to_positive_integer(track.ParentIndexNumber) > 1 then batch.multi = true end
+        end
+    end, true)
+end
+
+local function fetch_download_artist(batch)
+    batch.pending = true
+    local gen = downloads.generation
+    request_api("GET", "Items", batch.artist_params, nil, function(data, err)
+        if gen ~= downloads.generation then return end
+        batch.pending = false
+        if err then
+            if downloads_offline() then downloads.paused = true return end
+            plugin.show_toast(err)
+            downloads.batch = nil
+            return
+        end
+        batch.albums, batch.artist_params = data.Items or {}, nil
+    end, true)
+end
+
+local function persist_download_album(batch)
+    if (batch.album_added or 0) == 0 then return end
+    if not persist_downloads() then
+        for _ = 1, batch.album_added do
+            local job = table.remove(downloads.queue)
+            downloads.media[job.dest] = nil
+            downloads.bytes = downloads.bytes - job.bytes
+        end
+        batch.added = batch.added - batch.album_added
+        downloads.total = downloads.total - batch.album_added
+        batch.capped = true
+    end
+    batch.album_added = 0
+end
+
+local function service_download_batch(batch)
+    if batch.pending then return end
+    if batch.artist_params then fetch_download_artist(batch) return end
+    if not batch.tracks then fetch_download_album(batch) return end
+    -- Bound synchronous metadata work; asynchronous lookups resume on a later tick.
+    for _ = 1, 25 do
+        local track = batch.tracks[batch.track_index]
+        if not track or batch.capped then
+            persist_download_album(batch)
+            if batch.capped then finish_download_batch(batch) return end
+            batch.tracks = nil
+            batch.album_index = batch.album_index + 1
+            return
+        end
+        batch.pending = true
+        local gen = downloads.generation
+        resolve_item_media(track, function(item, compat)
+            if gen ~= downloads.generation then return end
+            batch.pending = false
+            if not compat and downloads_offline() then downloads.paused = true return end
+            if compat then add_download_track(batch, item, compat)
+            else batch.skipped = batch.skipped + 1 end
+            batch.track_index = batch.track_index + 1
+        end, true)
+        if batch.pending or downloads.paused or gen ~= downloads.generation then return end
+    end
+end
+
+local function start_download_batch(albums, artist_params)
+    if not is_authenticated() then return end
+    if not download_owner_matches() then cancel_downloads() end
+    if downloads.batch then return end
+    local batch = { albums = albums, album_index = 1, files = {}, added = 0, skipped = 0 }
+    if artist_params then
+        batch.artist_params = {}
+        for key, value in pairs(artist_params) do batch.artist_params[key] = value end
+        batch.artist_params.StartIndex, batch.artist_params.Limit = 0, 200
+    end
+    downloads.owner = downloads.owner or download_identity()
+    downloads.batch = batch
+    ensure_download_interval()
+end
+
+local function finish_downloads()
+    downloads.started = false
+    local message = tr("Downloads finished")
+    if downloads.failed > 0 then message = message .. " · " .. string.format(tr("%d failed"), downloads.failed) end
+    if downloads.skipped > 0 then message = message .. " · " .. string.format(tr("Skipped %d tracks"), downloads.skipped) end
+    plugin.show_toast(message)
+    if downloads.saved > 0 and plugin.has_capability("library.refresh") then plugin.refresh_library() end
+    downloads.saved = 0
+    downloads.total, downloads.done, downloads.failed, downloads.skipped = 0, 0, 0, 0
+    downloads.covers = {}
+end
+
+service_downloads = function()
+    if is_authenticated() and not download_owner_matches() then cancel_downloads() return end
+    if #downloads.queue == 0 and not downloads.batch and downloads.started then finish_downloads() end
+    if not is_authenticated() or downloads.paused then return end
+    if downloads_offline() then downloads.paused = true return end
+    if downloads.handle or downloads.resolving then return end
+    if downloads.batch then service_download_batch(downloads.batch) return end
+    local job = downloads.queue[1]
+    if job then run_download_job(job) end
+end
+
+local function download_status()
+    local job = downloads.queue[1]
+    if (job or downloads.batch) and (downloads.paused or downloads_offline()) then return tr("Waiting for Wi-Fi") end
+    if not job then return downloads.batch and tr("Preparing downloads") or tr("No downloads") end
+    local label = string.format(tr("Downloading %d of %d: %s"), downloads.done + 1,
+        downloads.total, job.title)
+    if downloads.handle and plugin.has_capability("network.http.download_progress")
+        and plugin.get_download_progress then
+        local p = plugin.get_download_progress(downloads.handle)
+        if p and p.total > 0 then
+            label = label .. string.format(" (%d%%)", math.floor(math.max(0, math.min(1, p.downloaded / p.total)) * 100))
+        end
+    end
+    return label
+end
+
+local function can_refresh_downloads()
+    return plugin.has_capability("ui.list_update") and plugin.has_capability("ui.list_showing")
+        and plugin.is_list_showing
+end
+
+show_downloads = function(update)
+    local status = download_status()
+    if update and (not can_refresh_downloads() or not downloads.screen
+        or not plugin.is_list_showing(downloads.screen) or status == downloads.status) then return end
+    local labels, actions = { status }, { function() end }
+    if plugin.has_capability("ui.file_manager") then
+        labels[#labels + 1] = tr("Open downloaded music")
+        actions[#actions + 1] = function()
+            if plugin.mkdir(ROOT) then plugin.open_file_manager(ROOT) end
+        end
+    end
+    labels[#labels + 1] = tr("Cancel downloads")
+    actions[#actions + 1] = function()
+        plugin.show_confirmation(tr("Cancel downloads?"), tr("Cancel downloads"), cancel_downloads)
+    end
+    downloads.status = status
+    local screen = plugin.show_list(tr("Downloads"), labels, function(index)
+        if actions[index] then actions[index]() end
+    end, update and { replace = downloads.screen } or nil)
+    downloads.screen = can_refresh_downloads() and screen or nil
+    if downloads.screen or #downloads.queue > 0 or downloads.batch then ensure_download_interval() end
+end
+
+ensure_download_interval = function()
+    if downloads.interval then return end
+    downloads.interval = plugin.set_interval(1, function()
+        service_downloads()
+        if downloads.screen and can_refresh_downloads() then
+            if plugin.is_list_showing(downloads.screen) then show_downloads(true)
+            else downloads.screen = nil end
+        end
+        if downloads.interval and #downloads.queue == 0 and not downloads.batch
+            and not downloads.started and not downloads.screen then
+            plugin.clear_interval(downloads.interval)
+            downloads.interval = nil
+        end
+    end)
+end
+
+local function restore_downloads()
+    if not DOWNLOADS then return end
+    local raw = plugin.storage.get("download_queue", "")
+    local queue = raw ~= "" and plugin.json_decode(raw) or {}
+    local owner = plugin.json_decode(plugin.storage.get("download_queue_owner", ""))
+    downloads.owner = type(owner) == "table" and owner.url and owner or download_identity()
+    for _, job in ipairs(type(queue) == "table" and queue or {}) do
+        if #downloads.queue >= 2000 then break end
+        if type(job) == "table" and type(job.id) == "string" and type(job.title) == "string"
+            and type(job.dest) == "string" and job.dest:sub(1, #ROOT + 1) == ROOT .. "/"
+            and not job.dest:find("/%.%./") then
+            local pending = { id = job.id, dest = job.dest, title = job.title }
+            pending.bytes = download_job_size(pending)
+            if downloads.bytes + pending.bytes > 256 * 1024 then break end
+            downloads.queue[#downloads.queue + 1] = pending
+            downloads.bytes = downloads.bytes + pending.bytes
+        end
+    end
+    downloads.total = #downloads.queue
+    downloads.started = downloads.total > 0
+    if downloads.started then ensure_download_interval() end
+    if plugin.has_capability("network.status") then
+        plugin.on("network_changed", function(status)
+            if status.connected then
+                downloads.paused = false
+                if #downloads.queue > 0 or downloads.batch then ensure_download_interval() end
+            end
+        end)
+    end
+end
+
+local function build_remote_track(item, compat, token, server_kind)
+    local track = track_metadata(item, token, server_kind)
+    track.stream_url = stream_link(item, compat, token, server_kind)
+    track.codec = compat.codec
+    track.sample_rate = compat.sample_rate
+    track.bit_depth = compat.bit_depth
+    track.channels = compat.channels
+    track.bitrate_kbps = compat.bitrate_kbps
+    return track
+end
+
+-- With playback.remote_resolve the player asks for each link when the track
+-- is about to play, so a whole album or page can be queued at once.
+local ON_DEMAND = plugin.has_capability("playback.remote_resolve")
+local EAGER_QUEUE_CAP = 12
 
 local function on_remote_stream_needed(provider, track_id, request_id)
     if provider ~= "jellyfin" and provider ~= "emby" then return end
@@ -3196,6 +3820,11 @@ execute_view = function(view)
             labels[#labels + 1] = tr("Back")
             actions[#actions + 1] = go_back
 
+            if DOWNLOADS then
+                labels[#labels + 1] = tr("Download all albums")
+                actions[#actions + 1] = function() start_download_batch({}, params) end
+            end
+
             if start_idx > 0 then
                 labels[#labels + 1] = tr("Previous page")
                 actions[#actions + 1] = function()
@@ -3325,6 +3954,11 @@ execute_view = function(view)
             end
             actions[#actions + 1] = function()
                 play_items_queue(tracks, nil)
+            end
+
+            if DOWNLOADS then
+                labels[#labels + 1] = tr("Download album")
+                actions[#actions + 1] = function() start_download_batch({ alb }) end
             end
 
             if start_idx > 0 then
@@ -3502,13 +4136,18 @@ execute_view = function(view)
 end
 
 local function open_stream_media_tile()
-    plugin.show_settings_list(tr("Jellyfin / Emby"), {
+    local rows = {
         { type = "row", label = tr("Saved Servers"), on_select = open_saved_servers },
         { type = "row", label = tr("Settings"), on_select = open_settings },
-    })
+    }
+    if DOWNLOADS then
+        rows[#rows + 1] = { type = "row", label = tr("Downloads"), on_select = function() show_downloads() end }
+    end
+    plugin.show_settings_list(tr("Jellyfin / Emby"), rows)
 end
 
 migrate_single_server()
+restore_downloads()
 
 -- Plugin entry registrations
 -- Players with ui.breeze_stream_icons ship a Jellyfin-tinted Breeze server
@@ -3520,6 +4159,13 @@ plugin.register_stream_media_tile(tr("Jellyfin / Emby"), open_stream_media_tile,
 -- Test export hook
 if rawget(_G, "COMPAS_PLUGIN_TEST") then
     _G.COMPAS_PLUGIN_UNDER_TEST = {
+        safe_path_component = safe_path_component,
+        download_destination = download_destination,
+        start_download_batch = start_download_batch,
+        service_downloads = service_downloads,
+        cancel_downloads = cancel_downloads,
+        downloads = downloads,
+        show_downloads = show_downloads,
         do_login = do_login,
         do_logout = do_logout,
         is_authenticated = is_authenticated,

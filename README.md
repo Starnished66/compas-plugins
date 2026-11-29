@@ -82,7 +82,7 @@ These plugins require Plugin API 16 or 17, as declared by each package.
 | A-B Repeat | Settings > Playback | Decoder-frame loops for finite local FLAC, WAV, AIFF, and CAF up to 16-bit, at normal speed with crossfade off. |
 | Metronome | Settings > Playback, and More on players that support it | Tempo 20 to 300 BPM with tap tempo, time signatures from 1/4 to 12/8, subdivisions (eighths, triplets, sixteenths, quintuplets, sextuplets, swing) and accent, beat and subdivision clicks. Pauses music and plays a repeating click track; native looping keeps the current queue intact, and Stop can resume the previous track. Crossfade is turned off while it runs. |
 | ABX Blind Test | Settings > Playback | Randomized hidden-X comparisons and scores. File comparisons require matched playable frame counts, sample rates, and channels; EQ comparisons cannot guarantee click-free coefficient changes. |
-| Jellyfin & Emby | Stream Media | API 17. Authenticated music library browsing and direct playback. Seeking depends on a supported finite source and the active native decoder. |
+| Jellyfin & Emby | Stream Media | API 19. Authenticated music library browsing and direct playback. Seeking depends on a supported finite source and the active native decoder. Download albums or artists to the SD card’s Jellyfin folder for offline listening. |
 | Audiobooks | Books | Browse audiobook files with File Manager; resume playback, use bookmarks and chapters, and set a sleep timer. Includes Reading Room layouts and icons. |
 | Podcasts | Stream Media | Search and subscribe, download episodes with progress, manage files with File Manager, and resume playback. Includes Reading Room layouts and icons. |
 
