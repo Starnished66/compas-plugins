@@ -1,4 +1,4 @@
-plugin.define({ id = "example.podcasts", name = "Podcasts", version = "1.9.3", api_min = 19 })
+plugin.define({ id = "example.podcasts", name = "Podcasts", version = "1.9.4", api_min = 19 })
 
 local T = {
     de = {
@@ -2912,6 +2912,70 @@ end
 -- 2 MiB is the most plugin.http_request allows.
 local FEED_MAX_BYTES = 2 * 1024 * 1024
 
+-- Biggest feed file fetched to disk; only the first FEED_MAX_BYTES are read.
+local FEED_FILE_LIMIT = 16 * 1024 * 1024
+local feed_downloads = {}
+
+-- A feed the server will not cut with Range: download it to a hidden cache
+-- file, then parse its first FEED_MAX_BYTES (the newest episodes come first).
+local function fetch_big_feed(show, first_open, url)
+    local function finish(message)
+        fetching[show.key] = nil
+        plugin.show_toast(tr(message))
+    end
+    local failed_text = "Could not load episodes. Try again."
+    local dest = ICON_ROOT .. "/feed-" .. plugin.md5(show.key):sub(1, 8) .. ".tmp"
+    if not plugin.has_capability("network.http.download_progress") or not plugin.mkdir(ICON_ROOT) then
+        finish("Feed is too large to load")
+        return
+    end
+    local job = { dest = dest }
+    local handle = start_request(plugin.download_file_async, url, dest, true, function(path, err)
+        if not feed_downloads[job] then
+            return
+        end
+        feed_downloads[job] = nil
+        if not path or err then
+            os.remove(dest)
+            finish(failed_text)
+            return
+        end
+        local f = io.open(path, "rb")
+        local body = f and read_upto(f, FEED_MAX_BYTES)
+        if f then
+            f:close()
+        end
+        os.remove(path)
+        if not body then
+            finish(failed_text)
+            return
+        end
+        fetching[show.key] = nil
+        feed_response(show, first_open, 200, body, nil)
+    end)
+    if not handle then
+        finish(failed_text)
+        return
+    end
+    job.handle, job.show = handle, show
+    feed_downloads[job] = true
+end
+
+-- Every tick: a feed download past the size limit is cancelled (its
+-- callback then never runs, so the cleanup happens here).
+local function watch_feed_downloads()
+    for job in pairs(feed_downloads) do
+        local progress = plugin.get_download_progress(job.handle)
+        if type(progress) == "table" and (tonumber(progress.downloaded) or 0) > FEED_FILE_LIMIT then
+            feed_downloads[job] = nil
+            plugin.cancel(job.handle)
+            os.remove(job.dest)
+            fetching[job.show.key] = nil
+            plugin.show_toast(tr("Feed is too large to load"))
+        end
+    end
+end
+
 local function request_feed(show, first_open)
     if fetching[show.key] then
         return
@@ -2955,6 +3019,12 @@ local function request_feed(show, first_open)
             -- server ignored Range, so it really is too large.
             if ranged and err == "io" then
                 err = "response_too_large"
+            end
+            if ranged and err == "response_too_large" then
+                defer(function()
+                    fetch_big_feed(show, first_open, url)
+                end)
+                return
             end
             fetching[show.key] = nil
             feed_response(show, first_open, status, body, err)
@@ -3536,6 +3606,13 @@ resolve_redirect = function(url, callback, on_handle, is_cancelled)
             end
             current = next_url
             defer(start)
+            return
+        end
+        -- The player drops a Location header of 768 bytes or more. From a
+        -- plain http URL the native download or stream follows the rest;
+        -- from https it could drop to http unseen, so that still fails.
+        if code >= 300 and code < 400 and not location and current:match("^http://") then
+            callback(current)
             return
         end
         if (code >= 200 and code < 300) or code == 206 then
@@ -4349,6 +4426,7 @@ interval_handle = plugin.set_interval(1, function()
         end
     end
     run_deferred()
+    watch_feed_downloads()
     service_downloads()
     local download = active_download
     if download and download.download_handle and plugin.has_capability("network.http.download_progress") then
