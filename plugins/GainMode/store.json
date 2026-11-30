@@ -1,4 +1,5 @@
 {
+  "publish": false,
   "description": "Switches between the stock Low and High Gain volume curves.",
   "category": "Audio",
   "author": "Compás"

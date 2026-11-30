@@ -2,5 +2,5 @@
   "description": "Stock-style sound tuning with adjustment ranges and named presets. Uses native MSEB processing on compatible firmware.",
   "category": "Audio",
   "author": "Comp\u00e1s",
-  "publish": true
+  "publish": false
 }

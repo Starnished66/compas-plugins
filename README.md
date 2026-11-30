@@ -77,7 +77,6 @@ These plugins require Plugin API 16 or 17, as declared by each package.
 | Volume Limiter | Settings > Sound | Quietly pulls software volume down to a configured ceiling. Volume events arrive at the firmware's notification cadence. |
 | AutoEQ Context | Settings > Sound | Selects local `.peq` profiles by folder, artist, or genre. Applies and restores runtime EQ without saving each track change. |
 | Output-Aware Sound | Settings > Sound | Selects a local `.peq` profile for wired, USB DAC, or Bluetooth output, including codec-specific Bluetooth rules. |
-| MSEB | Settings > Sound | Mood-based tone tuning on top of the parametric EQ, with backup and restore. |
 | Album Playback Rules | Settings > Playback | Overrides crossfade, gapless, ReplayGain mode, and playback order by album tags. Native playback settings persist; ReplayGain changes take effect on the next track. |
 | A-B Repeat | Settings > Playback | Decoder-frame loops for finite local FLAC, WAV, AIFF, and CAF up to 16-bit, at normal speed with crossfade off. |
 | Metronome | Settings > Playback, and More on players that support it | Tempo 20 to 300 BPM with tap tempo, time signatures from 1/4 to 12/8, subdivisions (eighths, triplets, sixteenths, quintuplets, sextuplets, swing) and accent, beat and subdivision clicks. Pauses music and plays a repeating click track; native looping keeps the current queue intact, and Stop can resume the previous track. Crossfade is turned off while it runs. |
