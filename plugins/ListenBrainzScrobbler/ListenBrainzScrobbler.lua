@@ -1341,6 +1341,7 @@ local CLIENT_NAME = "Compas"
 local CLIENT_VERSION = PLUGIN_VERSION
 local QUEUE_MAX_RECORDS = 100
 local QUEUE_MAX_BYTES = 65536
+local SUBMIT_BATCH_SIZE = 10
 local MAX_BACKOFF = 300
 local USER_AGENT = "Compas/1.0"
 local REQUEST_TIMEOUTS = { connect_timeout_ms = 8000, read_timeout_ms = 12000, total_timeout_ms = 20000 }
@@ -1387,6 +1388,7 @@ local current = nil
 local queue_full_told = false
 local queue_write_told = false
 local missing_api_told = false
+local batch_size_override = nil
 local refresh_main_list = function() end
 local current_main_handle = nil
 local main_refresh_pending = false
@@ -1806,6 +1808,14 @@ local function payload_for(item, kind)
   return { listen_type = kind, payload = { entry } }
 end
 
+local function payload_for_batch(items)
+  local listens = {}
+  for i = 1, #items do
+    listens[i] = payload_for(items[i], "single").payload[1]
+  end
+  return { listen_type = "import", payload = listens }
+end
+
 local function cancel_inflight()
   if inflight and inflight.handle then plugin.cancel(inflight.handle) end
   inflight = nil
@@ -1815,6 +1825,7 @@ end
 local function cancel_account_requests()
   account_generation = account_generation + 1
   cancel_inflight()
+  batch_size_override = nil
 end
 
 local function reset_account_state()
@@ -1859,18 +1870,24 @@ end
 
 local function submit_succeeded(ctx)
   local sent = load_sent(ctx.qid)
-  sent[ctx.id] = true
+  local sent_ids = {}
+  for _, id in ipairs(ctx.ids) do
+    sent[id] = true
+    sent_ids[id] = true
+  end
   if not save_sent(ctx.qid, sent) then return sync_failed(LIST_ERROR) end
   local items, kept = load_queue(ctx.key)
   if not items then return sync_failed(LIST_ERROR) end
   local remain = {}
   for i = 1, #items do
-    if items[i].id ~= ctx.id then remain[#remain + 1] = items[i] end
+    if not sent_ids[items[i].id] then remain[#remain + 1] = items[i] end
   end
   if not save_queue(ctx.key, remain, kept) then return sync_failed(CLEANUP_ERROR) end
   reset_backoff()
   plugin.storage.set("last_sent_at", tostring(os.time()))
-  mark_delivery(ctx, DELIVERY_SENT)
+  for _, id in ipairs(ctx.ids) do
+    mark_delivery({ id = id, qid = ctx.qid }, DELIVERY_SENT)
+  end
   sync_queue()
 end
 
@@ -1897,7 +1914,12 @@ local function apply_submit_result(ctx, status, err, headers)
     if status >= 200 and status < 300 then
       submit_succeeded(ctx)
     elseif status >= 400 and status < 500 then
-      submit_rejected(ctx)
+      if #ctx.ids > 1 then
+        batch_size_override = 1
+        sync_queue()
+      else
+        submit_rejected(ctx)
+      end
     else
       sync_failed(BUSY_ERROR)
     end
@@ -1905,9 +1927,9 @@ local function apply_submit_result(ctx, status, err, headers)
   refresh_main_list()
 end
 
--- The next listen to send. Listens already sent but not yet cleaned up, and
+-- Eligible listens to send. Listens already sent but not yet cleaned up, and
 -- listens version 1.1 held after a rejection, are removed on the way.
-local function next_listen(key, qid)
+local function next_listens(key, qid, limit)
   local items, kept = load_queue(key)
   if not items then return nil end
   local sent = load_sent(qid)
@@ -1916,7 +1938,9 @@ local function next_listen(key, qid)
     if not sent[items[i].id] and items[i].hold ~= 1 then remain[#remain + 1] = items[i] end
   end
   if #remain ~= #items and not save_queue(key, remain, kept) then return nil end
-  return remain[1]
+  local batch = {}
+  for i = 1, math.min(limit, #remain) do batch[i] = remain[i] end
+  return batch
 end
 
 local function start_send(ctx, body)
@@ -1954,15 +1978,30 @@ sync_queue = function()
   if not can_start_send() then return end
   local token = current_token()
   if not token then return end
+  local unreadable_queue = false
   for _, qid in ipairs(account_queue_ids(token)) do
     local key = queue_key(qid)
-    local item = next_listen(key, qid)
-    if item then
-      local body = encode_json(payload_for(item, "single"))
-      if not body then return sync_failed(SEND_ERROR) end
-      return start_send({ id = item.id, key = key, qid = qid, token = token, generation = account_generation }, body)
+    local batch = next_listens(key, qid, batch_size_override or SUBMIT_BATCH_SIZE)
+    if batch then
+      if #batch > 0 then
+        local body = encode_json(payload_for_batch(batch))
+        if not body then return sync_failed(SEND_ERROR) end
+        local ids = {}
+        for i = 1, #batch do ids[i] = batch[i].id end
+        return start_send({
+          id = ids[1],
+          ids = ids,
+          key = key,
+          qid = qid,
+          token = token,
+          generation = account_generation,
+        }, body)
+      end
+    else
+      unreadable_queue = true
     end
   end
+  if not unreadable_queue then batch_size_override = nil end
 end
 
 local function enqueue(record, qid)
