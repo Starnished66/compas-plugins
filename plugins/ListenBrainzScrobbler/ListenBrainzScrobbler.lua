@@ -1,5 +1,5 @@
 -- The one place the plugin version lives; the index builder reads define().
-local PLUGIN_VERSION = "1.2.1"
+local PLUGIN_VERSION = "1.2.2"
 plugin.define({ id = "compas.listenbrainz_scrobbler", name = "ListenBrainz Scrobbler", version = PLUGIN_VERSION, api_min = 19 })
 
 local T = {
