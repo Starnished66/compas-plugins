@@ -1,0 +1,24 @@
+{
+  "description": "Finishes the current track, then loads the next one paused. Adds an independent STP/OFF button and a matching Now Playing layout.",
+  "category": "Listening",
+  "author": "aCopperGod",
+  "preview": "preview.png",
+  "files": [
+    {
+      "src": "icon.png",
+      "dest": ".plugins/PauseAfterCurrent/icon.png"
+    },
+    {
+      "src": "layouts/pause_after.xml",
+      "dest": ".plugins/PauseAfterCurrent/layouts/pause_after.xml"
+    },
+    {
+      "src": "layouts/pause_after_320x480.xml",
+      "dest": ".plugins/PauseAfterCurrent/layouts/pause_after_320x480.xml"
+    },
+    {
+      "src": "layouts/pause_after/pause_after_icon.png",
+      "dest": ".plugins/PauseAfterCurrent/layouts/pause_after/pause_after_icon.png"
+    }
+  ]
+}

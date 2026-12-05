@@ -1,0 +1,90 @@
+<!--
+  The same layout for a 320x480 screen. The main file is pause_after.xml
+  (480x800). The mode button sits next to the native order button.
+  The icon folder is shared with the main layout.
+-->
+<component>
+    <animations>
+        <timeline name="lyrics_open">
+            <animation prop="opa" target="cover_img" start="255" end="50" duration="250"/>
+        </timeline>
+        <timeline name="lyrics_close">
+            <animation prop="opa" target="cover_img" start="50" end="255" duration="250"/>
+        </timeline>
+    </animations>
+
+    <view extends="lv_obj" width="#screen_w" height="#screen_h" scrollable="false"
+          style_bg_color="0x000000" style_bg_opa="255" style_border_width="0"
+          style_radius="0" style_pad_all="0">
+
+        <lv_obj name="cover_card" x="16" y="0" width="288" height="288" scrollable="false"
+                style_radius="0" style_clip_corner="true"
+                style_bg_opa="0" style_border_width="0" style_pad_all="0">
+            <lv_image name="cover_img" src="default_cover" align="center"/>
+        </lv_obj>
+
+        <lv_obj name="lyrics_area" x="0" y="33" width="320" height="255" scrollable="false"
+                style_bg_opa="0" style_border_width="0" style_pad_all="0"
+                style_text_color="0xffffff" style_text_align="center"/>
+        <lv_label name="lyrics_active" text="" hidden="true" style_text_color="0x1062f2"/>
+
+        <lv_image name="topbar_bg" src="topbar_bg" x="0" y="0" width="320" height="33"
+                  inner_align="stretch"/>
+        <lv_image name="bottom_panel" src="bottom_panel" x="0" y="288" width="320" height="192"
+                  inner_align="stretch"/>
+
+        <lv_obj x="14" y="294" width="244" height="content" scrollable="false"
+                flex_flow="column" style_pad_row="2"
+                style_bg_opa="0" style_border_width="0" style_pad_all="0">
+            <lv_label name="title" text="" width="100%" style_text_font="player_title"
+                      style_text_color="0xffffff"/>
+            <lv_label name="artist" text="" width="100%" style_text_font="player_meta"
+                      style_text_color="0x9a9a9a"/>
+        </lv_obj>
+
+        <lv_obj name="favorite_circle" x="262" y="292" width="44" height="44" scrollable="false"
+                style_radius="100" style_bg_opa="0" style_border_width="0" style_pad_all="0">
+            <lv_image name="favorite_icon" src="collect_out" width="36" height="36"
+                      inner_align="contain" align="center"/>
+        </lv_obj>
+
+        <lv_obj name="quality_pill" x="14" y="344" width="content" height="22" scrollable="false"
+                flex_flow="row" style_flex_cross_place="center"
+                style_bg_opa="0" style_border_width="0" style_pad_all="0">
+            <lv_label name="format_badge" text="" style_text_font="font_16" style_text_color="0x8a8a8a"/>
+        </lv_obj>
+        <lv_label name="song_count" text="" x="210" y="346" width="96" style_text_font="font_16"
+                  style_text_color="0x8a8a8a" style_text_align="right"/>
+
+        <lv_slider name="progress_slider" x="16" y="376" width="288" height="8"
+                   style_bg_color="0x3a3a3a" style_bg_opa="255" style_radius="6"/>
+        <lv_label name="pos_label" text="0:00" x="16" y="388" width="100" style_text_font="font_16"
+                  style_text_color="0x9a9a9a"/>
+        <lv_label name="dur_label" text="--:--" x="204" y="388" width="100" style_text_font="font_16"
+                  style_text_color="0x9a9a9a" style_text_align="right"/>
+
+        <!-- Narrow mode button between the order and previous buttons. -->
+        <lv_image name="order_btn" src="order" x="14" y="422" width="32" height="36" inner_align="contain"/>
+        <lv_button name="pause_after_btn" x="48" y="420" width="30" height="44" clickable="true"
+                   style_bg_color="0x2a2a2a" style_bg_opa="255" style_radius="6"
+                   style_border_width="0" style_pad_all="1"
+                   flex_flow="column" style_flex_cross_place="center" style_flex_main_place="center">
+            <event_cb trigger="clicked" callback="compas_action" user_data="pause_after_mode"/>
+            <lv_image name="plugin_pause_after_icon" src="pause_after_icon" width="16" height="16"
+                      inner_align="contain"/>
+            <lv_label name="plugin_pause_after_label" text="OFF" align="center"
+                      style_text_font="font_16" style_text_color="0xcfcfcf"/>
+        </lv_button>
+        <lv_image name="prev_btn" src="btn_prev" x="84" y="422" width="36" height="36" inner_align="contain"/>
+        <lv_image name="play_btn" src="btn_play" x="130" y="410" width="60" height="60" inner_align="contain"/>
+        <lv_image name="next_btn" src="btn_next" x="202" y="422" width="36" height="36" inner_align="contain"/>
+        <lv_image name="more_btn" src="ic_more" x="266" y="422" width="36" height="36" inner_align="contain"/>
+
+        <!-- Display only; the app owns volume. -->
+        <lv_slider name="volume_slider" width="100" height="10" hidden="true"/>
+
+        <!-- Transparent tap target below the status bar. -->
+        <lv_obj name="dismiss_btn" x="0" y="22" width="48" height="48" scrollable="false"
+                style_bg_opa="0" style_border_width="0"/>
+    </view>
+</component>
