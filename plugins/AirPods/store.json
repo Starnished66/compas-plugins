@@ -1,0 +1,51 @@
+{
+  "description": "Battery levels, noise control and press-and-hold modes for connected AirPods. Open in Home > Wireless > Bluetooth. Requires player API 20 or later.",
+  "category": "Audio",
+  "author": "Compás",
+  "files": [
+    {
+      "src": "images/adaptive.png",
+      "dest": ".plugins/AirPods/images/adaptive.png"
+    },
+    {
+      "src": "images/cancellation.png",
+      "dest": ".plugins/AirPods/images/cancellation.png"
+    },
+    {
+      "src": "images/headset.png",
+      "dest": ".plugins/AirPods/images/headset.png"
+    },
+    {
+      "src": "images/off.png",
+      "dest": ".plugins/AirPods/images/off.png"
+    },
+    {
+      "src": "images/short-case.png",
+      "dest": ".plugins/AirPods/images/short-case.png"
+    },
+    {
+      "src": "images/short-left.png",
+      "dest": ".plugins/AirPods/images/short-left.png"
+    },
+    {
+      "src": "images/short-right.png",
+      "dest": ".plugins/AirPods/images/short-right.png"
+    },
+    {
+      "src": "images/stem-case.png",
+      "dest": ".plugins/AirPods/images/stem-case.png"
+    },
+    {
+      "src": "images/stem-left.png",
+      "dest": ".plugins/AirPods/images/stem-left.png"
+    },
+    {
+      "src": "images/stem-right.png",
+      "dest": ".plugins/AirPods/images/stem-right.png"
+    },
+    {
+      "src": "images/transparency.png",
+      "dest": ".plugins/AirPods/images/transparency.png"
+    }
+  ]
+}

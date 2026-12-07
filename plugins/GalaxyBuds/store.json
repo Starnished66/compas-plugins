@@ -1,0 +1,107 @@
+{
+  "description": "Battery levels, model-specific noise modes and touch lock for Galaxy Buds. Requires headset.galaxy support.",
+  "category": "Audio",
+  "author": "Compás",
+  "files": [
+    {
+      "src": "images/adaptive.png",
+      "dest": ".plugins/GalaxyBuds/images/adaptive.png"
+    },
+    {
+      "src": "images/buds2-case.png",
+      "dest": ".plugins/GalaxyBuds/images/buds2-case.png"
+    },
+    {
+      "src": "images/buds2-left.png",
+      "dest": ".plugins/GalaxyBuds/images/buds2-left.png"
+    },
+    {
+      "src": "images/buds2-right.png",
+      "dest": ".plugins/GalaxyBuds/images/buds2-right.png"
+    },
+    {
+      "src": "images/cancellation.png",
+      "dest": ".plugins/GalaxyBuds/images/cancellation.png"
+    },
+    {
+      "src": "images/classic-case.png",
+      "dest": ".plugins/GalaxyBuds/images/classic-case.png"
+    },
+    {
+      "src": "images/classic-left.png",
+      "dest": ".plugins/GalaxyBuds/images/classic-left.png"
+    },
+    {
+      "src": "images/classic-right.png",
+      "dest": ".plugins/GalaxyBuds/images/classic-right.png"
+    },
+    {
+      "src": "images/fe-case.png",
+      "dest": ".plugins/GalaxyBuds/images/fe-case.png"
+    },
+    {
+      "src": "images/fe-left.png",
+      "dest": ".plugins/GalaxyBuds/images/fe-left.png"
+    },
+    {
+      "src": "images/fe-right.png",
+      "dest": ".plugins/GalaxyBuds/images/fe-right.png"
+    },
+    {
+      "src": "images/live-case.png",
+      "dest": ".plugins/GalaxyBuds/images/live-case.png"
+    },
+    {
+      "src": "images/live-left.png",
+      "dest": ".plugins/GalaxyBuds/images/live-left.png"
+    },
+    {
+      "src": "images/live-right.png",
+      "dest": ".plugins/GalaxyBuds/images/live-right.png"
+    },
+    {
+      "src": "images/off.png",
+      "dest": ".plugins/GalaxyBuds/images/off.png"
+    },
+    {
+      "src": "images/pro-case.png",
+      "dest": ".plugins/GalaxyBuds/images/pro-case.png"
+    },
+    {
+      "src": "images/pro-left.png",
+      "dest": ".plugins/GalaxyBuds/images/pro-left.png"
+    },
+    {
+      "src": "images/pro-right.png",
+      "dest": ".plugins/GalaxyBuds/images/pro-right.png"
+    },
+    {
+      "src": "images/pro2-case.png",
+      "dest": ".plugins/GalaxyBuds/images/pro2-case.png"
+    },
+    {
+      "src": "images/pro2-left.png",
+      "dest": ".plugins/GalaxyBuds/images/pro2-left.png"
+    },
+    {
+      "src": "images/pro2-right.png",
+      "dest": ".plugins/GalaxyBuds/images/pro2-right.png"
+    },
+    {
+      "src": "images/stem-case.png",
+      "dest": ".plugins/GalaxyBuds/images/stem-case.png"
+    },
+    {
+      "src": "images/stem-left.png",
+      "dest": ".plugins/GalaxyBuds/images/stem-left.png"
+    },
+    {
+      "src": "images/stem-right.png",
+      "dest": ".plugins/GalaxyBuds/images/stem-right.png"
+    },
+    {
+      "src": "images/transparency.png",
+      "dest": ".plugins/GalaxyBuds/images/transparency.png"
+    }
+  ]
+}

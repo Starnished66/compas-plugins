@@ -145,10 +145,14 @@ The lists that accept rows:
 | `"music_library"` | Settings > Library | Scanning, tagging, scrobbling |
 | `"power"` | Settings > Power | Battery and power tools |
 | `"system"` | Settings > System | Device and maintenance tools |
+| `"bluetooth"` | Home > Wireless > Bluetooth (API 20) | Headset settings and Bluetooth tools |
 
 Rows from different plugins share a list, up to 16 in `playback` or
 `music_audio` and 8 in other lists, and the list
-scrolls. Any other `list_id` is an error.
+scrolls. Bluetooth rows appear in a Plugins section before the device lists,
+including when Bluetooth is off; no section is shown without registered rows.
+They use the normal plugin load/unload and Refresh Plugins lifecycle.
+Any other `list_id` is an error.
 
 Use `plugin.has_capability("ui.player_menu")` before registering a `"player"`
 row. Its callback runs when the action is tapped and may open a plugin screen
@@ -185,13 +189,13 @@ plugin.define({
 
 ### Checking what the player supports
 
-- `plugin.api_version()` returns the API version, `19` on player builds that include API 19 (check it; older firmware reports less).
+- `plugin.api_version()` returns the API version, `20` on player builds that include API 20 (check it; older firmware reports less).
 - `plugin.has_capability(name)` returns whether one feature exists. Prefer it
   over `api_min` when you only need one feature. Tokens:
 
   | Area | Tokens |
   | --- | --- |
-  | UI | `ui.list`, `ui.settings`, `ui.row_width`, `ui.text_input`, `ui.confirmation`, `ui.toast`, `ui.progress`, `ui.screenshot`, `ui.theme`, `ui.theme_refresh`, `ui.reload`, `ui.home_layout`, `ui.home_tiles`, `ui.launcher_layout`, `ui.home_background`, `ui.lock_screen`, `ui.button_lock`, `ui.quick_toggle`, `ui.text_view`, `ui.text_view_images`, `ui.list_grid`, `ui.list_showing`, `ui.list_update`, `ui.list_scroll_reset`, `ui.list_wrap`, `ui.settings_list_wrap`, `ui.settings_list_10_sliders`, `ui.order_editor`, `ui.player_layout_xml`, `ui.now_playing.set_image`, `ui.now_playing.set_text`, `ui.file_manager`, `ui.file_picker`, `ui.color_picker`, `ui.list_hold`, `ui.menu`, `ui.text_view_style`, `ui.text_view_replace`, `ui.startup_image` |
+  | UI | `ui.list`, `ui.settings`, `ui.settings_status`, `ui.row_width`, `ui.text_input`, `ui.confirmation`, `ui.toast`, `ui.progress`, `ui.screenshot`, `ui.theme`, `ui.theme_refresh`, `ui.reload`, `ui.home_layout`, `ui.home_tiles`, `ui.launcher_layout`, `ui.home_background`, `ui.lock_screen`, `ui.button_lock`, `ui.quick_toggle`, `ui.text_view`, `ui.text_view_images`, `ui.list_grid`, `ui.list_showing`, `ui.list_update`, `ui.list_scroll_reset`, `ui.list_wrap`, `ui.settings_list_wrap`, `ui.settings_list_10_sliders`, `ui.order_editor`, `ui.player_layout_xml`, `ui.now_playing.set_image`, `ui.now_playing.set_text`, `ui.file_manager`, `ui.file_picker`, `ui.color_picker`, `ui.list_hold`, `ui.menu`, `ui.text_view_style`, `ui.text_view_replace`, `ui.startup_image` |
   | Playback and audio | `playback.control`, `playback.state`, `playback.events`, `playback.lyrics_refresh`, `playback.progress`, `playback.remote`, `playback.remote_resolve`, `playback.transport_skip`, `playback.speed`, `playback.format`, `playback.output_info`, `playback.silent_volume`, `playback.transient_volume`, `playback.output_events`, `playback.settings`, `playback.ab_loop`, `playback.ab_switch`, `playback.http_seek`, `audio.loop`, `audio.peq`, `audio.peq.transient`, `audio.peq.state`, `audio.stereo_width`, `audio.mono`, `audio.crossfeed`, `audio.crossfeed.angle`, `audio.hw_volume_curve`, `audio.mseb.stock`, `audio.soundstage` |
   | Files | `filesystem.sd`, `filesystem.realpath`, `filesystem.mkdir`, `filesystem.playlists`, `filesystem.file_ops` |
   | Language | `i18n.tr` |
@@ -225,6 +229,7 @@ plugin.define({
 | 17 | Consolidated additions after API 16: player-layout actions and owner-scoped background layout restoration; native hardware button lock and its event; top-level Music submenu plugin actions and native confirmation dialogs; current-track lyrics refresh; and the instrument dashboard layout. Plugins using these features require API 17, and the store rejects installation on older firmware. |
 | 18 | Player builds from the next release after 17: `plugin.network_status()` and the `network_changed` event (capability `network.status`). Also `plugin.realpath()` (capability `filesystem.realpath`) and `plugin.now_playing.set_image()` / `plugin.now_playing.set_text()` for custom widgets in plugin XML Now Playing layouts (capabilities `ui.now_playing.set_image`, `ui.now_playing.set_text`). Prefer feature detection with `has_capability("network.status")` over raising `api_min`. |
 | 19 | `show_list` `on_hold` (capability `ui.list_hold`), `plugin.show_menu()` (`ui.menu`), and the `show_text_view` options `text_size` and `colors` (`ui.text_view_style`) and `on_end` and `replace` (`ui.text_view_replace`), and `plugin.language()` / `plugin.tr()` (`i18n.tr`). |
+| 20 | Native status settings layout (`ui.settings_status`), settings-list handles and `is_settings_showing(handle)`, and AAP headset control (`headset.aap`); status `tabs_title`, non-interactive rows (`ui.settings_text`), explicit backend selection via `headset_open`, Galaxy control (`headset.galaxy`), headset `noise_modes` and `settings`, `headset_set_setting`, shared pages (`headset.page`), and the `"bluetooth"` list target (8 shared rows). |
 
 All of these are additions; older plugins keep working.
 
@@ -440,6 +445,43 @@ caption on the second settings tile). Markers describe the configured pattern;
 they are not an audio-synchronized beat animation. `update = true` uses the
 same stable-title update behavior as lists. A dashboard cannot include a lock
 screen preview. Require `api_min = 17` when using this layout.
+
+API 20 adds `{type = "text", label = "...", wrap = true}` for a
+non-interactive settings row with no callback or chevron (`ui.settings_text`).
+
+API 20 adds `options.layout = "status"` (`ui.settings_status`) for a native
+status panel followed by ordinary `row` and `toggle` items. Supply `gauges`
+with 1 to 4 entries: `{ image = "Plugin/images/item.png", label = "Battery",
+percent = 75, charging = false }`. Images are optional plugin PNG paths,
+resolved like row icons, tinted to the foreground; missing images are skipped.
+`percent` is an integer from 0 to 100 or nil (shown as `-`). Rings use the theme
+foreground, or the status bar warning red below 5% when not charging. The
+charging mark uses the same colour and the player's symbol font.
+
+Optional `options.caption` is plain text above the gauges in the muted label
+style (at most 95 bytes, no line breaks). It stays on one line, ellipsizes to
+fit, and is hidden when omitted or empty. `update = true` updates or clears
+it in place. Product names should be supplied without translation.
+
+API 20 adds optional `options.tabs_title` (at most 95 bytes), a muted settings
+section header above the tabs. It wraps and updates or clears in place with
+`update = true`; omitted, empty, or tabless titles are hidden.
+
+Optional `tabs` contains 2 to 4 entries `{ icon = "Plugin/images/mode.png",
+label = "Mode", selected = true, on_select = function() end }`. Tabs use the
+native pill builder and accent selection. Each label wraps beneath its icon
+below the pill (a missing icon leaves a centered label inside the pill). Rows and tabs together fit the
+24-entry settings limit. Status panels cannot include sliders or previews.
+`update = true` finds the same live title; gauge and tab changes and ordinary
+row labels/values update existing widgets without rebuilding. Changing the
+ordinary row structure replaces only those rows. Fonts, spacing and scrolling
+follow the current board and theme.
+
+`show_settings_list` now returns a handle. `plugin.is_settings_showing(handle)`
+is true only while that handle belongs to this plugin's foremost settings
+page; an update supersedes its previous handle. Poll only while it is showing.
+Gate this layout and handle API with `ui.settings_status` for an older-player
+list fallback, or require `api_min = 20`.
 
 - `row`: `on_select()` runs on tap. Open another `show_settings_list` from it
   for a nested submenu.
@@ -1534,6 +1576,34 @@ appear there immediately.
 
 ## Sound
 
+### Shared headset pages (API 20)
+
+Require `api_min = 20` when using this helper.
+
+`plugin.headset_page(config)` (`headset.page`) registers an owner-scoped entry on
+the Bluetooth page and a one-second visible-page poll. It starts a headset session only when opened. Unload clears the normal menu, timer, page callbacks and headset owner.
+The built-in helper shares battery gauges, mode tabs and connection text.
+Shared page translations come from the player catalogs in all 13 translated
+languages. Plugins keep their own strings in `locales` and may override shared
+labels. Lookup uses a string in the active-language plugin table, then its base-language
+table, then the `headset` context, the general catalog, and English.
+The helper supplies the translated Noise Cancelling section title
+and Off / ANC On / Transparency / Adaptive mode labels, filtered by supported
+modes and `first_mode`. Images remain plugin assets, generated with `tools/headset_art.py`.
+
+Configuration: `name` (1-63 bytes), `backend` (registered protocol id), `images`
+(relative asset directory ending in `/`), `family(state)` returning an image
+basename, optional single-battery flag and optional omit-case flag; optional
+`locales`, `first_mode` (1, or 2 to omit Off), and `rows(state, tr, refresh)`.
+The rows callback returns ordinary settings rows and can call `refresh()` after
+a write. Names are limited to 40 bytes for families, 23 for backends, 160 for
+image directories. Embedded NULs and invalid asset paths are rejected. The
+helper uses the existing settings/status validation and generation-safe handles.
+
+`headset_set_setting(key, value)` accepts a nonempty key under 24 bytes and a
+32-bit integer. Each backend validates writable keys, values and model support;
+unsupported or unknown settings return false.
+
 ### EQ ownership backups
 
 Paths below are relative to `plugin.sd_root()`:
@@ -1749,6 +1819,52 @@ local T = { es = { ["Chapters"] = "Capítulos" } }
 local function tr(s) return plugin.tr(s, T) end
 plugin.show_toast(tr("End of book"))
 ```
+
+### Headset control (`headset.aap`, `headset.galaxy`)
+
+Check `plugin.has_capability("headset.aap")` or `"headset.galaxy"` before use.
+AAP uses Bluetooth L2CAP; Galaxy uses RFCOMM with SDP channel discovery.
+Both use the connected A2DP device and one shared worker. No permission declaration is needed.
+`plugin.headset_open("aap" | "galaxy")` selects and acquires a backend for this
+plugin. Existing callers default to AAP. Check the corresponding capability.
+Galaxy discovers its service UUIDs even for renamed devices and reports connected
+only after a validated status frame. Unconfirmed sessions close after three
+seconds so another owned backend can be tried. The discovered service selects
+wire framing. The Bluetooth name hints at model-specific controls and artwork;
+a modern service clears an original Buds hint. Without a usable hint, matching
+known device IDs in extended status select the model. Missing, unknown or
+conflicting IDs retain Galaxy Buds with round artwork and battery information only. The first call acquires
+one service reference per plugin and starts the worker. Unloading or a failed
+load releases that reference; the last release closes the socket and joins
+the worker. With no user the service has no worker or socket, even in fake mode.
+
+- `plugin.headset_get_state()` returns `connected`, `model` (AAP: 0 unknown,
+  1/2/3/4 generations, 5 Pro, 6 Max), `model_number`, `name`, `have_battery`,
+  `left`, `right`, `single`, `case`, `noise`, `cycle`, `cycle_known`, `serial`,
+  and `capabilities = { noise, adaptive, cycle }`.
+- Each battery is `{ known, percent, charge }`. Charge is 0 unknown,
+  1 charging, 2 not charging, 3 absent. Unknown/absent levels should not
+  display a percentage. A disconnected state has no usable readings.
+- It also returns `noise_modes = {{id=1, supported=true}, ...}` for
+  modes 1 through 4, and `settings` containing known backend values.
+  Galaxy model 0 is unknown; IDs 1..9 are Buds, Buds+, Live, Pro, Buds2, Buds2 Pro,
+  FE, Buds3, Buds3 Pro. Original Buds have no reported case level.
+- `plugin.headset_set_setting("touch_lock", 0 | 1)` controls Galaxy touch
+  lock on Buds through FE after a settings report arrives, preserving reported
+  gesture options. Stem-model touch writes are withheld pending layout validation.
+  Galaxy exposes Off/ambient on Buds and Buds+, Off/ANC on Live and Buds3,
+  and Off/ANC/ambient on Pro, Buds2, Buds2 Pro and FE. Buds3 Pro also
+  supports adaptive. Buds3 ambient is exposed only if reported by the device.
+- `plugin.headset_set_noise(mode)` accepts 1 Off, 2 cancellation,
+  3 transparency, 4 adaptive. Unsupported modes return false.
+- `plugin.headset_set_cycle(mask)` uses bits 2 cancellation, 4 transparency,
+  8 adaptive. At least two supported modes must be selected. Unsupported
+  choices return false. Invalid arguments raise a Lua error.
+
+Setters return whether the request was accepted for queuing. Writes are
+queued and optimistic, not a hardware acknowledgement. Poll snapshots from
+a plugin timer while its page is visible; `serial` changes with readings.
+No polling is added to player hot paths. The worker follows A2DP transitions.
 
 ### `plugin.network_status()` (API 18)
 
