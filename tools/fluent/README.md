@@ -1,0 +1,1 @@
+Headphones Sound Wave and Mic Sparkle (48 regular) from Microsoft Fluent UI System Icons, https://github.com/microsoft/fluentui-system-icons/tree/01621fd8adfdf16355d997c5bb144d00a9fc6ce8, licensed under MIT (see LICENSE).

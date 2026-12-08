@@ -1,4 +1,4 @@
-plugin.define({ id = "compas.galaxybuds", name = "Galaxy Buds", version = "1.0.0", api_min = 20 })
+plugin.define({ id = "compas.galaxybuds", name = "Galaxy Buds", version = "1.0.3", api_min = 20 })
 
 local T = {
     de = {
@@ -41,10 +41,10 @@ local T = {
         ["Touch lock"] = "触控锁定",
     },
 }
-local families = {"classic", "classic", "live", "pro", "buds2", "pro2", "fe", "stem", "stem"}
+local families = {"classic", "classic", "live", "round", "round", "round", "round", "stem", "stem"}
 plugin.headset_page({
     name = "Galaxy Buds", backend = "galaxy", images = "GalaxyBuds/images/", locales = T,
-    family = function(state) return families[state.model] or "buds2", false, state.model == 1 end,
+    family = function(state) return families[state.model] or "round", false, state.model == 1 end,
     rows = function(state, tr, refresh)
         if state.settings.touch_lock == nil then return {} end
         return {{type = "toggle", label = tr("Touch lock"), value = state.settings.touch_lock == 1,

@@ -1,4 +1,4 @@
-plugin.define({ id = "compas.airpods", name = "AirPods", version = "1.0.0", api_min = 20 })
+plugin.define({ id = "compas.airpods", name = "AirPods", version = "1.0.2", api_min = 20 })
 
 local T = {
     de = {

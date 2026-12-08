@@ -46,6 +46,10 @@
     {
       "src": "images/transparency.png",
       "dest": ".plugins/AirPods/images/transparency.png"
+    },
+    {
+      "src": "LICENSE-Fluent.txt",
+      "dest": ".plugins/AirPods/LICENSE-Fluent.txt"
     }
   ]
 }

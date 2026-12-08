@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Original geometric headset glyphs. Regenerate with Python 3 and Pillow.
+"""Headset glyphs. Regenerate with Python 3, Pillow and CairoSVG.
 
 White RGBA masks are recolored by Compás. Coordinates describe our own simple
-rounded shapes; no external artwork or symbol fonts are used. Supersampling
+rounded shapes; noise-mode icons also use licensed Fluent artwork. Supersampling
 keeps the same two-pixel line weight at the smallest 24-pixel icon size.
 """
 from pathlib import Path
