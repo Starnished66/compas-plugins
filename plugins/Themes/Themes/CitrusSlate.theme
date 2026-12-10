@@ -9,8 +9,8 @@ icon_root=theme2
 home_mode=list
 home_row_gap=8
 
-tile.music.bg_color=0xD9EE82
-tile.music.text_color=0x263219
+tile.music.bg_color=0x202D35
+tile.music.text_color=0xE2ECAF
 tile.music.radius=36
 tile.music.height=108
 tile.music.width=460

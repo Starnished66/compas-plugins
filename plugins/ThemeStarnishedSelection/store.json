@@ -1,0 +1,16 @@
+{
+  "description": "Cool slate with bright citrus text, on Home tiles.",
+  "category": "Customization",
+  "author": "Compás",
+  "preview": "StarnishedSelection.png",
+  "files": [
+    {
+      "src": "StarnishedSelection.theme",
+      "dest": "Themes/StarnishedSelection.theme"
+    },
+    {
+      "src": "StarnishedSelection.png",
+      "dest": "Themes/StarnishedSelection.png"
+    }
+  ]
+}

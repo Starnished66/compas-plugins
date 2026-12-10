@@ -1,0 +1,34 @@
+# StarnishedSelection: Citrus Slate colours with a tile Home and white labels.
+name=Starnished Selection
+screen=0x131B20
+card=0x202D35
+list_row=0x202D35
+text_primary=0xF1F5F6
+text_muted=0xA8B6BC
+icon_root=theme2
+home_mode=tile
+home_tile_gap=10
+
+tile.music.bg_color=0x202D35
+tile.music.text_color=0xFFFFFF
+tile.music.radius=30
+
+tile.stream_media.bg_color=0x202D35
+tile.stream_media.text_color=0xFFFFFF
+tile.stream_media.radius=30
+
+tile.wireless.bg_color=0x202D35
+tile.wireless.text_color=0xFFFFFF
+tile.wireless.radius=30
+
+tile.books.bg_color=0x202D35
+tile.books.text_color=0xFFFFFF
+tile.books.radius=30
+
+tile.settings.bg_color=0x202D35
+tile.settings.text_color=0xFFFFFF
+tile.settings.radius=30
+
+tile.dac.bg_color=0x202D35
+tile.dac.text_color=0xFFFFFF
+tile.dac.radius=30
