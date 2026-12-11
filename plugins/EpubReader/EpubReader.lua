@@ -1,7 +1,7 @@
 plugin.define({
     id = "example.epub_reader",
     name = "EPUB Reader",
-    version = "2.3.0",
+    version = "2.3.1",
     api_min = 19,
 })
 
@@ -10,6 +10,7 @@ plugin.define({
 -- pt_BR and pt_PT.
 local T = {
     de = {
+        ["Opening book"] = "Buch wird geöffnet",
         ["Chapters"] = "Kapitel",
         ["Font size"] = "Schriftgröße",
         ["Background colour"] = "Hintergrundfarbe",
@@ -40,6 +41,7 @@ local T = {
         ["Could not open this book"] = "Dieses Buch konnte nicht geöffnet werden",
     },
     es = {
+        ["Opening book"] = "Abriendo libro",
         ["Chapters"] = "Capítulos",
         ["Font size"] = "Tamaño de letra",
         ["Background colour"] = "Color de fondo",
@@ -70,6 +72,7 @@ local T = {
         ["Could not open this book"] = "No se pudo abrir este libro",
     },
     fi = {
+        ["Opening book"] = "Avataan kirjaa",
         ["Chapters"] = "Luvut",
         ["Font size"] = "Fontin koko",
         ["Background colour"] = "Taustaväri",
@@ -100,6 +103,7 @@ local T = {
         ["Could not open this book"] = "Kirjaa ei voitu avata",
     },
     fr = {
+        ["Opening book"] = "Ouverture du livre",
         ["Chapters"] = "Chapitres",
         ["Font size"] = "Taille de police",
         ["Background colour"] = "Couleur de fond",
@@ -130,6 +134,7 @@ local T = {
         ["Could not open this book"] = "Impossible d'ouvrir ce livre",
     },
     it = {
+        ["Opening book"] = "Apertura del libro",
         ["Chapters"] = "Capitoli",
         ["Font size"] = "Dimensione carattere",
         ["Background colour"] = "Colore di sfondo",
@@ -160,6 +165,7 @@ local T = {
         ["Could not open this book"] = "Impossibile aprire questo libro",
     },
     ja = {
+        ["Opening book"] = "本を開いています",
         ["Chapters"] = "章",
         ["Font size"] = "文字サイズ",
         ["Background colour"] = "背景色",
@@ -190,6 +196,7 @@ local T = {
         ["Could not open this book"] = "この本を開けませんでした",
     },
     nl = {
+        ["Opening book"] = "Boek openen",
         ["Chapters"] = "Hoofdstukken",
         ["Font size"] = "Lettergrootte",
         ["Background colour"] = "Achtergrondkleur",
@@ -220,6 +227,7 @@ local T = {
         ["Could not open this book"] = "Dit boek kon niet worden geopend",
     },
     pt = {
+        ["Opening book"] = "Abrindo livro",
         ["Chapters"] = "Capítulos",
         ["Font size"] = "Tamanho da fonte",
         ["Background colour"] = "Cor de fundo",
@@ -250,6 +258,7 @@ local T = {
         ["Could not open this book"] = "Não foi possível abrir este livro",
     },
     ru = {
+        ["Opening book"] = "Открытие книги",
         ["Chapters"] = "Главы",
         ["Font size"] = "Размер шрифта",
         ["Background colour"] = "Цвет фона",
@@ -280,6 +289,7 @@ local T = {
         ["Could not open this book"] = "Не удалось открыть эту книгу",
     },
     uk = {
+        ["Opening book"] = "Відкриття книги",
         ["Chapters"] = "Розділи",
         ["Font size"] = "Розмір шрифту",
         ["Background colour"] = "Колір тла",
@@ -310,6 +320,7 @@ local T = {
         ["Could not open this book"] = "Не вдалося відкрити цю книгу",
     },
     vi = {
+        ["Opening book"] = "Đang mở sách",
         ["Chapters"] = "Chương",
         ["Font size"] = "Cỡ chữ",
         ["Background colour"] = "Màu nền",
@@ -340,6 +351,7 @@ local T = {
         ["Could not open this book"] = "Không mở được sách này",
     },
     zh_CN = {
+        ["Opening book"] = "正在打开图书",
         ["Chapters"] = "章节",
         ["Font size"] = "字体大小",
         ["Background colour"] = "背景颜色",
@@ -510,8 +522,7 @@ local function resolve_href(opf_dir, href)
     return result
 end
 
--- Cache the resolved path on the manifest item. A repeated spine id
--- reuses it instead of resolving the href again.
+-- Cache a selected item's resolved path for later TOC and cover reads.
 local function resolved_href(item, base_dir)
     if not item then
         return nil
@@ -929,12 +940,14 @@ end
 
 -- Spine and table of contents are capped to bound memory.
 local MAX_SPINE = 10000
+local MAX_OPF_ITEMS = 25000 -- manifest items plus spine itemrefs
 
-local function parse_opf(opf, book_path)
+local function parse_opf(opf, book_path, opf_dir)
     local unclosed = {}
     local dc_title, fallback_title, creator
-    local manifest = {}
-    local spine_ids = {}
+    local manifest, images = {}, {}
+    local spine = {}
+    local item_count = 0
     local spine_truncated = false
     local ncx_item, nav_item
     local cover_meta_id, cover_property_item, cover_named_item
@@ -946,6 +959,12 @@ local function parse_opf(opf, book_path)
             break
         end
         p = gt + 1
+        if lname == "item" or lname == "itemref" then
+            item_count = item_count + 1
+            if item_count > MAX_OPF_ITEMS then
+                return nil, "entry_too_large"
+            end
+        end
         if lname == "title" or lname == "creator" then
             local text
             text, p = element_text(opf, gt, lname, unclosed)
@@ -962,26 +981,23 @@ local function parse_opf(opf, book_path)
             local attrs = parse_attributes(opf:sub(lt, gt))
             local id = attrs["id"]
             if id and id ~= "" then
-                local it = {
-                    href = take_href(attrs["href"] or ""),
-                    media = attrs["media-type"] or "",
-                    properties = attrs["properties"] or "",
-                }
-                manifest[id] = it
-                if it.media:lower() == "application/x-dtbncx+xml" and not ncx_item then
-                    ncx_item = it
+                local href = take_href(attrs["href"] or "")
+                local media = (attrs["media-type"] or ""):lower()
+                local properties = attrs["properties"]
+                manifest[id] = href
+                if media == "application/x-dtbncx+xml" and not ncx_item then
+                    ncx_item = { href = href }
                 end
-                if has_property(it.properties, "nav") and not nav_item then
-                    nav_item = it
+                if has_property(properties, "nav") and not nav_item then
+                    nav_item = { href = href }
                 end
-                if it.media:lower():find("^image/") then
-                    if has_property(it.properties, "cover-image") then
-                        cover_property_item = cover_property_item or it
-                    elseif
-                        not cover_named_item
-                        and (id:lower():find("cover", 1, true) or it.href:lower():find("cover", 1, true))
-                    then
-                        cover_named_item = it
+                images[id] = media:find("^image/") and true or nil
+                if images[id] then
+                    if has_property(properties, "cover-image") then
+                        cover_property_item = cover_property_item or { href = href }
+                    elseif not cover_named_item
+                        and (id:lower():find("cover", 1, true) or href:lower():find("cover", 1, true)) then
+                        cover_named_item = { href = href }
                     end
                 end
             end
@@ -994,8 +1010,8 @@ local function parse_opf(opf, book_path)
         elseif lname == "itemref" then
             local idref = parse_attributes(opf:sub(lt, gt))["idref"]
             if idref and idref ~= "" then
-                if #spine_ids < MAX_SPINE then
-                    spine_ids[#spine_ids + 1] = idref
+                if #spine < MAX_SPINE then
+                    spine[#spine + 1] = idref
                 elseif not spine_truncated then
                     plugin.show_toast(tr("Spine truncated"))
                     spine_truncated = true
@@ -1006,17 +1022,25 @@ local function parse_opf(opf, book_path)
 
     local cover_item = cover_property_item
     if not cover_item and cover_meta_id then
-        local it = manifest[cover_meta_id]
-        if it and it.media:lower():find("^image/") then
-            cover_item = it
+        if images[cover_meta_id] then
+            cover_item = { href = manifest[cover_meta_id] }
         end
+    end
+
+    -- Resolve each ID once, including repeated chapters with long paths.
+    -- IDs and unused manifest entries are transient; false preserves missing slots.
+    local resolved = {}
+    for i, id in ipairs(spine) do
+        if resolved[id] == nil then
+            resolved[id] = resolved_href({ href = manifest[id] or "" }, opf_dir) or false
+        end
+        spine[i] = resolved[id]
     end
 
     return {
         title = dc_title or fallback_title or basename(book_path),
         author = creator,
-        manifest = manifest,
-        spine_ids = spine_ids,
+        spine = spine,
         ncx_item = ncx_item,
         nav_item = nav_item,
         cover_item = cover_item or cover_named_item,
@@ -1105,15 +1129,17 @@ local function parse_nav_toc(nav, resolve, book)
     end
 end
 
--- Parsing costs about the same per tag on the player, so these counts keep
--- one plugin call well under its time limit (about 3000 chapters).
-local MAX_OPF_ITEMS = 6500 -- manifest items plus spine itemrefs
+-- Larger tables of contents fall back to numbered chapters.
 local MAX_TOC_LINKS = 3000
 
 -- Occurrences of pattern in s, counted without parsing. Patterns allow a
 -- namespace prefix (opf:item) like the parser does.
 local function count_matches(s, pattern)
-    return select(2, s:gsub(pattern, ""))
+    local count = 0
+    for _ in s:gmatch(pattern) do
+        count = count + 1
+    end
+    return count
 end
 
 -- User text for a zip failure reason.
@@ -1129,7 +1155,7 @@ local function open_error_text(reason)
     return tr("Could not open this book")
 end
 
--- Container and OPF only: title, author, manifest, spine and cover.
+-- Container and OPF only: title, author, resolved spine and cover.
 -- quiet skips the error toasts (background cover preparation). Returns
 -- nil and the reason on failure.
 local function read_opf(book_path, quiet)
@@ -1155,15 +1181,14 @@ local function read_opf(book_path, quiet)
     if not opf_bytes then
         return fail(opf_err)
     end
-    if count_matches(opf_bytes, "<[%w_%.%-]*:?item") > MAX_OPF_ITEMS then
-        return fail("entry_too_large")
-    end
-
-    local book = parse_opf(opf_bytes, book_path)
     local opf_dir = document_dir(opf_path)
     if opf_dir == nil then
         local message = tr("No OPF in container.xml")
         return fail(message, message)
+    end
+    local book, parse_err = parse_opf(opf_bytes, book_path, opf_dir)
+    if not book then
+        return fail(parse_err)
     end
     book.opf_dir = opf_dir
     return book
@@ -1178,11 +1203,12 @@ end
 -- The last book read, so the chapter list only adds the table of contents.
 local book_memo = { path = nil, book = nil }
 
--- OPF only: cheap enough for one plugin call even with thousands of chapters.
+-- Reuse the compact OPF data when opening chapters or their list.
 local function parse_book(book_path)
     if book_memo.path == book_path then
         return book_memo.book
     end
+    book_memo.path, book_memo.book = nil, nil
     local book = read_opf(book_path)
     if not book then
         return nil
@@ -1191,8 +1217,7 @@ local function parse_book(book_path)
     -- titles holds the first table of contents title of each spine chapter,
     -- toc every entry in order, spine_of the first spine index of a chapter.
     local titles, spine_of = {}, {}
-    for i, idref in ipairs(book.spine_ids) do
-        local href = resolved_href(book.manifest[idref], book.opf_dir)
+    for i, href in ipairs(book.spine) do
         if href then
             titles[href] = ""
             spine_of[href] = spine_of[href] or i
@@ -1261,8 +1286,7 @@ local function save_pos(book_path, index, byte_offset)
 end
 
 local function chapter_href(book, index)
-    local idref = book.spine_ids[index]
-    return resolved_href(idref and book.manifest[idref], book.opf_dir)
+    return book.spine[index] or nil
 end
 
 -- Covers and chapter pictures are scaled once into LVGL images under
@@ -1514,10 +1538,15 @@ local function block_content(blocks)
 end
 
 -- First spine item from index on, in direction step, with text or a picture.
--- Returns its index, blocks and href, or nil and the last error.
+-- Returns content, the last error, or a continuation index after a short batch.
 local function find_chapter(book_path, book, index, step)
     local last_err
-    while index >= 1 and index <= #book.spine_ids do
+    local remaining = 8
+    while index >= 1 and index <= #book.spine do
+        if remaining == 0 then
+            return nil, last_err, nil, index
+        end
+        remaining = remaining - 1
         local blocks, href, err = read_blocks(book_path, book, index)
         if blocks then
             local text, pic = block_content(blocks)
@@ -1553,8 +1582,30 @@ end
 -- start = { offset = bytes } or { page = n } or { title = heading text },
 -- or nil for the first page. ctx = { list = handle of the screen it was
 -- opened from } or { replace = true } to swap the content of the open view.
-local function open_chapter(book_path, book, index, step, start, ctx)
-    local found, blocks, href = find_chapter(book_path, book, index, step) -- on failure, blocks is the error
+local function open_chapter(book_path, book, index, step, start, ctx, pending)
+    if not pending then
+        chapter_generation = chapter_generation + 1
+    end
+    local generation = chapter_generation
+    local found, blocks, href, next_index = find_chapter(book_path, book, index, step)
+    if next_index then
+        if not pending then
+            plugin.show_toast(tr("Opening book"))
+        end
+        local last_err = blocks or (pending and pending.err)
+        queue_job({ prep = function()
+            if generation ~= chapter_generation then
+                return
+            end
+            if not ctx.replace and not (ctx.list and plugin.is_list_showing(ctx.list)) then
+                return
+            end
+            open_chapter(book_path, book, next_index, step,
+                start and not start.offset and start or nil, ctx, { err = last_err })
+        end }, true)
+        return
+    end
+    blocks = blocks or (pending and pending.err)
     if not found then
         if not ctx.replace then
             plugin.show_toast(blocks or tr("Nothing to read"))
@@ -1582,8 +1633,6 @@ local function open_chapter(book_path, book, index, step, start, ctx)
         end
     end
 
-    chapter_generation = chapter_generation + 1
-    local generation = chapter_generation
     local ready = {}
     local deferred = false
 
@@ -1637,6 +1686,7 @@ local function open_chapter(book_path, book, index, step, start, ctx)
                 save_pos(book_path, index, byte_offset)
             end,
             on_close = function(_, byte_offset)
+                chapter_generation = chapter_generation + 1
                 save_pos(book_path, index, byte_offset)
             end,
             replace = ctx.replace,
@@ -1717,12 +1767,13 @@ local function open_chapters(book_path)
     if not book then
         return
     end
-    if #book.spine_ids == 0 then
+    if #book.spine == 0 then
         plugin.show_toast(tr("Empty spine"))
         return
     end
 
     local entries = {}
+    local numbered = #book.toc == 0 and #book.spine > MAX_LIST_ROWS
     if #book.toc > 0 then
         for _, t in ipairs(book.toc) do
             -- A #id is found by its heading; without a match, the file's start.
@@ -1732,13 +1783,8 @@ local function open_chapters(book_path)
                 entries[#entries + 1] = { label = t.title, index = index, heading = heading }
             end
         end
-    elseif #book.spine_ids > MAX_LIST_ROWS then
-        -- Reading every chapter would take too long.
-        for i = 1, #book.spine_ids do
-            entries[i] = { label = string.format(tr("Section %d"), i), index = i }
-        end
-    else
-        for i = 1, #book.spine_ids do
+    elseif not numbered then
+        for i = 1, #book.spine do
             local blocks = read_blocks(book_path, book, i)
             if blocks and block_content(blocks) then
                 local label = first_heading(blocks) or string.format(tr("Section %d"), i)
@@ -1746,7 +1792,8 @@ local function open_chapters(book_path)
             end
         end
     end
-    if #entries == 0 then
+    local count = numbered and #book.spine or #entries
+    if count == 0 then
         plugin.show_toast(tr("Nothing to read"))
         return
     end
@@ -1761,25 +1808,26 @@ local function open_chapters(book_path)
     local function show_entries(first, last)
         local labels = {}
         for i = first, last do
-            labels[#labels + 1] = { label = entries[i].label, wrap = true }
+            local label = numbered and string.format(tr("Section %d"), i) or entries[i].label
+            labels[#labels + 1] = { label = label, wrap = true }
         end
         chapter_generation = chapter_generation + 1 -- drops a chapter still preparing pictures
         local list_handle
         list_handle = plugin.show_list(list_title, labels, function(i)
-            local e = entries[first + i - 1]
+            local e = numbered and { index = first + i - 1 } or entries[first + i - 1]
             if e then
                 open_chapter(book_path, book, e.index, 1, e.heading and { title = e.heading } or nil, { list = list_handle })
             end
         end)
     end
 
-    if #entries <= MAX_LIST_ROWS then
-        show_entries(1, #entries)
+    if count <= MAX_LIST_ROWS then
+        show_entries(1, count)
         return
     end
     local ranges, bounds = {}, {}
-    for first = 1, #entries, MAX_LIST_ROWS do
-        local last = math.min(first + MAX_LIST_ROWS - 1, #entries)
+    for first = 1, count, MAX_LIST_ROWS do
+        local last = math.min(first + MAX_LIST_ROWS - 1, count)
         ranges[#ranges + 1] = { label = first .. "-" .. last }
         bounds[#bounds + 1] = { first, last }
     end
@@ -1795,19 +1843,19 @@ end
 local function open_book(book_path, list_handle)
     local book = parse_book(book_path)
     -- Up to this size the table of contents fits in the same call and names chapters.
-    if book and #book.spine_ids <= 1000 then
+    if book and #book.spine <= 1000 then
         book = parse_book_toc(book_path)
     end
     if not book then
         return
     end
-    if #book.spine_ids == 0 then
+    if #book.spine == 0 then
         plugin.show_toast(tr("Empty spine"))
         return
     end
 
     local saved_chap, saved_off = load_pos(book_path)
-    if not saved_chap or saved_chap < 1 or saved_chap > #book.spine_ids then
+    if not saved_chap or saved_chap < 1 or saved_chap > #book.spine then
         saved_chap, saved_off = 1, 0
     end
     open_chapter(book_path, book, saved_chap, 1, { offset = saved_off }, { list = list_handle })
