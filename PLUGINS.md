@@ -229,7 +229,7 @@ plugin.define({
 | 17 | Consolidated additions after API 16: player-layout actions and owner-scoped background layout restoration; native hardware button lock and its event; top-level Music submenu plugin actions and native confirmation dialogs; current-track lyrics refresh; and the instrument dashboard layout. Plugins using these features require API 17, and the store rejects installation on older firmware. |
 | 18 | Player builds from the next release after 17: `plugin.network_status()` and the `network_changed` event (capability `network.status`). Also `plugin.realpath()` (capability `filesystem.realpath`) and `plugin.now_playing.set_image()` / `plugin.now_playing.set_text()` for custom widgets in plugin XML Now Playing layouts (capabilities `ui.now_playing.set_image`, `ui.now_playing.set_text`). Prefer feature detection with `has_capability("network.status")` over raising `api_min`. |
 | 19 | `show_list` `on_hold` (capability `ui.list_hold`), `plugin.show_menu()` (`ui.menu`), and the `show_text_view` options `text_size` and `colors` (`ui.text_view_style`) and `on_end` and `replace` (`ui.text_view_replace`), and `plugin.language()` / `plugin.tr()` (`i18n.tr`). |
-| 20 | Native status settings layout (`ui.settings_status`), settings-list handles and `is_settings_showing(handle)`, and AAP headset control (`headset.aap`); status `tabs_title`, non-interactive rows (`ui.settings_text`), explicit backend selection via `headset_open`, Galaxy control (`headset.galaxy`), headset `noise_modes` and `settings`, `headset_set_setting`, shared pages (`headset.page`), and the `"bluetooth"` list target (8 shared rows). |
+| 20 | Native status settings layout (`ui.settings_status`), settings-list handles and `is_settings_showing(handle)`, and AAP headset control (`headset.aap`); status `tabs_title`, non-interactive rows (`ui.settings_text`), explicit backend selection via `headset_open`, Galaxy control (`headset.galaxy`), headset `noise_modes` and `settings`, `headset_set_setting`, shared pages (`headset.page`), and the `"bluetooth"` list target (8 shared rows). Also `primary_artist` as the fifth value of `get_now_playing()` and the seventh argument of `track_started`. |
 
 All of these are additions; older plugins keep working.
 
@@ -1333,7 +1333,7 @@ should be saved by the plugin, and scoped to its content directory.
 | `plugin.get_position()`, `plugin.get_duration()` | seconds |
 | `plugin.get_playback_progress(expected_path)` | A coherent `{ position, duration, playing, paused, terminal }` snapshot, or `nil` unless the absolute path exactly matches the current playback generation or its retained terminal state. Check `playback.progress` before using it. `terminal` is `"active"`, `"natural_eof"`, or `"manual_stop"`. `active` can include decoder recovery after a premature EOF; only `natural_eof` confirms natural completion. Use this for checkpoints that must distinguish completion from a manual stop; the legacy getters above are independent snapshots. |
 | `plugin.get_volume()` | 0 to 100 |
-| `plugin.get_now_playing()` | `title, artist, album, duration_seconds`, or `nil` if nothing has played yet |
+| `plugin.get_now_playing()` | `title, artist, album, duration_seconds, primary_artist`, or `nil` if nothing has played yet. `artist` is the display string, with every artist in the tags joined; `primary_artist` (API 20) is only the first one, the right value for scrobbling. |
 | `plugin.get_current_track_path()` | absolute path, or `nil` when nothing is loaded |
 | `plugin.get_play_mode()` | `"sequential"`, `"repeat_all"`, `"repeat_one"` or `"shuffle"` |
 
@@ -2131,7 +2131,7 @@ called. Up to 16 subscribers per event; an unknown event name is an error.
 
 | Event | Arguments | When |
 | --- | --- | --- |
-| `track_started` | `title, artist, album, duration_seconds, provider, track_id` | A new track starts, for any reason. `provider` and `track_id` are `""` except for `play_remote` tracks. |
+| `track_started` | `title, artist, album, duration_seconds, provider, track_id, primary_artist` | A new track starts, for any reason. `provider` and `track_id` are `""` except for `play_remote` tracks. `primary_artist` (API 20) is the first artist in the tags, where `artist` joins them all. |
 | `paused`, `resumed` | none | Playback pauses or resumes. |
 | `stopped` | none | Playback stops (not when a queue simply ends; see `queue_exhausted`). |
 | `queue_exhausted` | `direction` (`1` next, `-1` previous) | Next or Previous is pressed with no track left in that direction. |
