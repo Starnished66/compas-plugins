@@ -36,8 +36,16 @@
       "dest": ".plugin-assets/Audiobooks/in_progress.png"
     },
     {
-      "src": "icons/library.png",
-      "dest": ".plugin-assets/Audiobooks/library.png"
+      "src": "icons/author.png",
+      "dest": ".plugin-assets/Audiobooks/author.png"
+    },
+    {
+      "src": "icons/series.png",
+      "dest": ".plugin-assets/Audiobooks/series.png"
+    },
+    {
+      "src": "icons/folder.png",
+      "dest": ".plugin-assets/Audiobooks/folder.png"
     },
     {
       "src": "icons/new.png",

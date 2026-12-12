@@ -1,4 +1,4 @@
-plugin.define({ id = "example.audiobooks", name = "Audiobooks", version = "3.8.2", api_min = 19 })
+plugin.define({ id = "example.audiobooks", name = "Audiobooks", version = "3.9.0", api_min = 19 })
 
 local T = {
     de = {
@@ -29,8 +29,10 @@ local T = {
         ["File Manager is not supported on this device"] = "Dateimanager wird auf diesem Gerät nicht unterstützt",
         ["Could not open File Manager"] = "Dateimanager konnte nicht geöffnet werden",
         ["Could not open folder in File Manager"] = "Ordner konnte im Dateimanager nicht geöffnet werden",
-        ["No authors folders found"] = "Keine Autorenordner gefunden",
-        ["No series folders found"] = "Keine Serienordner gefunden",
+        ["No authors found"] = "Keine Autoren gefunden",
+        ["No series found"] = "Keine Serien gefunden",
+        ["Unknown author"] = "Unbekannter Autor",
+        ["Loading…"] = "Wird geladen…",
         [" · part %d"] = " · Teil %d",
         ["%s to %s"] = "%s bis %s",
         ["Continue listening · %d saved books · %d/%d"] = "Weiterhören · %d gespeicherte Bücher · %d/%d",
@@ -85,7 +87,6 @@ local T = {
         ["Selected file is no longer available"] = "Ausgewählte Datei ist nicht mehr verfügbar",
         ["Resume listening"] = "Weiterhören",
         ["Start listening"] = "Hören starten",
-        ["Play / Pause"] = "Wiedergabe / Pause",
         ["Add bookmark"] = "Lesezeichen hinzufügen",
         ["Return to previous position"] = "Zur vorherigen Position zurückkehren",
         ["Mark as finished"] = "Als beendet markieren",
@@ -125,8 +126,10 @@ local T = {
         ["File Manager is not supported on this device"] = "El gestor de archivos no es compatible con este dispositivo",
         ["Could not open File Manager"] = "No se pudo abrir el gestor de archivos",
         ["Could not open folder in File Manager"] = "No se pudo abrir la carpeta en el gestor de archivos",
-        ["No authors folders found"] = "No se encontraron carpetas de autores",
-        ["No series folders found"] = "No se encontraron carpetas de series",
+        ["No authors found"] = "No se encontraron autores",
+        ["No series found"] = "No se encontraron series",
+        ["Unknown author"] = "Autor desconocido",
+        ["Loading…"] = "Cargando…",
         [" · part %d"] = " · parte %d",
         ["%s to %s"] = "%s a %s",
         ["Continue listening · %d saved books · %d/%d"] = "Seguir escuchando · %d libros guardados · %d/%d",
@@ -181,7 +184,6 @@ local T = {
         ["Selected file is no longer available"] = "El archivo seleccionado ya no está disponible",
         ["Resume listening"] = "Reanudar escucha",
         ["Start listening"] = "Empezar a escuchar",
-        ["Play / Pause"] = "Reproducir / Pausar",
         ["Add bookmark"] = "Añadir marcador",
         ["Return to previous position"] = "Volver a la posición anterior",
         ["Mark as finished"] = "Marcar como terminado",
@@ -221,8 +223,10 @@ local T = {
         ["File Manager is not supported on this device"] = "Tiedostonhallintaa ei tueta tällä laitteella",
         ["Could not open File Manager"] = "Tiedostonhallintaa ei voitu avata",
         ["Could not open folder in File Manager"] = "Kansiota ei voitu avata tiedostonhallinnassa",
-        ["No authors folders found"] = "Tekijäkansioita ei löytynyt",
-        ["No series folders found"] = "Sarjakansioita ei löytynyt",
+        ["No authors found"] = "Tekijöitä ei löytynyt",
+        ["No series found"] = "Sarjoja ei löytynyt",
+        ["Unknown author"] = "Tuntematon tekijä",
+        ["Loading…"] = "Ladataan…",
         [" · part %d"] = " · osa %d",
         ["%s to %s"] = "%s – %s",
         ["Continue listening · %d saved books · %d/%d"] = "Jatka kuuntelua · %d tallennettua kirjaa · %d/%d",
@@ -277,7 +281,6 @@ local T = {
         ["Selected file is no longer available"] = "Valittu tiedosto ei ole enää saatavilla",
         ["Resume listening"] = "Jatka kuuntelua",
         ["Start listening"] = "Aloita kuuntelu",
-        ["Play / Pause"] = "Toista / Tauko",
         ["Add bookmark"] = "Lisää kirjanmerkki",
         ["Return to previous position"] = "Palaa edelliseen kohtaan",
         ["Mark as finished"] = "Merkitse valmiiksi",
@@ -317,8 +320,10 @@ local T = {
         ["File Manager is not supported on this device"] = "Le gestionnaire de fichiers n'est pas pris en charge sur cet appareil",
         ["Could not open File Manager"] = "Impossible d'ouvrir le gestionnaire de fichiers",
         ["Could not open folder in File Manager"] = "Impossible d'ouvrir le dossier dans le gestionnaire de fichiers",
-        ["No authors folders found"] = "Aucun dossier d'auteur trouvé",
-        ["No series folders found"] = "Aucun dossier de série trouvé",
+        ["No authors found"] = "Aucun auteur trouvé",
+        ["No series found"] = "Aucune série trouvée",
+        ["Unknown author"] = "Auteur inconnu",
+        ["Loading…"] = "Chargement…",
         [" · part %d"] = " · partie %d",
         ["%s to %s"] = "%s à %s",
         ["Continue listening · %d saved books · %d/%d"] = "Reprendre l'écoute · %d livres enregistrés · %d/%d",
@@ -373,7 +378,6 @@ local T = {
         ["Selected file is no longer available"] = "Le fichier sélectionné n'est plus disponible",
         ["Resume listening"] = "Reprendre l'écoute",
         ["Start listening"] = "Commencer l'écoute",
-        ["Play / Pause"] = "Lecture / Pause",
         ["Add bookmark"] = "Ajouter un marque-page",
         ["Return to previous position"] = "Revenir à la position précédente",
         ["Mark as finished"] = "Marquer comme terminé",
@@ -413,8 +417,10 @@ local T = {
         ["File Manager is not supported on this device"] = "Il gestore file non è supportato su questo dispositivo",
         ["Could not open File Manager"] = "Impossibile aprire il gestore file",
         ["Could not open folder in File Manager"] = "Impossibile aprire la cartella nel gestore file",
-        ["No authors folders found"] = "Nessuna cartella autori trovata",
-        ["No series folders found"] = "Nessuna cartella serie trovata",
+        ["No authors found"] = "Nessun autore trovato",
+        ["No series found"] = "Nessuna serie trovata",
+        ["Unknown author"] = "Autore sconosciuto",
+        ["Loading…"] = "Caricamento…",
         [" · part %d"] = " · parte %d",
         ["%s to %s"] = "da %s a %s",
         ["Continue listening · %d saved books · %d/%d"] = "Continua ad ascoltare · %d libri salvati · %d/%d",
@@ -469,7 +475,6 @@ local T = {
         ["Selected file is no longer available"] = "Il file selezionato non è più disponibile",
         ["Resume listening"] = "Riprendi ascolto",
         ["Start listening"] = "Inizia ascolto",
-        ["Play / Pause"] = "Riproduci / Pausa",
         ["Add bookmark"] = "Aggiungi segnalibro",
         ["Return to previous position"] = "Torna alla posizione precedente",
         ["Mark as finished"] = "Segna come completato",
@@ -509,8 +514,10 @@ local T = {
         ["File Manager is not supported on this device"] = "このデバイスではファイルマネージャーはサポートされていません",
         ["Could not open File Manager"] = "ファイルマネージャーを開けませんでした",
         ["Could not open folder in File Manager"] = "ファイルマネージャーでフォルダを開けませんでした",
-        ["No authors folders found"] = "著者フォルダが見つかりません",
-        ["No series folders found"] = "シリーズフォルダが見つかりません",
+        ["No authors found"] = "著者が見つかりません",
+        ["No series found"] = "シリーズが見つかりません",
+        ["Unknown author"] = "不明な著者",
+        ["Loading…"] = "読み込み中…",
         [" · part %d"] = " · パート %d",
         ["%s to %s"] = "%s ～ %s",
         ["Continue listening · %d saved books · %d/%d"] = "続きを聴く · 保存済み %d 冊 · %d/%d",
@@ -565,7 +572,6 @@ local T = {
         ["Selected file is no longer available"] = "選択したファイルは利用できなくなりました",
         ["Resume listening"] = "再生を再開",
         ["Start listening"] = "再生を開始",
-        ["Play / Pause"] = "再生 / 一時停止",
         ["Add bookmark"] = "ブックマークを追加",
         ["Return to previous position"] = "前の位置に戻る",
         ["Mark as finished"] = "再生済みにする",
@@ -605,8 +611,10 @@ local T = {
         ["File Manager is not supported on this device"] = "Bestandsbeheer wordt niet ondersteund op dit apparaat",
         ["Could not open File Manager"] = "Kon Bestandsbeheer niet openen",
         ["Could not open folder in File Manager"] = "Kon map niet openen in Bestandsbeheer",
-        ["No authors folders found"] = "Geen auteursmappen gevonden",
-        ["No series folders found"] = "Geen seriemappen gevonden",
+        ["No authors found"] = "Geen auteurs gevonden",
+        ["No series found"] = "Geen series gevonden",
+        ["Unknown author"] = "Onbekende auteur",
+        ["Loading…"] = "Laden…",
         [" · part %d"] = " · deel %d",
         ["%s to %s"] = "%s tot %s",
         ["Continue listening · %d saved books · %d/%d"] = "Verder luisteren · %d opgeslagen boeken · %d/%d",
@@ -661,7 +669,6 @@ local T = {
         ["Selected file is no longer available"] = "Geselecteerd bestand is niet meer beschikbaar",
         ["Resume listening"] = "Luisteren hervatten",
         ["Start listening"] = "Beginnen met luisteren",
-        ["Play / Pause"] = "Afspelen / Pauze",
         ["Add bookmark"] = "Bladwijzer toevoegen",
         ["Return to previous position"] = "Terug naar vorige positie",
         ["Mark as finished"] = "Markeren als voltooid",
@@ -701,8 +708,10 @@ local T = {
         ["File Manager is not supported on this device"] = "O gerenciador de arquivos não é suportado neste dispositivo",
         ["Could not open File Manager"] = "Não foi possível abrir o gerenciador de arquivos",
         ["Could not open folder in File Manager"] = "Não foi possível abrir a pasta no gerenciador de arquivos",
-        ["No authors folders found"] = "Nenhuma pasta de autores encontrada",
-        ["No series folders found"] = "Nenhuma pasta de séries encontrada",
+        ["No authors found"] = "Nenhum autor encontrado",
+        ["No series found"] = "Nenhuma série encontrada",
+        ["Unknown author"] = "Autor desconhecido",
+        ["Loading…"] = "Carregando…",
         [" · part %d"] = " · parte %d",
         ["%s to %s"] = "%s até %s",
         ["Continue listening · %d saved books · %d/%d"] = "Continuar ouvindo · %d livros salvos · %d/%d",
@@ -757,7 +766,6 @@ local T = {
         ["Selected file is no longer available"] = "O arquivo selecionado não está mais disponível",
         ["Resume listening"] = "Retomar audição",
         ["Start listening"] = "Começar a ouvir",
-        ["Play / Pause"] = "Reproduzir / Pausar",
         ["Add bookmark"] = "Adicionar marcador",
         ["Return to previous position"] = "Voltar à posição anterior",
         ["Mark as finished"] = "Marcar como concluído",
@@ -797,8 +805,10 @@ local T = {
         ["File Manager is not supported on this device"] = "Файловый менеджер не поддерживается на этом устройстве",
         ["Could not open File Manager"] = "Не удалось открыть файловый менеджер",
         ["Could not open folder in File Manager"] = "Не удалось открыть папку в файловом менеджере",
-        ["No authors folders found"] = "Папки авторов не найдены",
-        ["No series folders found"] = "Папки серий не найдены",
+        ["No authors found"] = "Авторы не найдены",
+        ["No series found"] = "Серии не найдены",
+        ["Unknown author"] = "Неизвестный автор",
+        ["Loading…"] = "Загрузка…",
         [" · part %d"] = " · часть %d",
         ["%s to %s"] = "%s — %s",
         ["Continue listening · %d saved books · %d/%d"] = "Продолжить · %d сохр. книг · %d/%d",
@@ -853,7 +863,6 @@ local T = {
         ["Selected file is no longer available"] = "Выбранный файл больше недоступен",
         ["Resume listening"] = "Продолжить прослушивание",
         ["Start listening"] = "Начать прослушивание",
-        ["Play / Pause"] = "Воспроизведение / Пауза",
         ["Add bookmark"] = "Добавить закладку",
         ["Return to previous position"] = "Вернуться к предыдущей позиции",
         ["Mark as finished"] = "Отметить как прослушанное",
@@ -893,8 +902,10 @@ local T = {
         ["File Manager is not supported on this device"] = "Файловий менеджер не підтримується на цьому пристрої",
         ["Could not open File Manager"] = "Не вдалося відкрити файловий менеджер",
         ["Could not open folder in File Manager"] = "Не вдалося відкрити теку у файловому менеджері",
-        ["No authors folders found"] = "Теки авторів не знайдено",
-        ["No series folders found"] = "Теки серій не знайдено",
+        ["No authors found"] = "Авторів не знайдено",
+        ["No series found"] = "Серій не знайдено",
+        ["Unknown author"] = "Невідомий автор",
+        ["Loading…"] = "Завантаження…",
         [" · part %d"] = " · частина %d",
         ["%s to %s"] = "%s — %s",
         ["Continue listening · %d saved books · %d/%d"] = "Продовжити · %d збереж. книг · %d/%d",
@@ -949,7 +960,6 @@ local T = {
         ["Selected file is no longer available"] = "Вибраний файл більше недоступний",
         ["Resume listening"] = "Продовжити прослуховування",
         ["Start listening"] = "Почати прослуховування",
-        ["Play / Pause"] = "Відтворення / Пауза",
         ["Add bookmark"] = "Додати закладку",
         ["Return to previous position"] = "Повернутися до попередньої позиції",
         ["Mark as finished"] = "Позначити як прослухане",
@@ -989,8 +999,10 @@ local T = {
         ["File Manager is not supported on this device"] = "Trình quản lý tệp không được hỗ trợ trên thiết bị này",
         ["Could not open File Manager"] = "Không thể mở Trình quản lý tệp",
         ["Could not open folder in File Manager"] = "Không thể mở thư mục trong Trình quản lý tệp",
-        ["No authors folders found"] = "Không tìm thấy thư mục tác giả",
-        ["No series folders found"] = "Không tìm thấy thư mục bộ sách",
+        ["No authors found"] = "Không tìm thấy tác giả",
+        ["No series found"] = "Không tìm thấy bộ sách",
+        ["Unknown author"] = "Tác giả không rõ",
+        ["Loading…"] = "Đang tải…",
         [" · part %d"] = " · phần %d",
         ["%s to %s"] = "%s đến %s",
         ["Continue listening · %d saved books · %d/%d"] = "Nghe tiếp · %d sách đã lưu · %d/%d",
@@ -1045,7 +1057,6 @@ local T = {
         ["Selected file is no longer available"] = "Tệp đã chọn không còn khả dụng",
         ["Resume listening"] = "Tiếp tục nghe",
         ["Start listening"] = "Bắt đầu nghe",
-        ["Play / Pause"] = "Phát / Tạm dừng",
         ["Add bookmark"] = "Thêm dấu trang",
         ["Return to previous position"] = "Quay lại vị trí trước",
         ["Mark as finished"] = "Đánh dấu đã nghe xong",
@@ -1085,8 +1096,10 @@ local T = {
         ["File Manager is not supported on this device"] = "此设备不支持文件管理器",
         ["Could not open File Manager"] = "无法打开文件管理器",
         ["Could not open folder in File Manager"] = "无法在文件管理器中打开文件夹",
-        ["No authors folders found"] = "未找到作者文件夹",
-        ["No series folders found"] = "未找到系列文件夹",
+        ["No authors found"] = "未找到作者",
+        ["No series found"] = "未找到系列",
+        ["Unknown author"] = "未知作者",
+        ["Loading…"] = "正在加载…",
         [" · part %d"] = " · 第 %d 部分",
         ["%s to %s"] = "%s 至 %s",
         ["Continue listening · %d saved books · %d/%d"] = "继续收听 · %d 本已保存图书 · %d/%d",
@@ -1141,7 +1154,6 @@ local T = {
         ["Selected file is no longer available"] = "所选文件已不可用",
         ["Resume listening"] = "继续收听",
         ["Start listening"] = "开始收听",
-        ["Play / Pause"] = "播放 / 暂停",
         ["Add bookmark"] = "添加书签",
         ["Return to previous position"] = "返回上一位置",
         ["Mark as finished"] = "标记为已听完",
@@ -1161,7 +1173,7 @@ end
 
 -- Audiobooks live under <SD>/Audiobooks as Title/files, Title/CD1/files,
 -- Author/Title/files, Author/Series/Title/files, with optional disc folders,
--- or loose one-file books. Authors and Series shelves use these folder names.
+-- or loose one-file books. Shelves prefer folder names, then cached file tags.
 -- Progress, bookmarks, notes, chapter jumps, finished state, and a sleep
 -- timer are per book. Optional time skipping applies to both physical and
 -- Now Playing Next/Previous. Progress remains per file.
@@ -1171,12 +1183,19 @@ local ROOT = plugin.sd_root() .. "/Audiobooks"
 local STATE_PATH = plugin.sd_root() .. "/.plugins/.audiobooks_state_v3"
 local OLD_STATE_PATH = plugin.sd_root() .. "/.plugins/.audiobooks_state_v2"
 local SETTINGS_PATH = plugin.sd_root() .. "/.plugins/.audiobooks_settings"
-local ICON_ROOT = plugin.sd_root() .. "/.plugin-assets/Audiobooks/"
+-- Row images accept absolute paths; a host SD root may be relative.
+local image_root = plugin.sd_root()
+if image_root:sub(1, 1) ~= "/" and plugin.has_capability("filesystem.realpath") then
+    image_root = plugin.realpath(image_root) or image_root
+end
+local ICON_ROOT = image_root .. "/.plugin-assets/Audiobooks/"
 local ICON_BOOK, ICON_PLAY, ICON_CHAPTERS = ICON_ROOT .. "audiobooks.png", ICON_ROOT .. "play.png", ICON_ROOT .. "chapters.png"
 local ICON_BOOKMARK, ICON_BOOKMARKS = ICON_ROOT .. "bookmark.png", ICON_ROOT .. "bookmarks.png"
 local ICON_HISTORY, ICON_SETTINGS = ICON_ROOT .. "history.png", ICON_ROOT .. "settings.png"
 local ICON_SLEEP, ICON_FINISHED, ICON_REFRESH = ICON_ROOT .. "sleep.png", ICON_ROOT .. "finished.png", ICON_ROOT .. "refresh.png"
-local ICON_LIBRARY, ICON_NEW, ICON_IN_PROGRESS = ICON_ROOT .. "library.png", ICON_ROOT .. "new.png", ICON_ROOT .. "in_progress.png"
+local ICON_NEW, ICON_IN_PROGRESS = ICON_ROOT .. "new.png", ICON_ROOT .. "in_progress.png"
+local ICON_AUTHOR, ICON_SERIES, ICON_FOLDER = ICON_ROOT .. "author.png", ICON_ROOT .. "series.png", ICON_ROOT .. "folder.png"
+local ICON_PREVIOUS, ICON_NEXT = ICON_ROOT .. "rewind.png", ICON_ROOT .. "forward.png"
 local AUDIO = {
     mp3 = true,
     m4a = true,
@@ -1206,9 +1225,10 @@ local active_book_key
 local open_guard, last_seen, idle_flush_pending, sleep_pause = nil, nil, nil, nil
 local last_terminal_flush
 local bookmark_serial = 0 -- session identities, so a stale row never acts on another bookmark
-local open_book, open_library, open_legacy_library, remember_book
+local open_book, open_library, remember_book
+local apply_reading_room
 local atomic_write
-local skip_by_30 = false
+local skip_by_30 = true
 local playback_speed = 1.0
 local speed_retry_pending = false
 local SPEEDS = { 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0 }
@@ -1239,6 +1259,7 @@ local function read_settings()
         local line = f:read("*l")
         if not line then break end
         if line == "skip_by_30\t1" then skip_by_30 = true end
+        if line == "skip_by_30\t0" then skip_by_30 = false end
         local value = tonumber(line:match("^playback_speed\t([%d%.]+)$"))
         for _, speed in ipairs(SPEEDS) do
             if value == speed then playback_speed = value end
@@ -1459,7 +1480,7 @@ local function safe_dir(path)
             break
         end
         if type(entry) == "table" and type(entry.name) == "string" and #entry.name <= 255 then
-            out[#out + 1] = { name = entry.name, dir = entry.dir == true }
+            out[#out + 1] = { name = entry.name, dir = entry.dir == true, size = entry.size, modified = entry.modified }
         end
     end
     table.sort(out, natural_less)
@@ -1877,7 +1898,7 @@ local function scan_library()
 end
 
 -- Share the player's bounded image worker with EPUB; show our icon until ready.
-local COVER_CACHE = plugin.sd_root() .. "/.plugins/.audiobooks_covers"
+local COVER_CACHE = image_root .. "/.plugins/.audiobooks_covers"
 local cover_jobs, cover_pending, cover_failed = {}, {}, {}
 local cover_running = false
 local function cover_exists(path)
@@ -1959,7 +1980,7 @@ local function scan_book(book, quiet)
                     walk(dir .. "/" .. e.name, depth + 1, rel)
                 end
             elseif is_audio(e.name) then
-                files[#files + 1] = { name = rel, path = dir .. "/" .. e.name }
+                files[#files + 1] = { name = rel, path = dir .. "/" .. e.name, size = e.size, modified = e.modified }
             end
             if cut then
                 return
@@ -1970,6 +1991,13 @@ local function scan_book(book, quiet)
         local rel = book.file_rel or book.key
         if valid_relative_path(rel) then
             files[1] = { name = rel, path = ROOT .. "/" .. rel }
+            local parent, name = rel:match("^(.*)/([^/]+)$")
+            for _, e in ipairs(safe_dir(parent and (ROOT .. "/" .. parent) or ROOT)) do
+                if e.name == (name or rel) then
+                    files[1].size, files[1].modified = e.size, e.modified
+                    break
+                end
+            end
         end
     else
         walk(book.dir, 0, "")
@@ -2072,7 +2100,8 @@ local function utf8_char(n)
     )
 end
 
-local function decode_text(data)
+local function decode_text(data, limit)
+    limit = limit or 160
     if #data > 4096 then
         return ""
     end
@@ -2087,14 +2116,14 @@ local function decode_text(data)
         end
     end
     if enc == 3 then
-        return cap(text, 160)
+        return cap(text, limit)
     end
     if enc == 0 then
         local out = {}
-        for i = 1, math.min(#text, 160) do
+        for i = 1, math.min(#text, limit) do
             out[#out + 1] = utf8_char(text:byte(i))
         end
-        return cap(table.concat(out), 160)
+        return cap(table.concat(out), limit)
     end
     local little = enc == 1 and text:byte(1) == 255 and text:byte(2) == 254
     local start = enc == 1 and (text:byte(1) == 254 and 3 or (text:byte(1) == 255 and 3 or 1)) or 1
@@ -2117,12 +2146,12 @@ local function decode_text(data)
             end
             out[#out + 1] = utf8_char(n)
         end
-        return cap(table.concat(out), 160)
+        return cap(table.concat(out), limit)
     end
     return ""
 end
 
-local function parse_id3(path, size)
+local function parse_id3(path, size, tags_only)
     if size > 2147483647 then
         return {}
     end
@@ -2184,7 +2213,7 @@ local function parse_id3(path, size)
         -- for the whole tag) is undone before the payload is read.
         local frame_flags = fh:byte(10) or 0
         local unreadable = version == 4 and math.floor(frame_flags / 4) % 4 ~= 0
-        if id == "CHAP" and len <= 8192 and not unreadable then
+        if ((not tags_only and (id == "CHAP" or id == "COMM")) or id == "TXXX" or id == "TPE1" or id == "TPE2" or id == "TIT1") and len <= 8192 and bytes + len <= 131072 and not unreadable then
             local payload = f:read(len)
             bytes = bytes + len
             local complete = payload and #payload == len
@@ -2196,7 +2225,40 @@ local function parse_id3(path, size)
                     payload = payload:gsub("\255%z", "\255")
                 end
             end
-            if complete then
+            if complete and (id == "TPE1" or id == "TPE2" or id == "TIT1") and #payload <= 4096 then
+                local value = decode_text(payload)
+                if value ~= "" then
+                    if id == "TPE2" then chapters.album_author = value
+                    elseif id == "TPE1" then chapters.author = value
+                    else chapters.group = value end
+                end
+            elseif complete and id ~= "CHAP" and #payload <= 4096 then
+                local enc = payload:byte(1)
+                local first = id == "COMM" and 5 or 2
+                local terminator
+                if enc == 0 or enc == 3 then
+                    terminator = payload:find("\0", first, true)
+                elseif enc == 1 or enc == 2 then
+                    for at = first, #payload - 1, 2 do
+                        if payload:sub(at, at + 1) == "\0\0" then terminator = at break end
+                    end
+                end
+                if terminator then
+                    local width = (enc == 1 or enc == 2) and 2 or 1
+                    local key = decode_text(string.char(enc) .. payload:sub(first, terminator - 1)):lower()
+                    local bom = enc == 1 and payload:sub(first, first + 1) or ""
+                    if bom ~= "\255\254" and bom ~= "\254\255" then bom = "" end
+                    local value_bytes = payload:sub(terminator + width)
+                    if value_bytes:sub(1, 2) == "\255\254" or value_bytes:sub(1, 2) == "\254\255" then bom = "" end
+                    local value = decode_text(string.char(enc) .. bom .. value_bytes, 4000)
+                    if value ~= "" and id == "TXXX" and key == "series" then
+                        chapters.series = cap(value, 160)
+                    end
+                    if value ~= "" and (id == "COMM" or key == "description" or key == "synopsis" or key == "comment") then
+                        chapters.description = value
+                    end
+                end
+            elseif complete and id == "CHAP" then
                 local z = payload:find("\0", 1, true)
                 if z and z + 16 <= #payload then
                     local start = be(payload, z + 1, 4)
@@ -2233,6 +2295,8 @@ local function parse_id3(path, size)
             c.title = string.format(tr("Chapter %d"), i)
         end
     end
+    chapters.author = chapters.album_author or chapters.author
+    chapters.series = chapters.series or chapters.group
     return chapters
 end
 
@@ -2345,7 +2409,7 @@ local MP4_CONTAINERS =
     { moov = true, trak = true, mdia = true, minf = true, stbl = true, udta = true, tref = true }
 local MP4_TABLES = { stts = true, stsz = true, stco = true, co64 = true, stsc = true }
 
-local function parse_mp4(path, size)
+local function parse_mp4(path, size, tags_only)
     if size > 2147483647 then
         return {}
     end
@@ -2413,6 +2477,46 @@ local function parse_mp4(path, size)
     if not moov then
         f:close()
         return {}
+    end
+    local description, author, album_author, series, group
+    local function metadata(kind, payload, finish, depth)
+        if depth > 5 then return end
+        if (not tags_only and (kind == "desc" or kind == "ldes" or kind == "\169cmt"))
+            or kind == "\169ART" or kind == "aART" or kind == "\169grp" then
+            walk(payload, finish, function(k, p, e)
+                if k == "data" and e - p > 8 then
+                    local value = read_at(p + 8, math.min(e - p - 8, 4000))
+                    if value and value ~= "" then
+                        if kind == "\169ART" then author = cap(value, 160)
+                        elseif kind == "aART" then album_author = cap(value, 160)
+                        elseif kind == "\169grp" then group = cap(value, 160)
+                        else description = cap(value, 4000) end
+                    end
+                end
+            end)
+        elseif kind == "----" then
+            local mean, name, value
+            walk(payload, finish, function(k, p, e)
+                if (k == "mean" or k == "name") and e - p > 4 and e - p <= 256 then
+                    local text = read_at(p + 4, e - p - 4)
+                    if k == "mean" then mean = text else name = text end
+                elseif k == "data" and e - p > 8 then
+                    value = read_at(p + 8, math.min(e - p - 8, 160))
+                end
+            end)
+            if mean and mean:lower() == "com.apple.itunes" and name and name:lower() == "series"
+                and value and value ~= "" then series = value end
+        elseif kind == "udta" or kind == "meta" or kind == "ilst" then
+            walk(payload + (kind == "meta" and 4 or 0), finish, function(k, p, e)
+                metadata(k, p, e, depth + 1)
+            end)
+        end
+    end
+    walk(moov[1], moov[2], function(k, p, e) metadata(k, p, e, 0) end)
+    author, series = album_author or author, series or group
+    if tags_only then
+        f:close()
+        return { author = author, series = series }
     end
     local chpl, tracks, chap_refs = nil, {}, {}
     local function leaf(kind, payload, finish)
@@ -2564,6 +2668,7 @@ local function parse_mp4(path, size)
             c.title = string.format(tr("Chapter %d"), i)
         end
     end
+    chapters.description, chapters.author, chapters.series = description, author, series
     return chapters
 end
 
@@ -2586,6 +2691,7 @@ local function chapter_list(book, file)
         end
         local cue = parse_cue(file.path, book, file.path)
         if cue and #cue > 0 then
+            cue.description, cue.author, cue.series = chapters.description, chapters.author, chapters.series
             chapters = cue
         end
     end)
@@ -2595,7 +2701,7 @@ local function chapter_list(book, file)
     table.sort(chapters, function(a, b)
         return a.start < b.start
     end)
-    local out = {}
+    local out = { description = chapters.description, author = chapters.author, series = chapters.series }
     for i, c in ipairs(chapters) do
         if finite(c.start, 0, 10000000) then
             out[#out + 1] =
@@ -2728,6 +2834,9 @@ local function start_book(book, rel, position, record_jump)
         end)(),
         idx
     )
+    -- Reopening the loaded file need not emit track_started. Select the
+    -- session layout after queue opening so it also covers Continue.
+    apply_reading_room(true)
 end
 
 local function resume_book(book)
@@ -2755,11 +2864,95 @@ local function book_progress(book)
     return ""
 end
 
+-- One bounded metadata pass per timer callback, shared by both shelves.
+-- Persist negative results too; an untagged book should not be parsed again.
+local TAGS_PATH = plugin.sd_root() .. "/.plugins/.audiobooks_tags"
+local tags, tags_dirty, tags_loaded = {}, false, false
+local function load_tags()
+    if tags_loaded then return end
+    tags_loaded = true
+    local f = io.open(TAGS_PATH, "r")
+    if not f then return end
+    local data = f:read(4194305) or ""
+    f:close()
+    if #data > 4194304 or data:sub(1, 7) ~= "tags:1\n" then return end
+    local count = 0
+    for line in data:sub(8):gmatch("([^\n]+)\n") do
+        count = count + 1
+        if count > 5000 then break end
+        local p = split_tabs(line)
+        local key, name = decode(p[1]), decode(p[2])
+        local size, modified = tonumber(p[3]), tonumber(p[4])
+        if #p == 6 and valid_relative_path(key) and (name == "" or valid_relative_path(name))
+            and finite(size, 0, 2147483647) and finite(modified, 0, 100000000000) then
+            tags[key] = { name = name, size = size, modified = modified,
+                author = cap(decode(p[5]), 160), series = cap(decode(p[6]), 160) }
+        end
+    end
+end
+
+local function save_tags()
+    if not tags_dirty then return end
+    if atomic_write(TAGS_PATH, function(f)
+        f:write("tags:1\n")
+        local bytes = 7
+        for _, book in ipairs(books or {}) do
+            local t = tags[book.key]
+            if t then
+                local line = table.concat({ encode(book.key), encode(t.name), tostring(t.size),
+                    tostring(t.modified), encode(t.author), encode(t.series) }, "\t") .. "\n"
+                if bytes + #line > 4194304 then break end
+                f:write(line)
+                bytes = bytes + #line
+            end
+        end
+    end) then tags_dirty = false end
+end
+
+local function book_field(book, field)
+    local value = book[field]
+    if value and value ~= "" then return value end
+    return tags[book.key] and tags[book.key][field] or ""
+end
+
+-- Returns true when it had to read the book. The shelves trust a cached entry
+-- without touching the card; the book page passes the first file it already
+-- listed, so a renamed or replaced file refreshes the entry there.
+local function cache_book_tags(book, file)
+    if not file then
+        if tags[book.key] then return false end
+        file = scan_book(book, true)[1]
+    end
+    local name = file and file.name or ""
+    local size = file and (file.size or file_size(file.path)) or 0
+    local modified = file and file.modified or 0
+    size = finite(size, 0, 2147483647) and size or 0
+    modified = finite(modified, 0, 100000000000) and modified or 0
+    local old = tags[book.key]
+    if old and old.name == name and old.size == size and old.modified == modified then return false end
+    local result = {}
+    if file and size > 0 then
+        local ext = extension(name)
+        local reader = ext == "mp3" and parse_id3 or ((ext == "m4b" or ext == "m4a") and parse_mp4)
+        if reader then
+            local ok, parsed = pcall(reader, file.path, size, true)
+            if not ok then return true end -- retry transient errors on the next opening
+            result = parsed
+        end
+    end
+    local series = cap(result.series, 160):gsub(" #%d+$", ""):gsub(", [Bb][Oo][Oo][Kk] %d+$", "")
+    tags[book.key] = { name = name, size = size, modified = modified,
+        author = cap(result.author, 160), series = series }
+    tags_dirty = true
+    return true
+end
+
 local function book_list_label(book)
     local metadata = {}
-    local author = book.author or ""
+    local author = book_field(book, "author")
     if author ~= "" then metadata[#metadata + 1] = author end
-    if book.series and book.series ~= "" then metadata[#metadata + 1] = book.series end
+    local series = book_field(book, "series")
+    if series ~= "" then metadata[#metadata + 1] = series end
     local progress = book_progress(book)
     if progress ~= "" then metadata[#metadata + 1] = progress end
     return book.title .. (#metadata > 0 and ("\n" .. table.concat(metadata, " · ")) or "")
@@ -2837,7 +3030,8 @@ local function open_audiobooks_folder(folder)
     end
 end
 
-local function split_group(title, group)
+local function split_group(title, group, icon)
+    icon = icon or ICON_BOOK
     if #group <= MAX_ROWS then
         local rows = {}
         for i, b in ipairs(group) do
@@ -2869,7 +3063,7 @@ local function split_group(title, group)
     for _, key in ipairs(keys) do
         local group = letters[key]
         if #group <= MAX_ROWS then
-            rows[#rows + 1] = list_row(key .. " (" .. #group .. ")", ICON_LIBRARY)
+            rows[#rows + 1] = list_row(key .. " (" .. #group .. ")", icon)
             page_groups[#page_groups + 1] = { title = title .. " / " .. key, books = group }
         else
             local part = 0
@@ -2879,7 +3073,7 @@ local function split_group(title, group)
                 for j = first, math.min(first + MAX_ROWS - 1, #group) do
                     slice[#slice + 1] = group[j]
                 end
-                rows[#rows + 1] = list_row(key .. " " .. part .. " (" .. #slice .. ")", ICON_LIBRARY)
+                rows[#rows + 1] = list_row(key .. " " .. part .. " (" .. #slice .. ")", icon)
                 page_groups[#page_groups + 1] =
                     { title = title .. " / " .. key .. " " .. part, books = slice }
             end
@@ -2888,28 +3082,31 @@ local function split_group(title, group)
     plugin.show_list(title, rows, function(i)
         local group = page_groups[i]
         if group then
-            split_group(group.title, group.books)
+            split_group(group.title, group.books, icon)
         end
     end)
 end
 
 -- Keep these on plain-list screens: Home and Book controls already use the
 -- two settings-screen slots. Numbered ranges also bound large author lists.
-local function open_shelves(field, title)
+local function show_shelves(field, title, loading)
+    local icon = field == "author" and ICON_AUTHOR or ICON_SERIES
     if not books then scan_library() end
     title = tr(title)
     local groups, keys = {}, {}
     for _, book in ipairs(books) do
-        local name = book[field] or ""
+        local name = book_field(book, field)
+        if field == "author" and name == "" then name = tr("Unknown author") end
         if name ~= "" then
-            local key = field == "series" and (book.author .. " / " .. name) or name
+            local key = field == "series" and ((book_field(book, "author") ~= "" and book_field(book, "author") or tr("Unknown author")) .. " / " .. name) or name
             if not groups[key] then groups[key] = {}; keys[#keys + 1] = key end
             groups[key][#groups[key] + 1] = book
         end
     end
     table.sort(keys, natural_less)
     if #keys == 0 then
-        plugin.show_toast(field == "series" and tr("No series folders found") or tr("No authors folders found"))
+        plugin.show_list(title, {}, function() end, { replace = loading })
+        plugin.show_toast(field == "series" and tr("No series found") or tr("No authors found"))
         return
     end
     local shelves = {}
@@ -2925,18 +3122,56 @@ local function open_shelves(field, title)
         local rows, actions = {}, {}
         for i = first, math.min(#shelves, first + MAX_ROWS - 1) do
             local shelf = shelves[i]
-            rows[#rows + 1] = list_row(shelf.label .. " (" .. #shelf.books .. ")", ICON_LIBRARY)
-            actions[#actions + 1] = function() split_group(shelf.label, shelf.books) end
+            rows[#rows + 1] = list_row(shelf.label .. " (" .. #shelf.books .. ")", icon)
+            actions[#actions + 1] = function() split_group(shelf.label, shelf.books, icon) end
         end
-        plugin.show_list(title, rows, function(i) if actions[i] then actions[i]() end end)
+        plugin.show_list(title, rows, function(i) if actions[i] then actions[i]() end end, { replace = loading })
+        loading = nil
     end
     if #shelves <= MAX_ROWS then show_page(1); return end
     local rows, starts = {}, {}
     for first = 1, #shelves, MAX_ROWS do
         starts[#starts + 1] = first
-        rows[#rows + 1] = list_row(string.format(tr("%s to %s"), shelves[first].label, shelves[math.min(#shelves, first + MAX_ROWS - 1)].label), ICON_LIBRARY)
+        rows[#rows + 1] = list_row(string.format(tr("%s to %s"), shelves[first].label, shelves[math.min(#shelves, first + MAX_ROWS - 1)].label), icon)
     end
-    plugin.show_list(title, rows, function(i) if starts[i] then show_page(starts[i]) end end)
+    plugin.show_list(title, rows, function(i) if starts[i] then show_page(starts[i]) end end, { replace = loading })
+    loading = nil
+end
+
+local shelf_job, service_shelves
+local SHELF_SLICE_S, SHELF_READS = 0.2, 8
+local function open_shelves(field, title)
+    if not books then scan_library() end
+    load_tags()
+    local handle = plugin.show_list(tr(title), { tr("Loading…") }, function() end)
+    shelf_job = { field = field, title = title, handle = handle, index = 1 }
+    service_shelves()
+end
+
+service_shelves = function()
+    local job = shelf_job
+    if not job then return end
+    if not plugin.is_list_showing(job.handle) then
+        shelf_job = nil
+        save_tags()
+        return
+    end
+    -- A few uncached books per tick (os.clock leaves out time spent waiting on
+    -- the card, hence the read cap too); cached ones cost nothing.
+    local start = os.clock()
+    local reads = 0
+    while books[job.index] and reads < SHELF_READS and os.clock() - start < SHELF_SLICE_S do
+        local book = books[job.index]
+        if ((book.author or "") == "" or (book.series or "") == "") and cache_book_tags(book) then
+            reads = reads + 1
+        end
+        job.index = job.index + 1
+    end
+    if not books[job.index] then
+        shelf_job = nil
+        save_tags()
+        show_shelves(job.field, job.title, job.handle)
+    end
 end
 
 local function group_for(kind)
@@ -3039,7 +3274,7 @@ local function open_continue_list(page)
     add_row(string.format(tr("Continue listening · %d saved books · %d/%d"), #entries, page, page_count),
         ICON_IN_PROGRESS, function() end, true)
     if page > 1 then
-        add_row(tr("Previous page"), ICON_LIBRARY, function() open_continue_list(page - 1) end)
+        add_row(tr("Previous page"), ICON_PREVIOUS, function() open_continue_list(page - 1) end)
     end
     local available = 0
     for i = first, last do
@@ -3052,7 +3287,7 @@ local function open_continue_list(page)
         end
     end
     if page < page_count then
-        add_row(tr("Next page"), ICON_LIBRARY, function() open_continue_list(page + 1) end)
+        add_row(tr("Next page"), ICON_NEXT, function() open_continue_list(page + 1) end)
     end
     if available == 0 then
         add_row(tr("No available books on this page"), ICON_BOOK, function() end)
@@ -3060,112 +3295,36 @@ local function open_continue_list(page)
     plugin.show_settings_list(tr("Continue listening"), rows, { update = true })
 end
 
-local function open_library()
-    local saved_books = saved_progress_candidates()
-    local recent
-    for i = 1, math.min(#saved_books, CONTINUE_PAGE_SIZE) do
-        recent = available_saved_book(saved_books[i])
-        if recent then break end
-    end
+open_library = function()
+    if not books then scan_library() end
     local rows = {}
-    local settings_wrap = plugin.has_capability and plugin.has_capability("ui.settings_list_wrap")
-    local function add_row(label, icon, action, wrap)
-        local limit = (wrap and settings_wrap) and 511 or 159
-        rows[#rows + 1] = {
-            type = "row", label = cap(label, limit), icon = icon,
-            wrap = wrap and settings_wrap == true or false, on_select = action,
-        }
+    local wrap = plugin.has_capability("ui.settings_list_wrap")
+    local function add(label, icon, action)
+        rows[#rows + 1] = { type = "row", label = cap(label, wrap and 511 or 159),
+            icon = icon, wrap = wrap, on_select = action }
     end
-    if recent then
-        local continuation = {}
-        local author = recent.author or ""
-        if author ~= "" then continuation[#continuation + 1] = author end
-        local progress = book_progress(recent)
-        if progress ~= "" then continuation[#continuation + 1] = progress end
-        local label = string.format(tr("Continue listening: %s"), recent.title)
-            .. (#continuation > 0 and ("\n" .. table.concat(continuation, " · ")) or "")
-        add_row(label, ICON_BOOK, function() resume_book(recent) end, true)
-    end
-    local continue_count = #saved_books
-    if continue_count > 0 then
-        add_row(string.format(tr("Continue listening · %d saved books"), continue_count), ICON_IN_PROGRESS,
-            function() open_continue_list(1) end)
-    end
-    add_row(tr("Browse folders"), ICON_LIBRARY, function() open_audiobooks_folder(ROOT) end)
-    add_row(tr("All audiobooks · scan library"), ICON_LIBRARY, open_legacy_library)
-    add_row(tr("Authors"), ICON_LIBRARY, function() open_shelves("author", "Authors") end)
-    add_row(tr("Series"), ICON_LIBRARY, function() open_shelves("series", "Series") end)
-    add_row(tr("Settings"), ICON_SETTINGS, open_settings)
-    plugin.show_settings_list(tr("Audiobooks"), rows)
-end
-
-open_legacy_library = function()
-    if not books then
-        scan_library()
-    end
-    local rows = {}
-    local settings_wrap = plugin.has_capability and plugin.has_capability("ui.settings_list_wrap")
-    local function add_row(label, icon, action, wrap)
-        local limit = (wrap and settings_wrap) and 511 or 159
-        rows[#rows + 1] = {
-            type = "row", label = cap(label, limit), icon = icon,
-            wrap = wrap and settings_wrap == true or false, on_select = action,
-        }
-    end
-    local saved_progress = saved_progress_candidates()
     local recent
-    for i = 1, math.min(#saved_progress, CONTINUE_PAGE_SIZE) do
-        recent = available_saved_book(saved_progress[i])
+    local candidates = saved_progress_candidates()
+    for i = 1, math.min(#candidates, CONTINUE_PAGE_SIZE) do
+        recent = available_saved_book(candidates[i])
         if recent then break end
     end
     if recent then
-        local continuation = {}
-        local author = recent.author or ""
-        if author ~= "" then continuation[#continuation + 1] = author end
-        local progress = book_progress(recent)
-        if progress ~= "" then continuation[#continuation + 1] = progress end
-        local label = string.format(tr("Continue listening: %s"), recent.title)
-            .. (#continuation > 0 and ("\n" .. table.concat(continuation, " · ")) or "")
-        add_row(label, cover_for(recent), function() resume_book(recent) end, true)
+        add(string.format(tr("Continue listening: %s"), recent.title) .. "\n" .. book_progress(recent),
+            cover_for(recent), function() resume_book(recent) end)
     end
-    local continue_count = #saved_progress
-    if continue_count > 0 then
-        add_row(string.format(tr("Continue listening · %d saved books"), continue_count), ICON_IN_PROGRESS,
-            function() open_continue_list(1) end)
-    end
-    add_row(tr("Browse folders"), ICON_LIBRARY, function() open_audiobooks_folder(ROOT) end)
-    add_row(tr("All audiobooks") .. " (" .. #books .. ")", ICON_LIBRARY, function()
-        split_group(tr("All audiobooks"), books)
-    end)
-    add_row(tr("Authors"), ICON_LIBRARY, function() open_shelves("author", "Authors") end)
-    add_row(tr("Series"), ICON_LIBRARY, function() open_shelves("series", "Series") end)
-    add_row(tr("Settings"), ICON_SETTINGS, open_settings)
-    for _, spec in ipairs({
-        { "In progress", "progress", ICON_IN_PROGRESS },
-        { "Not started", "new", ICON_NEW },
-        { "Finished", "finished", ICON_FINISHED },
-    }) do
-        local group = group_for(spec[2])
-        if #group > 0 then
-            add_row(tr(spec[1]) .. " (" .. #group .. ")", spec[3], function()
-                split_group(tr(spec[1]), group_for(spec[2]))
-            end)
-        end
-    end
-    if #books == 0 then
-        plugin.show_toast(tr("Add files to Audiobooks on your SD card, then refresh."))
-    end
-    add_row(tr("Refresh library"), ICON_REFRESH, function()
+    add(tr("All audiobooks"), ICON_BOOK, function() split_group(tr("All audiobooks"), books) end)
+    add(tr("Authors"), ICON_AUTHOR, function() open_shelves("author", "Authors") end)
+    add(tr("Series"), ICON_SERIES, function() open_shelves("series", "Series") end)
+    add(tr("Browse folders"), ICON_FOLDER, function() open_audiobooks_folder(ROOT) end)
+    add(tr("In progress"), ICON_IN_PROGRESS, function() split_group(tr("In progress"), group_for("progress")) end)
+    add(tr("Finished"), ICON_FINISHED, function() split_group(tr("Finished"), group_for("finished")) end)
+    add(tr("Refresh library"), ICON_REFRESH, function()
         books, file_cache, chapter_cache = nil, {}, {}
         file_cache_order, chapter_cache_order = {}, {}
-        scan_library()
-        if #books == 0 then
-            plugin.show_toast(tr("Add files to Audiobooks on your SD card, then refresh."))
-        else
-            plugin.show_toast(tr("Library refreshed."))
-        end
-        open_legacy_library()
+        open_library()
     end)
+    add(tr("Settings"), ICON_SETTINGS, open_settings)
     plugin.show_settings_list(tr("Audiobooks"), rows, { update = true })
 end
 
@@ -3205,26 +3364,8 @@ local function open_chapters(book)
         end
     end
     local function play_chapter(c)
-        -- Playback may have changed since the list was built.
-        local now = current_for_book(book)
-        local loaded = now and (plugin.is_playing() or plugin.is_paused())
-        if embedded and loaded and now.path == c.file.path then
-            push_history(book, now, trusted_position(now.path))
-            -- An explicit chapter start reopens a finished book, as start_book does.
-            local st = ensure_state(book.key)
-            st.finished, st.finished_manual = false, false
-            if not save_state() then
-                plugin.show_toast(tr("Position history could not be saved"))
-            end
-            begin_seek(c.file.path, c.start, book.key, c.file.name)
-            plugin.seek(c.start)
-            -- Choosing a chapter means listening to it, as starting a file does.
-            if plugin.is_paused() then
-                plugin.toggle_pause()
-            end
-        else
-            start_book(book, c.file.name, c.start, true)
-        end
+        -- Use the normal queue-opening path for both loaded and new chapters.
+        start_book(book, c.file.name, c.start, true)
     end
     local function show_range(first, last, title)
         local rows = {}
@@ -3464,11 +3605,23 @@ open_book = function(book)
             icon = icon, wrap = wrap and settings_wrap == true or false, on_select = action,
         }
     end
-    local heading = book.title .. (book.author ~= "" and ("\n" .. book.author) or "")
-    add_row(tr("Open folder in File Manager"), ICON_LIBRARY, function()
-        open_audiobooks_folder(book.dir or ROOT)
-    end)
+    local files = get_files(book)
+    local metadata = files[1] and chapter_list(book, files[1])
+    -- Saving writes the scanned library's entries, so only refresh with one.
+    if books and files[1] then
+        load_tags()
+        if cache_book_tags(book, files[1]) then save_tags() end
+    end
+    local author = book_field(book, "author")
+    local progress = book_progress(book)
+    local heading = book.title .. (author ~= "" and ("\n" .. author) or "")
+        .. "\n" .. (progress ~= "" and progress or tr("Not started"))
     add_row(heading, cover_for(book), function() end, true)
+    if metadata and metadata.description and metadata.description ~= "" then
+        add_row(metadata.description, ICON_BOOK, function()
+            plugin.show_text_view(book.title, metadata.description)
+        end, true)
+    end
     if book.initial_file then
         add_row(tr("Play selected file"), ICON_PLAY, function()
             local files = get_files(book)
@@ -3501,12 +3654,6 @@ open_book = function(book)
             start_book(book, found and first or (files[1] and files[1].name), 0, false)
         end
     end)
-    local loaded = current_for_book(book) ~= nil and (plugin.is_playing() or plugin.is_paused())
-    if loaded then
-        add_row(tr("Play / Pause"), ICON_PLAY, function()
-            if current_for_book(book) then plugin.toggle_pause() end
-        end)
-    end
     add_row(tr("Chapters"), ICON_CHAPTERS, function() open_chapters(book) end)
     add_row(tr("Add bookmark"), ICON_BOOKMARK, function() add_bookmark(book) end)
     add_row(tr("Bookmarks"), ICON_BOOKMARKS, function() open_bookmarks(book) end)
@@ -3515,6 +3662,7 @@ open_book = function(book)
             if #ensure_state(book.key).history > 0 then undo_jump(book) end
         end)
     end
+    add_row(tr("Playback speed"), ICON_SETTINGS, function() open_speed_menu(false) end)
     add_row(tr("Sleep timer"), ICON_SLEEP, function() sleep_menu(book) end)
     rows[#rows + 1] = {
         type = "toggle", label = tr("Mark as finished"), value = s.finished == true,
@@ -3524,7 +3672,7 @@ open_book = function(book)
             if not save_state() then plugin.show_toast(tr("Finished state could not be saved")) end
         end,
     }
-    plugin.show_settings_list(tr("Book controls"), rows)
+    plugin.show_settings_list(book.title, rows)
 end
 
 local function service_seek()
@@ -3975,6 +4123,7 @@ local function service_sleep_pause()
 end
 
 ensure_root()
+load_tags()
 read_settings()
 set_transport_skip(skip_by_30)
 if not read_state_file(STATE_PATH, false) then
@@ -4000,6 +4149,7 @@ plugin.on("stopped", function()
 end)
 plugin.set_interval(1, function()
     ticks = ticks + 1
+    service_shelves()
     service_covers()
     service_seek()
     service_open_guard()
@@ -4024,7 +4174,7 @@ local reading_room = {
     name = tr("Audiobooks · Reading Room"),
     xml = "Audiobooks/player_layouts/reading_room.xml",
 }
-local function apply_reading_room(quiet)
+apply_reading_room = function(quiet)
     local ok, err = pcall(plugin.set_player_layout, reading_room)
     if not ok then
         if not quiet then plugin.show_toast(string.format(tr("Could not apply Reading Room: %s"), tostring(err))) end

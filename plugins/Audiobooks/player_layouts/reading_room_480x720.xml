@@ -8,7 +8,9 @@
   <view extends="lv_obj" width="#screen_w" height="#screen_h" scrollable="false" style_bg_opa="255" style_border_width="0" style_pad_all="0" style_radius="0">
     <lv_obj name="cover_card" x="110" y="50" width="260" height="260"
             scrollable="false" style_radius="18" style_clip_corner="true" style_bg_opa="255" style_border_width="0" style_pad_all="0">
-      <lv_image name="cover_img" src="default_cover" width="260" height="260" align="center" inner_align="stretch"/>
+      <lv_image name="cover_img" src="default_cover" width="260" height="260" align="center" inner_align="stretch" clickable="true">
+        <event_cb trigger="clicked" callback="compas_action" user_data="reading_menu"/>
+      </lv_image>
     </lv_obj>
     <lv_label name="title" text="" x="24" y="318" width="432" height="content" long_mode="dots" style_text_align="center" style_text_font="player_title"/>
     <lv_label name="artist" text="" x="24" y="366" width="432" height="content" long_mode="dots" style_text_align="center" style_text_font="player_meta"/>
