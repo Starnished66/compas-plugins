@@ -1,4 +1,4 @@
-plugin.define({ id = "example.audiobooks", name = "Audiobooks", version = "3.9.0", api_min = 19 })
+plugin.define({ id = "example.audiobooks", name = "Audiobooks", version = "3.9.1", api_min = 19 })
 
 local T = {
     de = {
@@ -1850,25 +1850,40 @@ local function scan_library()
         end
         return false
     end
-    local function add(key, title, author, series, loose)
+    -- The first file of a flat book, from the listing already made, so the
+    -- shelves can read its tags without listing the folder again.
+    local function file_entry(dir, entry)
+        return { name = entry.name, path = dir .. "/" .. entry.name, size = entry.size, modified = entry.modified }
+    end
+    local function flat_first(dir)
+        local first
+        for _, entry in ipairs(entries(dir)) do
+            if entry.dir then return nil end
+            if not first and is_audio(entry.name) then first = entry end
+        end
+        return first and file_entry(dir, first)
+    end
+    local function add(key, title, author, series, loose, first)
         if #result >= 5000 then partial = true; return end
         result[#result + 1] = { key = key, title = title, author = author or "", series = series or "",
-            dir = loose and ROOT or ROOT .. "/" .. key, loose = loose, single = loose }
+            dir = loose and ROOT or ROOT .. "/" .. key, loose = loose, single = loose, first = first }
     end
     for _, root in ipairs(entries(ROOT)) do
         if not root.dir then
-            if is_audio(root.name) then add(root.name, root.name:gsub("%.[^%.]+$", ""), "", "", true) end
+            if is_audio(root.name) then
+                add(root.name, (root.name:gsub("%.[^%.]+$", "")), "", "", true, file_entry(ROOT, root))
+            end
         else
             local dir = ROOT .. "/" .. root.name
             if is_book(dir) then
-                add(root.name, root.name)
+                add(root.name, root.name, nil, nil, nil, flat_first(dir))
             else
                 for _, child in ipairs(entries(dir)) do
                     if child.dir then
                         local key = root.name .. "/" .. child.name
                         local path = ROOT .. "/" .. key
                         if is_book(path) then
-                            add(key, child.name, root.name)
+                            add(key, child.name, root.name, nil, nil, flat_first(path))
                         else
                             local saved = state[key]
                             if saved and (saved.file or saved.finished or #(saved.bookmarks or {}) > 0
@@ -1878,7 +1893,8 @@ local function scan_library()
                             end
                             for _, book in ipairs(entries(path)) do
                                 if book.dir and has_audio(path .. "/" .. book.name, 2) then
-                                    add(key .. "/" .. book.name, book.name, root.name, child.name)
+                                    local book_dir = path .. "/" .. book.name
+                                    add(key .. "/" .. book.name, book.name, root.name, child.name, nil, flat_first(book_dir))
                                 end
                             end
                         end
@@ -1895,6 +1911,12 @@ local function scan_library()
         warned_scan_limit = true
         plugin.show_toast(tr("Library scan limit reached; Browse folders shows more"))
     end
+end
+
+-- The scanned library, scanned on first use: Home itself does not need it.
+local function library()
+    if not books then scan_library() end
+    return books
 end
 
 -- Share the player's bounded image worker with EPUB; show our icon until ready.
@@ -2892,11 +2914,12 @@ local function load_tags()
 end
 
 local function save_tags()
-    if not tags_dirty then return end
+    -- Only the scanned library's entries are written, so wait for one.
+    if not tags_dirty or not books then return end
     if atomic_write(TAGS_PATH, function(f)
         f:write("tags:1\n")
         local bytes = 7
-        for _, book in ipairs(books or {}) do
+        for _, book in ipairs(books) do
             local t = tags[book.key]
             if t then
                 local line = table.concat({ encode(book.key), encode(t.name), tostring(t.size),
@@ -2921,7 +2944,7 @@ end
 local function cache_book_tags(book, file)
     if not file then
         if tags[book.key] then return false end
-        file = scan_book(book, true)[1]
+        file = book.first or scan_book(book, true)[1]
     end
     local name = file and file.name or ""
     local size = file and (file.size or file_size(file.path)) or 0
@@ -3091,7 +3114,7 @@ end
 -- two settings-screen slots. Numbered ranges also bound large author lists.
 local function show_shelves(field, title, loading)
     local icon = field == "author" and ICON_AUTHOR or ICON_SERIES
-    if not books then scan_library() end
+    library()
     title = tr(title)
     local groups, keys = {}, {}
     for _, book in ipairs(books) do
@@ -3139,9 +3162,11 @@ local function show_shelves(field, title, loading)
 end
 
 local shelf_job, service_shelves
-local SHELF_SLICE_S, SHELF_READS = 0.2, 8
+-- A book's tags take about 7 ms to read from a cold card on the R1, so 24
+-- reads hold the interface for under 0.2 s per tick.
+local SHELF_SLICE_S, SHELF_READS = 0.2, 24
 local function open_shelves(field, title)
-    if not books then scan_library() end
+    library()
     load_tags()
     local handle = plugin.show_list(tr(title), { tr("Loading…") }, function() end)
     shelf_job = { field = field, title = title, handle = handle, index = 1 }
@@ -3176,7 +3201,7 @@ end
 
 local function group_for(kind)
     local out = {}
-    for _, b in ipairs(books or {}) do
+    for _, b in ipairs(library()) do
         local s = state[b.key]
         if kind == "progress" and s and not s.finished and s.file and s.file ~= "" then
             out[#out + 1] = b
@@ -3296,7 +3321,6 @@ local function open_continue_list(page)
 end
 
 open_library = function()
-    if not books then scan_library() end
     local rows = {}
     local wrap = plugin.has_capability("ui.settings_list_wrap")
     local function add(label, icon, action)
@@ -3313,7 +3337,7 @@ open_library = function()
         add(string.format(tr("Continue listening: %s"), recent.title) .. "\n" .. book_progress(recent),
             cover_for(recent), function() resume_book(recent) end)
     end
-    add(tr("All audiobooks"), ICON_BOOK, function() split_group(tr("All audiobooks"), books) end)
+    add(tr("All audiobooks"), ICON_BOOK, function() split_group(tr("All audiobooks"), library()) end)
     add(tr("Authors"), ICON_AUTHOR, function() open_shelves("author", "Authors") end)
     add(tr("Series"), ICON_SERIES, function() open_shelves("series", "Series") end)
     add(tr("Browse folders"), ICON_FOLDER, function() open_audiobooks_folder(ROOT) end)
