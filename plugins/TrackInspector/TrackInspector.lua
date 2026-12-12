@@ -1,7 +1,7 @@
 plugin.define({
     id = "compas.track_inspector",
     name = "Track Inspector",
-    version = "1.6.0",
+    version = "1.6.1",
     api_min = 19,
 })
 
@@ -4603,32 +4603,22 @@ local function show_main_menu()
     local short_codec = fmt and codec_name(fmt.codec):gsub("%s*%b()", "")
     local status_line = fmt and string.format("%s · %s · %s · %s", playback_state(), short_codec, format_depth(fmt.bit_depth), format_hz(fmt.sample_rate)) or string.format(tr("%s · format unavailable"), playback_state())
 
-    local rows = {
-        { label = status_line, wrap = true },
-        { label = tr("Track and file details"), wrap = true },
-        { label = tr("Output device"), wrap = true },
-        { label = tr("Sound processing"), wrap = true },
-        { label = tr("Signal check"), wrap = true },
-        { label = tr("Inspect a file"), wrap = true },
-        { label = tr("Settings"), wrap = true },
+    -- A settings list, so the rows that open a screen get the native chevron.
+    local wrap = plugin.has_capability("ui.settings_list_wrap")
+    local function row(label, open)
+        return { type = "row", label = label, wrap = wrap, on_select = function() open() end }
+    end
+    local items = {
+        plugin.has_capability("ui.settings_text") and { type = "text", label = status_line, wrap = true }
+            or row(status_line, function() end),
+        row(tr("Track and file details"), show_format_screen),
+        row(tr("Output device"), show_output_screen),
+        row(tr("Sound processing"), show_dsp_screen),
+        row(tr("Signal check"), show_bitperfect_screen),
+        row(tr("Inspect a file"), show_file_inspector),
+        row(tr("Settings"), show_settings_screen),
     }
-
-    plugin.show_list(tr("Track Inspector"), rows, function(index)
-        index = index - 1 -- the first row is the playback overview
-        if index == 1 then
-            show_format_screen()
-        elseif index == 2 then
-            show_output_screen()
-        elseif index == 3 then
-            show_dsp_screen()
-        elseif index == 4 then
-            show_bitperfect_screen()
-        elseif index == 5 then
-            show_file_inspector()
-        elseif index == 6 then
-            show_settings_screen()
-        end
-    end)
+    plugin.show_settings_list(tr("Track Inspector"), items)
 end
 
 --------------------------------------------------------------------------------
