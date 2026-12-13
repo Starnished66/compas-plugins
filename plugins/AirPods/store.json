@@ -52,5 +52,5 @@
       "dest": ".plugins/AirPods/LICENSE-Fluent.txt"
     }
   ],
-  "publish": false
+  "publish": true
 }

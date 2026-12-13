@@ -72,5 +72,5 @@
       "dest": ".plugins/GalaxyBuds/images/transparency.png"
     }
   ],
-  "publish": false
+  "publish": true
 }
