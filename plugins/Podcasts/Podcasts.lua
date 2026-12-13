@@ -1,4 +1,4 @@
-plugin.define({ id = "example.podcasts", name = "Podcasts", version = "1.9.4", api_min = 19 })
+plugin.define({ id = "example.podcasts", name = "Podcasts", version = "1.10.0", api_min = 19 })
 
 local T = {
     de = {
@@ -1353,9 +1353,9 @@ local T = {
         ["Could not stream episode. Try again."] = "Không thể phát trực tuyến tập này. Hãy thử lại.",
         ["Mark as played"] = "Đánh dấu đã nghe",
         ["Mark as unplayed"] = "Đánh dấu chưa nghe",
-        ["Mark all as played"] = "Đánh dấu tất cả là đã phát",
-        ["Tap again within 8 seconds to mark all episodes as played"] = "Chạm lại trong vòng 8 giây để đánh dấu tất cả các tập là đã phát",
-        ["Marked %d episodes as played"] = "Đã đánh dấu %d tập là đã phát",
+        ["Mark all as played"] = "Đánh dấu tất cả là đã nghe",
+        ["Tap again within 8 seconds to mark all episodes as played"] = "Chạm lại trong vòng 8 giây để đánh dấu tất cả các tập là đã nghe",
+        ["Marked %d episodes as played"] = "Đã đánh dấu %d tập là đã nghe",
         ["Could not save progress. Try again."] = "Không thể lưu tiến trình. Hãy thử lại.",
         ["Marked as played"] = "Đã đánh dấu đã nghe",
         ["Marked as unplayed"] = "Đã đánh dấu chưa nghe",
@@ -2961,7 +2961,7 @@ local function get_catalog(show)
     return catalog
 end
 
-local function open_show(show)
+local function open_show(show, replace)
     local catalog = get_catalog(show)
     if catalog then
         catalog.title = show.title
@@ -3003,7 +3003,8 @@ local function open_show(show)
         local mark_all_index = unsubscribe_index + 1
         labels[mark_all_index] = { label = tr("Mark all as played"), icon = ICON.check }
         local mark_armed, mark_deadline = false, 0
-        plugin.show_list(show.title, labels, function(index)
+        local list_handle
+        list_handle = plugin.show_list(show.title, labels, function(index)
             if index == refresh_index then
                 fetch_feed(show, false)
             elseif index == unsubscribe_index then
@@ -3021,16 +3022,18 @@ local function open_show(show)
                     if not (p and p.played) then
                         p = episode_progress(show, episode)
                         p.played, p.position, p.new = true, 0, false
+                        p.last_played = os.time()
                         marked = marked + 1
                     end
                 end
                 local saved = save_progress()
+                open_show(show, list_handle)
                 plugin.show_toast(saved and string.format(tr("Marked %d episodes as played"), marked)
                     or tr("Could not save progress. Try again."))
             else
                 open_episode(show, episodes[index])
             end
-        end)
+        end, { replace = replace })
         return
     end
     fetch_feed(show, true)
@@ -3060,10 +3063,9 @@ local feed_downloads = {}
 
 -- A feed the server will not cut with Range: download it to a hidden cache
 -- file, then parse its first FEED_MAX_BYTES (the newest episodes come first).
-local function fetch_big_feed(show, first_open, url)
+local function fetch_big_feed(show, first_open, url, tries)
     local function finish(message)
-        fetching[show.key] = nil
-        plugin.show_toast(tr(message))
+        feed_response(show, first_open, nil, nil, message)
     end
     local failed_text = "Could not load episodes. Try again."
     local dest = ICON_ROOT .. "/feed-" .. plugin.md5(show.key):sub(1, 8) .. ".tmp"
@@ -3072,7 +3074,7 @@ local function fetch_big_feed(show, first_open, url)
         return
     end
     local job = { dest = dest }
-    local handle = start_request(plugin.download_file_async, url, dest, true, function(path, err)
+    local handle, request_err = start_request(plugin.download_file_async, url, dest, true, function(path, err)
         if not feed_downloads[job] then
             return
         end
@@ -3092,11 +3094,15 @@ local function fetch_big_feed(show, first_open, url)
             finish(failed_text)
             return
         end
-        fetching[show.key] = nil
         feed_response(show, first_open, 200, body, nil)
     end)
     if not handle then
-        finish(failed_text)
+        tries = tries or 0
+        if pool_busy(request_err) and tries < 30 then
+            defer(function() fetch_big_feed(show, first_open, url, tries + 1) end)
+        else
+            finish(failed_text)
+        end
         return
     end
     job.handle, job.show = handle, show
@@ -3112,14 +3118,10 @@ local function watch_feed_downloads()
             feed_downloads[job] = nil
             plugin.cancel(job.handle)
             os.remove(job.dest)
-            fetching[job.show.key] = nil
-            plugin.show_toast(tr("Feed is too large to load"))
+            feed_response(job.show, false, nil, nil, "Feed is too large to load")
         end
     end
 end
-
--- Set below: a feed that fails before feed_response moves a refresh-all run on.
-local refresh_all_failed
 
 local function request_feed(show, first_open)
     if fetching[show.key] then
@@ -3127,9 +3129,7 @@ local function request_feed(show, first_open)
     end
     fetching[show.key] = true
     local function failed()
-        fetching[show.key] = nil
-        plugin.show_toast(tr("Could not load episodes. Try again."))
-        refresh_all_failed(show)
+        feed_response(show, first_open, nil, nil, "Could not load episodes. Try again.")
     end
     local function fetch(url, hops, ranged)
         local opts = request_options(url, ranged and { Range = "bytes=0-" .. (FEED_MAX_BYTES - 1) } or nil)
@@ -3170,25 +3170,27 @@ local function request_feed(show, first_open)
                 end)
                 return
             end
-            fetching[show.key] = nil
             feed_response(show, first_open, status, body, err)
         end, failed)
     end
     fetch(show.url, 0, false)
 end
 
-local function apply_feed(show, first_open, status, body, err)
-    if err == "response_too_large" then
+local function apply_feed(show, first_open, status, body, err, quiet)
+    local function toast(message)
+        if not quiet then plugin.show_toast(message) end
+    end
+    if err == "response_too_large" or err == "Feed is too large to load" then
         -- Retrying cannot help, so say what is wrong.
-        plugin.show_toast(tr("Feed is too large to load"))
+        toast(tr("Feed is too large to load"))
         return
     end
     if err then
-        plugin.show_toast(tr("Could not load episodes. Try again."))
+        toast(tr("Could not load episodes. Try again."))
         return
     end
-    if status < 200 or status >= 300 then
-        plugin.show_toast(tr("Could not load episodes. Try again."))
+    if not status or status < 200 or status >= 300 then
+        toast(tr("Could not load episodes. Try again."))
         return
     end
     scan_budget = 400000
@@ -3196,18 +3198,18 @@ local function apply_feed(show, first_open, status, body, err)
     scan_budget = nil
     collectgarbage("step")
     if not ok then
-        plugin.show_toast(
+        toast(
             tr("Could not parse feed")
         )
         return
     end
     if not result then
-        plugin.show_toast(tr("Could not parse feed"))
+        toast(tr("Could not parse feed"))
         return
     end
     local prior = get_catalog(show)
     if #result.items == 0 and prior and #prior.items > 0 then
-        plugin.show_toast(tr("The feed returned no episodes; kept the saved list"))
+        toast(tr("The feed returned no episodes; kept the saved list"))
         return
     end
     local old = {}
@@ -3270,10 +3272,10 @@ local function apply_feed(show, first_open, status, body, err)
     save_catalog(result)
     save_subscriptions()
     save_progress()
-    if first_open then
+    if first_open and not quiet then
         open_show(show)
     else
-        plugin.show_toast(added > 0 and string.format(tr("%d new episodes"), added) or tr("No new episodes"))
+        toast(added > 0 and string.format(tr("%d new episodes"), added) or tr("No new episodes"))
     end
     return fresh
 end
@@ -3284,20 +3286,24 @@ end
 local refresh_all
 local function refresh_all_next()
     local run = refresh_all
+    if not run then return end
     run.index = run.index + 1
     run.show = run.shows[run.index]
     if not run.show then
         refresh_all = nil
-        plugin.show_toast(string.format(tr("Refreshed %d podcasts; %d new episodes queued"), #run.shows - run.failed, run.queued)
+        plugin.show_toast(string.format(tr("Refreshed %d podcasts; %d new episodes queued"), #run.shows - run.failed - run.skipped, run.queued)
             .. (run.failed > 0 and string.format(tr("; %d failed"), run.failed) or ""))
         return
     end
-    if fetching[run.show.key] then
-        run.failed = run.failed + 1
+    if not show_by_key(run.show.key) then
+        run.skipped = run.skipped + 1
+        run.show = nil
         defer(refresh_all_next)
         return
     end
-    request_feed(run.show, false)
+    -- An existing request completes through feed_response too.
+    run.quiet = not fetching[run.show.key]
+    if run.quiet then request_feed(run.show, false) end
 end
 
 local function start_refresh_all()
@@ -3313,38 +3319,40 @@ local function start_refresh_all()
     for i, show in ipairs(subscriptions) do
         shows[i] = show
     end
-    refresh_all = { shows = shows, index = 0, queued = 0, failed = 0 }
+    refresh_all = { shows = shows, index = 0, queued = 0, failed = 0, skipped = 0 }
     plugin.show_toast(string.format(tr("Refreshing %d podcasts…"), #shows))
     refresh_all_next()
 end
 
-refresh_all_failed = function(show)
-    local run = refresh_all
-    if run and run.show == show then
-        run.failed = run.failed + 1
-        defer(refresh_all_next)
-    end
-end
-
 feed_response = function(show, first_open, status, body, err)
+    fetching[show.key] = nil
     local run = refresh_all
-    local batch = run and run.show == show
-    local fresh = apply_feed(show, first_open, status, body, err)
-    if not batch then
+    local batch = run and run.show and run.show.key == show.key
+    -- A removed subscription must not regain a catalog or queue episodes.
+    if not show_by_key(show.key) then
+        if batch then
+            run.skipped = run.skipped + 1
+            run.show = nil
+            defer(refresh_all_next)
+        end
         return
     end
+    local fresh = apply_feed(show, first_open, status, body, err, batch and run.quiet)
+    if not batch then return end
+    local failed = not fresh
     if fresh then
         for i = 1, math.min(#fresh, MAX_NEW_PER_SHOW) do
             if not downloaded(show, fresh[i]) and not queued(show, fresh[i]) then
-                enqueue_download(show, fresh[i], true)
-                if queued(show, fresh[i]) then
+                if enqueue_download(show, fresh[i], true) then
                     run.queued = run.queued + 1
+                else
+                    failed = true
                 end
             end
         end
-    else
-        run.failed = run.failed + 1
     end
+    if failed then run.failed = run.failed + 1 end
+    run.show = nil
     defer(refresh_all_next)
 end
 
@@ -3995,7 +4003,9 @@ enqueue_download = function(show, episode, quiet)
     if active_download and not quiet then
         plugin.show_toast(tr("Episode download queued"))
     end
-    service_downloads()
+    -- Batch callbacks still hold a request slot; the tick starts downloads.
+    if not quiet then service_downloads() end
+    return true
 end
 
 cancel_download = function(key)
