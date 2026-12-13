@@ -1,4 +1,10 @@
 <component>
+    <consts>
+        <int name="compas_scrim_top_end" value="150" />
+        <int name="compas_scrim_top_opa" value="139" />
+        <color name="compas_scrim_color" value="0x000000" />
+        <str name="compas_scrim_base_fade" value="true" />
+    </consts>
     <animations>
         <timeline name="lyrics_open">
             <animation prop="translate_y" target="title" start="0" end="-369" duration="260" />
@@ -26,14 +32,6 @@
             <lv_image name="cover_img" src="default_cover" align="center" />
             <lv_image name="cover_fade" x="0" y="0" width="480" height="480" inner_align="stretch" />
         </lv_obj>
-        <lv_obj name="scrim_t0" x="0" y="0" width="100%" height="19" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t1" x="0" y="0" width="100%" height="38" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t2" x="0" y="0" width="100%" height="56" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t3" x="0" y="0" width="100%" height="75" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t4" x="0" y="0" width="100%" height="94" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t5" x="0" y="0" width="100%" height="112" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t6" x="0" y="0" width="100%" height="131" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t7" x="0" y="0" width="100%" height="150" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
         <lv_obj name="lyrics_dim" x="0" y="0" width="#screen_w" height="#screen_h" scrollable="false" clickable="false" style_opa="0" style_radius="0" style_bg_color="0x000000" style_bg_opa="255" style_border_width="0" style_pad_all="0" />
         <lv_obj name="dismiss_btn" x="0" y="48" width="64" height="64" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0">
             <lv_image name="dismiss_icon" src="btn_back" x="10" y="10" width="44" height="44" inner_align="contain" />

@@ -1,5 +1,5 @@
 {
-  "description": "Fullbleed player layout with a screen-sized artwork background and playback controls.",
+  "description": "Fullbleed player layout with a screen-sized artwork background and playback controls. Requires player API 20 or later.",
   "category": "Customization",
   "author": "Reddit @nigthdriveavenger",
   "preview": "preview.png",

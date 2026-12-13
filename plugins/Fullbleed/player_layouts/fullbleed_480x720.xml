@@ -1,4 +1,13 @@
 <component>
+    <consts>
+        <int name="compas_scrim_top_end" value="150" />
+        <int name="compas_scrim_top_opa" value="139" />
+        <int name="compas_scrim_bottom_start" value="311" />
+        <int name="compas_scrim_bottom_end" value="609" />
+        <int name="compas_scrim_bottom_opa" value="225" />
+        <color name="compas_scrim_color" value="0x000000" />
+        <str name="compas_scrim_base_fade" value="false" />
+    </consts>
     <animations>
         <timeline name="lyrics_open">
             <animation prop="translate_y" target="title" start="0" end="-314" duration="260" />
@@ -23,32 +32,9 @@
     </animations>
     <view extends="lv_obj" width="#screen_w" height="#screen_h" scrollable="false" style_bg_color="0x090d11" style_bg_opa="0" style_text_color="0xf2f3f4" style_border_width="0" style_radius="0" style_pad_all="0">
         <lv_obj name="cover_card" x="0" y="0" width="#screen_w" height="#screen_h" scrollable="false" style_radius="0" style_bg_color="0x090d11" style_bg_opa="255" style_border_width="0" style_pad_all="0" clickable="false">
-            <lv_image name="cover_img" src="default_cover" width="100%" height="100%" align="center" inner_align="cover" />
+            <lv_image name="cover_img" src="default_cover" align="center" />
+            <lv_image name="cover_fade" x="0" y="0" width="100%" height="100%" inner_align="stretch" />
         </lv_obj>
-        <lv_obj name="scrim_t0" x="0" y="0" width="100%" height="19" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t1" x="0" y="0" width="100%" height="38" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t2" x="0" y="0" width="100%" height="56" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t3" x="0" y="0" width="100%" height="75" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t4" x="0" y="0" width="100%" height="94" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t5" x="0" y="0" width="100%" height="112" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t6" x="0" y="0" width="100%" height="131" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_t7" x="0" y="0" width="100%" height="150" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="22" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b0" x="0" y="320" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b1" x="0" y="339" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b2" x="0" y="357" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b3" x="0" y="376" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b4" x="0" y="395" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b5" x="0" y="413" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b6" x="0" y="432" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b7" x="0" y="451" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b8" x="0" y="469" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b9" x="0" y="488" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b10" x="0" y="507" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b11" x="0" y="525" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b12" x="0" y="544" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b13" x="0" y="563" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b14" x="0" y="581" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
-        <lv_obj name="scrim_b15" x="0" y="600" width="100%" height="1200" scrollable="false" clickable="false" style_radius="0" style_bg_color="0x000000" style_bg_opa="32" style_border_width="0" style_pad_all="0" />
         <lv_obj name="lyrics_dim" x="0" y="0" width="#screen_w" height="#screen_h" scrollable="false" clickable="false" style_opa="0" style_radius="0" style_bg_color="0x000000" style_bg_opa="255" style_border_width="0" style_pad_all="0" />
         <lv_obj name="dismiss_btn" x="0" y="48" width="64" height="64" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0">
             <lv_image name="dismiss_icon" src="btn_back" x="10" y="10" width="44" height="44" inner_align="contain" />

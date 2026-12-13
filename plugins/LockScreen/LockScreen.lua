@@ -1,8 +1,8 @@
 plugin.define({
   id = "example.lock_screen",
   name = "Lock Screen",
-  version = "1.8.0",
-  api_min = 19,
+  version = "1.8.1",
+  api_min = 20,
 })
 
 local T = {
@@ -377,6 +377,7 @@ local function set_enabled(enabled)
   plugin.storage.set(KEY_ENABLED, enabled and "1" or "0")
   -- Preserve the old on/off representation for older plugin versions.
   plugin.storage.set(KEY_MODE, enabled and get_background() or "off")
+  if not enabled then plugin.show_lock_screen({ mode = "off" }) end
 end
 
 local function is_button_lock_enabled()

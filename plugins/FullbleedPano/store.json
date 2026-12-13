@@ -1,5 +1,5 @@
 {
-  "description": "Panoramic Fullbleed player layout with faded artwork and playback controls.",
+  "description": "Panoramic Fullbleed player layout with faded artwork and playback controls. Requires player API 20 or later.",
   "category": "Customization",
   "author": "Reddit @nigthdriveavenger",
   "preview": "preview.png",
