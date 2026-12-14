@@ -19,6 +19,14 @@
     {
       "src": "layouts/pause_after/pause_after_icon.png",
       "dest": ".plugins/PauseAfterCurrent/layouts/pause_after/pause_after_icon.png"
+    },
+    {
+      "src": "layouts/pause_after_480x720.xml",
+      "dest": ".plugins/PauseAfterCurrent/layouts/pause_after_480x720.xml"
+    },
+    {
+      "src": "layouts/pause_after_240x320.xml",
+      "dest": ".plugins/PauseAfterCurrent/layouts/pause_after_240x320.xml"
     }
   ]
 }

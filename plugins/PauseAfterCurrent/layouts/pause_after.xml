@@ -84,6 +84,7 @@
             <lv_image name="plugin_pause_after_icon" src="pause_after_icon" width="22" height="22"
                       inner_align="contain"/>
             <lv_label name="plugin_pause_after_label" text="OFF" align="center"
+                      width="100%" long_mode="clip" style_text_align="center"
                       style_text_font="font_16" style_text_color="0xcfcfcf"/>
         </lv_button>
         <lv_image name="prev_btn" src="btn_prev" x="134" y="704" width="40" height="40" inner_align="contain"/>

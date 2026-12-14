@@ -64,8 +64,8 @@
                   style_text_color="0x9a9a9a" style_text_align="right"/>
 
         <!-- Narrow mode button between the order and previous buttons. -->
-        <lv_image name="order_btn" src="order" x="14" y="422" width="32" height="36" inner_align="contain"/>
-        <lv_button name="pause_after_btn" x="48" y="420" width="30" height="44" clickable="true"
+        <lv_image name="order_btn" src="order" x="8" y="422" width="28" height="36" inner_align="contain"/>
+        <lv_button name="pause_after_btn" x="40" y="420" width="40" height="44" clickable="true"
                    style_bg_color="0x2a2a2a" style_bg_opa="255" style_radius="6"
                    style_border_width="0" style_pad_all="1"
                    flex_flow="column" style_flex_cross_place="center" style_flex_main_place="center">
@@ -73,6 +73,7 @@
             <lv_image name="plugin_pause_after_icon" src="pause_after_icon" width="16" height="16"
                       inner_align="contain"/>
             <lv_label name="plugin_pause_after_label" text="OFF" align="center"
+                      width="100%" long_mode="clip" style_text_align="center"
                       style_text_font="font_16" style_text_color="0xcfcfcf"/>
         </lv_button>
         <lv_image name="prev_btn" src="btn_prev" x="84" y="422" width="36" height="36" inner_align="contain"/>

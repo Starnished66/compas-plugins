@@ -1,355 +1,321 @@
---[[
-Pause After Current plugin.
-
-What it does: enable the mode while a track is playing. The current track
-finishes normally; the next track is loaded by the player but immediately
-paused, so it stays silent. The user presses Play to start it.
-
-Version 1.2.0 adds a custom Now Playing screen based on the stock HiBy layout,
-with a standalone toggle button right next to the native playback-order button.
-The button only turns "Pause After Current" on or off. It never changes the
-native play order (sequential / repeat all / repeat one / shuffle) - that
-button keeps its own native behavior.
-
-Internals: track_started event + toggle_pause(). Native play modes cannot do
-this.
-
-Install:
-  .plugins/PauseAfterCurrent.lua
-  .plugins/PauseAfterCurrent/icon.png
-  .plugins/PauseAfterCurrent/layouts/pause_after.xml
-  .plugins/PauseAfterCurrent/layouts/pause_after_320x480.xml
-  .plugins/PauseAfterCurrent/layouts/pause_after/pause_after_icon.png
-Then select "Pause After Current" in Settings > Personalize > Player Layout,
-or tap the plugin row in the same menu to apply the layout for this session.
-]]
-
+-- Pause after the current track, with an optional HiBy-style player layout.
+-- Install PauseAfterCurrent.lua in .plugins/ and the assets from store.json
+-- in .plugins/PauseAfterCurrent/. Choose the layout in Personalize > Player Layout.
 plugin.define({
     id = "org.compasmusic.pause_after_current",
     name = "Pause After Current",
-    version = "1.2.2",
+    version = "1.3.0",
     api_min = 19,
 })
 
--- ---------------------------------------------------------------------------
--- Capability checks: older firmware may not have part of the API.
--- ---------------------------------------------------------------------------
-local function callable(value)
-    -- On the device these are Lua functions; in the lupa test mock Python
-    -- callables appear as userdata with __call, which is fine too.
-    local kind = type(value)
-    return kind == "function" or kind == "userdata"
+local T = {
+    de = {
+        ["Pause After Current"] = "Pause nach diesem Titel",
+        ["Enable mode"] = "Modus aktivieren",
+        ["Only once (not every track)"] = "Nur einmal (nicht jeden Titel)",
+        ["What it does"] = "Funktion",
+        ["Finishes the current track, then pauses the next. Playback order stays unchanged."] = "Spielt den aktuellen Titel zu Ende und pausiert den nächsten. Die Reihenfolge bleibt unverändert.",
+        ["Pause"] = "Pause",
+        ["On"] = "Ein",
+        ["Off"] = "Aus",
+        ["STP"] = "STP",
+        ["OFF"] = "AUS",
+    },
+    es = {
+        ["Pause After Current"] = "Pausa tras la pista actual",
+        ["Enable mode"] = "Activar modo",
+        ["Only once (not every track)"] = "Solo una vez (no cada pista)",
+        ["What it does"] = "Cómo funciona",
+        ["Finishes the current track, then pauses the next. Playback order stays unchanged."] = "Termina la pista actual y pausa la siguiente. No cambia el orden de reproducción.",
+        ["Pause"] = "Pausa",
+        ["On"] = "On",
+        ["Off"] = "Off",
+        ["STP"] = "STP",
+        ["OFF"] = "OFF",
+    },
+    fi = {
+        ["Pause After Current"] = "Tauko nykyisen kappaleen jälkeen",
+        ["Enable mode"] = "Ota käyttöön",
+        ["Only once (not every track)"] = "Vain kerran (ei joka kappaleella)",
+        ["What it does"] = "Toiminta",
+        ["Finishes the current track, then pauses the next. Playback order stays unchanged."] = "Soittaa nykyisen kappaleen loppuun ja keskeyttää seuraavan. Toistojärjestys ei muutu.",
+        ["Pause"] = "Tauko",
+        ["On"] = "Käytössä",
+        ["Off"] = "Pois käytöstä",
+        ["STP"] = "STP",
+        ["OFF"] = "EI",
+    },
+    fr = {
+        ["Pause After Current"] = "Pause après le morceau actuel",
+        ["Enable mode"] = "Activer le mode",
+        ["Only once (not every track)"] = "Une seule fois (pas à chaque morceau)",
+        ["What it does"] = "Fonctionnement",
+        ["Finishes the current track, then pauses the next. Playback order stays unchanged."] = "Termine le morceau actuel puis met le suivant en pause. L’ordre de lecture reste inchangé.",
+        ["Pause"] = "Pause",
+        ["On"] = "Activé",
+        ["Off"] = "Désactivé",
+        ["STP"] = "STP",
+        ["OFF"] = "NON",
+    },
+    it = {
+        ["Pause After Current"] = "Pausa dopo il brano attuale",
+        ["Enable mode"] = "Attiva modalità",
+        ["Only once (not every track)"] = "Solo una volta (non a ogni brano)",
+        ["What it does"] = "Come funziona",
+        ["Finishes the current track, then pauses the next. Playback order stays unchanged."] = "Termina il brano attuale e mette in pausa il successivo. L’ordine di riproduzione non cambia.",
+        ["Pause"] = "Pausa",
+        ["On"] = "On",
+        ["Off"] = "Off",
+        ["STP"] = "STP",
+        ["OFF"] = "OFF",
+    },
+    ja = {
+        ["Pause After Current"] = "現在の曲の後で一時停止",
+        ["Enable mode"] = "モードを有効にする",
+        ["Only once (not every track)"] = "一度だけ（毎曲ではない）",
+        ["What it does"] = "機能の説明",
+        ["Finishes the current track, then pauses the next. Playback order stays unchanged."] = "現在の曲を最後まで再生し、次の曲を一時停止します。再生順序は変わりません。",
+        ["Pause"] = "一時停止",
+        ["On"] = "オン",
+        ["Off"] = "オフ",
+        ["STP"] = "停止",
+        ["OFF"] = "切",
+    },
+    nl = {
+        ["Pause After Current"] = "Pauze na huidig nummer",
+        ["Enable mode"] = "Modus inschakelen",
+        ["Only once (not every track)"] = "Slechts eenmaal (niet elk nummer)",
+        ["What it does"] = "Werking",
+        ["Finishes the current track, then pauses the next. Playback order stays unchanged."] = "Speelt het huidige nummer uit en pauzeert het volgende. De afspeelvolgorde blijft gelijk.",
+        ["Pause"] = "Pauze",
+        ["On"] = "Aan",
+        ["Off"] = "Uit",
+        ["STP"] = "STP",
+        ["OFF"] = "UIT",
+    },
+    pt = {
+        ["Pause After Current"] = "Pausa após a faixa atual",
+        ["Enable mode"] = "Ativar modo",
+        ["Only once (not every track)"] = "Só uma vez (não a cada faixa)",
+        ["What it does"] = "Como funciona",
+        ["Finishes the current track, then pauses the next. Playback order stays unchanged."] = "Termina a faixa atual e pausa a seguinte. A ordem de reprodução não muda.",
+        ["Pause"] = "Pausa",
+        ["On"] = "Ligado",
+        ["Off"] = "Desligado",
+        ["STP"] = "STP",
+        ["OFF"] = "NÃO",
+    },
+    ru = {
+        ["Pause After Current"] = "Пауза после текущего трека",
+        ["Enable mode"] = "Включить режим",
+        ["Only once (not every track)"] = "Только один раз (не каждый трек)",
+        ["What it does"] = "Как это работает",
+        ["Finishes the current track, then pauses the next. Playback order stays unchanged."] = "Доигрывает текущий трек и ставит следующий на паузу. Порядок воспроизведения не меняется.",
+        ["Pause"] = "Пауза",
+        ["On"] = "Вкл.",
+        ["Off"] = "Выкл.",
+        ["STP"] = "СТП",
+        ["OFF"] = "ВЫК",
+    },
+    uk = {
+        ["Pause After Current"] = "Пауза після поточного треку",
+        ["Enable mode"] = "Увімкнути режим",
+        ["Only once (not every track)"] = "Лише раз (не кожен трек)",
+        ["What it does"] = "Як це працює",
+        ["Finishes the current track, then pauses the next. Playback order stays unchanged."] = "Дограє поточний трек і ставить наступний на паузу. Порядок відтворення не змінюється.",
+        ["Pause"] = "Пауза",
+        ["On"] = "Увімкнено",
+        ["Off"] = "Вимкнено",
+        ["STP"] = "СТП",
+        ["OFF"] = "ВИК",
+    },
+    vi = {
+        ["Pause After Current"] = "Tạm dừng sau bài hiện tại",
+        ["Enable mode"] = "Bật chế độ",
+        ["Only once (not every track)"] = "Chỉ một lần (không phải mỗi bài)",
+        ["What it does"] = "Cách hoạt động",
+        ["Finishes the current track, then pauses the next. Playback order stays unchanged."] = "Phát hết bài hiện tại rồi tạm dừng bài tiếp theo. Thứ tự phát không thay đổi.",
+        ["Pause"] = "Dừng",
+        ["On"] = "Bật",
+        ["Off"] = "Tắt",
+        ["STP"] = "STP",
+        ["OFF"] = "TẮT",
+    },
+    zh_CN = {
+        ["Pause After Current"] = "当前曲目后暂停",
+        ["Enable mode"] = "启用模式",
+        ["Only once (not every track)"] = "仅一次（并非每首曲目）",
+        ["What it does"] = "功能说明",
+        ["Finishes the current track, then pauses the next. Playback order stays unchanged."] = "播放完当前曲目后暂停下一首。播放顺序保持不变。",
+        ["Pause"] = "暂停",
+        ["On"] = "开启",
+        ["Off"] = "关闭",
+        ["STP"] = "停",
+        ["OFF"] = "关",
+    },
+}
+local function tr(s)
+    return plugin.tr(s, T)
 end
 
-local function fn(name)
-    return callable(plugin[name])
+local state = {
+    enabled = plugin.storage.get("enabled", "0") == "1",
+    once = plugin.storage.get("once", "0") == "1",
+}
+local QUICK_ID = "pause_after_track"
+local sample
+local pending_pause
+local pending_timer
+local has_progress = plugin.has_capability("playback.progress")
+
+local function save_state()
+    plugin.storage.set("enabled", state.enabled and "1" or "0")
+    plugin.storage.set("once", state.once and "1" or "0")
 end
 
-local function has(name)
-    if not fn("has_capability") then return false end
-    local ok, value = pcall(plugin.has_capability, name)
-    return ok and value == true
+local function sync_controls()
+    plugin.set_quick_toggle(QUICK_ID, state.enabled)
+    -- The player retains this value when the layout is rebuilt.
+    plugin.now_playing.set_text("plugin_pause_after_label",
+        tr(state.enabled and "STP" or "OFF"))
 end
 
-local function toast(text)
-    if fn("show_toast") then pcall(plugin.show_toast, text) end
-end
-
--- ---------------------------------------------------------------------------
--- State: plugin.storage (internal memory), with an ASCII file in .plugins as
--- a fallback. Cyrillic paths do not work with io.open on the firmware.
--- ---------------------------------------------------------------------------
-local function sd_root()
-    local ok, p = pcall(plugin.sd_root)
-    if ok and type(p) == "string" then return p end
-    return ""
-end
-
-local STATE_PATH = sd_root() .. "/.plugins/.pause_after_current_state"
-
-local function read_state_file()
-    local f = io.open(STATE_PATH, "r")
-    if not f then return nil end
-    local enabled_line = f:read("*l")
-    local once_line = f:read("*l")
-    f:close()
-    if enabled_line == nil then return nil end
-    return {
-        enabled = enabled_line == "1",
-        once = once_line == "1",
+local function sample_playback()
+    if not state.enabled or plugin.is_paused() then
+        sample = nil
+        return
+    end
+    local format = plugin.get_playback_format()
+    -- Keep the old sample until track_started; seeks also change the generation.
+    if sample and format and sample.generation ~= format.generation
+        and (sample.path ~= format.path or os.time() - sample.time <= 4) then return end
+    if not plugin.is_playing() then
+        if sample and os.time() - sample.time > 4 then sample = nil end
+        return
+    end
+    local duration = plugin.get_duration()
+    if duration <= 0 then sample = nil; return end
+    sample = {
+        position = plugin.get_position(), duration = duration, time = os.time(),
+        speed = format and format.playback_speed or 1,
+        generation = format and format.generation,
+        path = format and format.path,
     }
 end
 
-local function write_state_file(s)
-    local tmp = STATE_PATH .. ".tmp"
-    local f = io.open(tmp, "w")
-    if not f then return false end
-    local ok = f:write(s.enabled and "1\n" or "0\n", s.once and "1\n" or "0\n")
-    local closed = f:close()
-    if not ok or not closed then
-        os.remove(tmp)
-        return false
-    end
-    return os.rename(tmp, STATE_PATH) ~= nil
-end
-
-local function load_state()
-    local stored = nil
-    if type(plugin.storage) == "table" and callable(plugin.storage.get) then
-        local ok_e, e = pcall(plugin.storage.get, "enabled", nil)
-        local ok_o, o = pcall(plugin.storage.get, "once", nil)
-        if ok_e and ok_o and e ~= nil then
-            stored = {
-                enabled = tostring(e) == "1",
-                once = (o ~= nil) and (tostring(o) == "1"),
-            }
-        end
-    end
-    if not stored then stored = read_state_file() end
-    if not stored then stored = { enabled = false, once = false } end
-    return stored
-end
-
-local state = load_state()
-
-local function save_state()
-    if type(plugin.storage) == "table" and callable(plugin.storage.set) then
-        pcall(plugin.storage.set, "enabled", state.enabled and "1" or "0")
-        pcall(plugin.storage.set, "once", state.once and "1" or "0")
-    end
-    write_state_file(state)
-end
-
--- armed = true means: the current track should finish, and the next track
--- should be paused as soon as it loads.
-local armed = false
-
--- The plugin may have been reloaded with enabled=true. If something is already
--- playing, treat that track as the current one so the first transition is not
--- missed.
-if state.enabled then
-    local loaded = false
-    if fn("is_playing") then
-        local ok, playing = pcall(plugin.is_playing)
-        loaded = ok and playing == true
-    end
-    if not loaded and fn("is_paused") then
-        local ok, paused = pcall(plugin.is_paused)
-        loaded = ok and paused == true
-    end
-    armed = loaded
-end
-
--- ---------------------------------------------------------------------------
--- Pause control.
--- ---------------------------------------------------------------------------
-local function pause_current()
-    if not fn("is_paused") or not fn("is_playing") or not fn("toggle_pause") then
-        return false
-    end
-    local ok_paused, paused = pcall(plugin.is_paused)
-    if ok_paused and paused then return true end -- already paused
-
-    local ok_playing, playing = pcall(plugin.is_playing)
-    if ok_playing and playing then
-        pcall(plugin.toggle_pause)
-        local ok_after, after = pcall(plugin.is_paused)
-        return ok_after and after == true
-    end
-    return false -- transitional state, try again later
-end
-
-local function pause_with_retry(ticks_left)
-    if pause_current() then return end
-    if ticks_left <= 0 or not fn("set_interval") then return end
-    local handle
-    handle = plugin.set_interval(1, function()
-        if handle then pcall(plugin.clear_interval, handle) end
-        pause_with_retry(ticks_left - 1)
-    end)
-end
-
--- ---------------------------------------------------------------------------
--- Quick toggle and the button on the custom player screen.
--- ---------------------------------------------------------------------------
-local QUICK_ID = "pause_after_track"
--- A known path from the stock firmware resources: registering with it is
--- reliable. The custom PNG is used only on the player-screen button.
-local ICON = "/usr/resource/litegui/theme2/launcher/music.png"
-
-local function sync_quick_toggle()
-    if has("ui.quick_toggle") and fn("set_quick_toggle") then
-        pcall(plugin.set_quick_toggle, QUICK_ID, state.enabled)
+local function clear_pending()
+    pending_pause = nil
+    if pending_timer then
+        plugin.clear_interval(pending_timer)
+        pending_timer = nil
     end
 end
 
--- The player button is an independent toggle. It never reads or changes the
--- native play order.
-local BUTTON_ON = "STP"
-local BUTTON_OFF = "OFF"
-
-local function sync_player_button()
-    if not has("ui.now_playing.set_text") then return end
-    local text = state.enabled and BUTTON_ON or BUTTON_OFF
-    pcall(plugin.now_playing.set_text, "plugin_pause_after_label", text)
+local function reset_playback()
+    sample = nil
+    clear_pending()
 end
 
-local function set_enabled(on, once_override)
-    state.enabled = on and true or false
-    if once_override ~= nil then state.once = once_override and true or false end
-    if state.enabled then
-        -- If something is playing (or paused), that track finishes and the
-        -- next one is paused. If nothing is loaded, armed=false: the first
-        -- track the user starts should play normally.
-        local loaded = false
-        if fn("is_playing") then
-            local ok, playing = pcall(plugin.is_playing)
-            loaded = ok and playing == true
-        end
-        if not loaded and fn("is_paused") then
-            local ok, paused = pcall(plugin.is_paused)
-            loaded = ok and paused == true
-        end
-        armed = loaded
-    else
-        armed = false
-    end
-    save_state()
-    sync_quick_toggle()
-    sync_player_button()
-end
-
--- ---------------------------------------------------------------------------
--- Events.
--- ---------------------------------------------------------------------------
-local function on(event, callback)
-    if fn("on") then pcall(plugin.on, event, callback) end
-end
-
-on("track_started", function()
-    if not state.enabled then return end
-
-    if not armed then
-        -- The user started this track themselves; it should sound.
-        -- The next one will be paused.
-        armed = true
+local function pause_pending()
+    if not pending_pause then return end
+    local format = plugin.get_playback_format()
+    local elapsed = os.time() - pending_pause.time
+    if not state.enabled or elapsed < 0 or elapsed > 4 or not format
+        or format.generation ~= pending_pause.generation or plugin.is_paused() then
+        clear_pending()
         return
     end
-
-    -- We got here after the previous track ended naturally.
-    armed = false
-    pause_with_retry(3)
+    if not plugin.is_playing() then return end
+    clear_pending()
+    plugin.toggle_pause()
     if state.once then
         state.enabled = false
         save_state()
-        sync_quick_toggle()
-        sync_player_button()
-    end
-end)
-
--- Pressing Play on the track we paused: it should finish, and the next track
--- should be paused again.
-on("resumed", function()
-    if state.enabled then armed = true end
-end)
-
-on("stopped", function()
-    armed = false
-end)
-
--- ---------------------------------------------------------------------------
--- The button on the custom player screen: a plain independent toggle.
--- It never calls get_play_mode() / set_play_mode().
--- ---------------------------------------------------------------------------
-local function toggle_pause_after()
-    local new_value = not state.enabled
-    set_enabled(new_value)
-    sync_player_button()
-    toast("Pause after current: " .. (new_value and "ON" or "OFF"))
-end
-
-if has("ui.player_actions") and fn("register_player_action") then
-    pcall(plugin.register_player_action, "pause_after_mode", toggle_pause_after)
-end
-
--- ---------------------------------------------------------------------------
--- Custom player screen.
--- ---------------------------------------------------------------------------
-local LAYOUT = {
-    id = "org.compasmusic.pause_after_current.layout",
-    name = "Pause After Current",
-    xml = "PauseAfterCurrent/layouts/pause_after.xml",
-}
-
-if has("ui.player_layout_xml") and fn("set_player_layout") then
-    -- Top-level call: only adds the layout to the picker.
-    pcall(plugin.set_player_layout, LAYOUT)
-end
-
--- ---------------------------------------------------------------------------
--- Settings and quick toggle.
--- ---------------------------------------------------------------------------
-local function open_menu()
-    local items = {
-        {
-            type = "toggle",
-            label = "Enable mode",
-            value = state.enabled,
-            on_change = function(value) set_enabled(value) end,
-        },
-        {
-            type = "toggle",
-            label = "Only once (not every track)",
-            value = state.once,
-            on_change = function(value)
-                state.once = value and true or false
-                save_state()
-            end,
-        },
-        {
-            type = "row",
-            label = "What it does",
-            on_select = function()
-                toast("The STP/OFF button next to the order icon only toggles this feature. It does not change the playback order")
-            end,
-        },
-    }
-    if fn("show_settings_list") then
-        pcall(plugin.show_settings_list, "Pause After Current", items)
+        sync_controls()
     end
 end
 
-if fn("register_list_item") then
-    pcall(plugin.register_list_item, "playback", "Pause After Current", open_menu)
-    if has("ui.player_layout_xml") then
-        pcall(plugin.register_list_item, "display", "Pause After Current Player", function()
-            if not fn("set_player_layout") then return end
-            local ok, err = pcall(plugin.set_player_layout, LAYOUT)
-            if ok then
-                toast("Layout applied. To keep it after a restart, select it in Settings > Personalize > Player Layout")
-                sync_player_button()
-            else
-                toast("Could not apply the layout: " .. tostring(err))
+local function set_enabled(value)
+    state.enabled = value == true
+    reset_playback()
+    sample_playback()
+    save_state()
+    sync_controls()
+end
+
+plugin.on("track_started", function()
+    local previous = sample
+    reset_playback()
+    local elapsed = previous and os.time() - previous.time or -1
+    local progress = has_progress and previous and previous.path
+        and plugin.get_playback_progress(previous.path)
+    -- Two seconds cover rounding, but a late manual skip or unsampled seek can match.
+    local ended = previous and elapsed >= 0 and elapsed <= 4
+        and not (progress and progress.terminal == "manual_stop")
+        and ((progress and progress.terminal == "natural_eof")
+            or previous.position + elapsed * previous.speed >= previous.duration - 2)
+    if state.enabled and ended then
+        local format = plugin.get_playback_format()
+        if format and format.generation then
+            pending_pause = { generation = format.generation, time = os.time() }
+            pause_pending()
+            if pending_pause then
+                local ok, timer = pcall(plugin.set_interval, 1, pause_pending)
+                if ok then pending_timer = timer end
             end
-        end, { group = "player_layout" })
+        end
     end
-end
+    sample_playback()
+end)
 
-if has("ui.quick_toggle") and fn("register_quick_toggle") then
-    pcall(plugin.register_quick_toggle, QUICK_ID, "Pause", function(value)
-        set_enabled(value)
-    end, {
-        icon = ICON,
-        on_text = "On",
-        off_text = "Off",
+plugin.on("paused", reset_playback)
+plugin.on("resumed", function()
+    reset_playback()
+    sample_playback()
+end)
+plugin.on("stopped", reset_playback)
+plugin.on("queue_exhausted", reset_playback)
+plugin.on("suspending", reset_playback)
+plugin.on("system_resumed", sample_playback)
+
+plugin.register_player_action("pause_after_mode", function()
+    set_enabled(not state.enabled)
+    plugin.show_toast(tr("Pause After Current") .. ": " .. tr(state.enabled and "On" or "Off"))
+end)
+
+plugin.set_player_layout({
+    id = "org.compasmusic.pause_after_current.layout",
+    name = tr("Pause After Current"),
+    xml = "PauseAfterCurrent/layouts/pause_after.xml",
+})
+
+local function open_menu()
+    plugin.show_settings_list(tr("Pause After Current"), {
+        { type = "toggle", label = tr("Enable mode"), value = state.enabled,
+          on_change = set_enabled },
+        { type = "toggle", label = tr("Only once (not every track)"), value = state.once,
+          on_change = function(value)
+              state.once = value == true
+              save_state()
+          end },
+        { type = "row", label = tr("What it does"), on_select = function()
+              plugin.show_toast(tr("Finishes the current track, then pauses the next. Playback order stays unchanged."))
+          end },
     })
 end
 
--- The button is recreated when the layout changes, so restore its caption
--- periodically.
-if fn("set_interval") then
-    pcall(plugin.set_interval, 3, sync_player_button)
-end
+plugin.register_list_item("playback", tr("Pause After Current"), open_menu)
+plugin.register_quick_toggle(QUICK_ID, tr("Pause"), set_enabled, {
+    icon = "PauseAfterCurrent/icon.png",
+    icon_selected = "PauseAfterCurrent/icon.png",
+    value = state.enabled,
+    on_text = tr("On"), off_text = tr("Off"),
+})
 
-sync_quick_toggle()
-sync_player_button()
+-- Retry here too if the shared timer pool has no room for the one-second timer.
+plugin.set_interval(3, function()
+    pause_pending()
+    sample_playback()
+end)
+sample_playback()
+sync_controls()
