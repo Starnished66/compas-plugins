@@ -84,6 +84,7 @@ These plugins require Plugin API 16 or 17, as declared by each package.
 | Jellyfin & Emby | Stream Media | API 19. Authenticated music library browsing and direct playback. Seeking depends on a supported finite source and the active native decoder. Download albums or artists to the SD card’s Jellyfin folder for offline listening. |
 | Audiobooks | Books | Browse audiobook files with File Manager; resume playback, use bookmarks and chapters, and set a sleep timer. Includes Reading Room layouts and icons. |
 | Podcasts | Stream Media | Search and subscribe, download episodes with progress, manage files with File Manager, and resume playback. Includes Reading Room layouts and icons. |
+| Listening Stats | Music | API 21. Listening time, plays, and your top artists, albums and songs for the last week, month and year or all time. Everything stays on the player. |
 
 Automatic EQ tools preserve later manual changes. If another tool changes EQ,
 automation suspends rather than continually overwriting it; use the plugin's

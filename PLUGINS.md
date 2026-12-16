@@ -189,13 +189,13 @@ plugin.define({
 
 ### Checking what the player supports
 
-- `plugin.api_version()` returns the API version, `20` on player builds that include API 20 (check it; older firmware reports less).
+- `plugin.api_version()` returns the API version, `21` on player builds that include API 21 (check it; older firmware reports less).
 - `plugin.has_capability(name)` returns whether one feature exists. Prefer it
   over `api_min` when you only need one feature. Tokens:
 
   | Area | Tokens |
   | --- | --- |
-  | UI | `ui.list`, `ui.settings`, `ui.settings_status`, `ui.row_width`, `ui.text_input`, `ui.confirmation`, `ui.toast`, `ui.progress`, `ui.screenshot`, `ui.theme`, `ui.theme_refresh`, `ui.reload`, `ui.home_layout`, `ui.home_tiles`, `ui.launcher_layout`, `ui.home_background`, `ui.lock_screen`, `ui.button_lock`, `ui.quick_toggle`, `ui.text_view`, `ui.text_view_images`, `ui.list_grid`, `ui.list_showing`, `ui.list_update`, `ui.list_scroll_reset`, `ui.list_wrap`, `ui.settings_list_wrap`, `ui.settings_list_10_sliders`, `ui.order_editor`, `ui.player_layout_xml`, `ui.now_playing.set_image`, `ui.now_playing.set_text`, `ui.file_manager`, `ui.file_picker`, `ui.color_picker`, `ui.list_hold`, `ui.menu`, `ui.text_view_style`, `ui.text_view_replace`, `ui.startup_image` |
+  | UI | `ui.list`, `ui.settings`, `ui.settings_status`, `ui.settings_status_no_ring`, `ui.settings_status_value`, `ui.settings_status_no_gauges`, `ui.settings_status_low_warning`, `ui.settings_dashboard_display`, `ui.settings_header_row`, `ui.settings_row_value_bar`, `ui.row_width`, `ui.text_input`, `ui.confirmation`, `ui.toast`, `ui.progress`, `ui.screenshot`, `ui.theme`, `ui.theme_refresh`, `ui.reload`, `ui.home_layout`, `ui.home_tiles`, `ui.launcher_layout`, `ui.home_background`, `ui.lock_screen`, `ui.button_lock`, `ui.quick_toggle`, `ui.text_view`, `ui.text_view_images`, `ui.list_grid`, `ui.list_showing`, `ui.list_update`, `ui.list_scroll_reset`, `ui.list_wrap`, `ui.settings_list_wrap`, `ui.settings_list_10_sliders`, `ui.order_editor`, `ui.player_layout_xml`, `ui.now_playing.set_image`, `ui.now_playing.set_text`, `ui.file_manager`, `ui.file_picker`, `ui.color_picker`, `ui.list_hold`, `ui.menu`, `ui.text_view_style`, `ui.text_view_replace`, `ui.startup_image` |
   | Playback and audio | `playback.control`, `playback.state`, `playback.events`, `playback.lyrics_refresh`, `playback.progress`, `playback.remote`, `playback.remote_resolve`, `playback.transport_skip`, `playback.speed`, `playback.format`, `playback.output_info`, `playback.silent_volume`, `playback.transient_volume`, `playback.output_events`, `playback.settings`, `playback.ab_loop`, `playback.ab_switch`, `playback.http_seek`, `audio.loop`, `audio.peq`, `audio.peq.transient`, `audio.peq.state`, `audio.stereo_width`, `audio.mono`, `audio.crossfeed`, `audio.crossfeed.angle`, `audio.hw_volume_curve`, `audio.mseb.stock`, `audio.soundstage` |
   | Files | `filesystem.sd`, `filesystem.realpath`, `filesystem.mkdir`, `filesystem.playlists`, `filesystem.file_ops` |
   | Language | `i18n.tr` |
@@ -230,6 +230,7 @@ plugin.define({
 | 18 | Player builds from the next release after 17: `plugin.network_status()` and the `network_changed` event (capability `network.status`). Also `plugin.realpath()` (capability `filesystem.realpath`) and `plugin.now_playing.set_image()` / `plugin.now_playing.set_text()` for custom widgets in plugin XML Now Playing layouts (capabilities `ui.now_playing.set_image`, `ui.now_playing.set_text`). Prefer feature detection with `has_capability("network.status")` over raising `api_min`. |
 | 19 | `show_list` `on_hold` (capability `ui.list_hold`), `plugin.show_menu()` (`ui.menu`), and the `show_text_view` options `text_size` and `colors` (`ui.text_view_style`) and `on_end` and `replace` (`ui.text_view_replace`), and `plugin.language()` / `plugin.tr()` (`i18n.tr`). |
 | 20 | Native status settings layout (`ui.settings_status`), settings-list handles and `is_settings_showing(handle)`, and AAP headset control (`headset.aap`); status `tabs_title`, non-interactive rows (`ui.settings_text`), explicit backend selection via `headset_open`, Galaxy control (`headset.galaxy`), headset `noise_modes` and `settings`, `headset_set_setting`, shared pages (`headset.page`), and the `"bluetooth"` list target (8 shared rows). Also `primary_artist` as the fifth value of `get_now_playing()` and the seventh argument of `track_started`. Declarative XML player-layout top and bottom cover scrims (`compas_scrim_*`), and `show_lock_screen({ mode = "off" })`. |
+| 21 | More ways to show numbers on settings pages: status gauges without a ring, with a large number, or no gauges at all; a display-only dashboard dial; section header rows; and a value and bar on list rows. See [Page styles](#page-styles-api-21). |
 
 All of these are additions; older plugins keep working.
 
@@ -482,6 +483,43 @@ is true only while that handle belongs to this plugin's foremost settings
 page; an update supersedes its previous handle. Poll only while it is showing.
 Gate this layout and handle API with `ui.settings_status` for an older-player
 list fallback, or require `api_min = 20`.
+
+#### Page styles (API 21)
+
+Pick the top of a statistics or status page from these. Require `api_min = 21`,
+or check the capability and fall back.
+
+| Style | How | Capability |
+| --- | --- | --- |
+| Rings | a gauge with `percent` | `ui.settings_status` (API 20) |
+| Icons | a gauge with `image`, `label` and `ring = false` | `ui.settings_status_no_ring` |
+| Numbers | a gauge with `value = "104"` (at most 23 bytes), shown large instead of the ring | `ui.settings_status_value` |
+| Caption only | `layout = "status"` without `gauges` | `ui.settings_status_no_gauges` |
+| Dial | `layout = "dashboard"` with `readonly = true` | `ui.settings_dashboard_display` |
+| Big text | a `text` row with `text_size = "large"` | `ui.settings_text` (API 20) |
+
+```lua
+plugin.show_settings_list("Stats", rows, {
+    layout = "status", caption = "9 h listened",
+    gauges = {
+        { image = "Stats/songs.png", label = "101 songs", ring = false },
+        { image = "Stats/albums.png", label = "12 albums", ring = false },
+    },
+})
+```
+
+- `low_warning = false` on a gauge keeps its ring in the normal color below 5%.
+  Set it when the percentage is not a battery (`ui.settings_status_low_warning`).
+- A `readonly` dashboard shows the slider's value on the dial without the −/+
+  buttons or dragging. `value_text` replaces the number and `unit` replaces
+  "BPM" (at most 31 bytes each). Text after a line break in a tile's label
+  becomes its second line.
+- `{ type = "header", label = "Most played" }` is a section header. It has no
+  callback and is not allowed in a dashboard (`ui.settings_header_row`).
+- `row` and `text` items accept `value`, a short string at the right edge (at
+  most 31 bytes), and `bar`, an integer from 0 to 100 drawn as a bar under the
+  label (`ui.settings_row_value_bar`). A row with a bar keeps its label on one
+  line, even with `wrap = true`.
 
 - `row`: `on_select()` runs on tap. Open another `show_settings_list` from it
   for a nested submenu.
