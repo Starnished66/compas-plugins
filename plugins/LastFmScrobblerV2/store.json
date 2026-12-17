@@ -1,5 +1,19 @@
 {
   "description": "Scrobbles your music to Last.fm with Compás sign-in, guided setup, and an offline queue. No Last.fm API app credentials are required. Enable only one Last.fm scrobbler plugin at a time to avoid duplicate scrobbles.",
   "category": "Listening",
-  "author": "Compás"
+  "author": "Compás",
+  "files": [
+    {
+      "src": "tile.png",
+      "dest": ".plugins/LastFmScrobblerV2/tile.png"
+    },
+    {
+      "src": "tile_light.png",
+      "dest": ".plugins/LastFmScrobblerV2/tile_light.png"
+    },
+    {
+      "src": "tile_s.png",
+      "dest": ".plugins/LastFmScrobblerV2/tile_s.png"
+    }
+  ]
 }

@@ -1,7 +1,9 @@
-plugin.define({ id = "compas.lastfm_scrobbler_v2", name = "LastFM Scrobbler V2", version = "1.2.0", api_min = 19 })
+plugin.define({ id = "compas.lastfm_scrobbler_v2", name = "LastFM Scrobbler V2", version = "1.3.0", api_min = 19 })
 
 local T = {
   de = {
+    ["Scrobble audiobooks"] = "Hörbücher scrobbeln",
+    ["Audiobook, not scrobbled"] = "Hörbuch, wird nicht gescrobbelt",
     ["LastFM Scrobbler V2"] = "Last.fm-Scrobbler V2",
     ["LastFM Scrobbler V2 Settings"] = "Last.fm-Scrobbler V2 Einstellungen",
     ["Could not remove an old Last.fm file from the SD card"] = "Eine alte Last.fm-Datei auf der SD-Karte konnte nicht gelöscht werden",
@@ -148,6 +150,8 @@ local T = {
     ["Sync now"] = "Jetzt synchronisieren",
   },
   es = {
+    ["Scrobble audiobooks"] = "Scrobbling de audiolibros",
+    ["Audiobook, not scrobbled"] = "Audiolibro, sin scrobbling",
     ["LastFM Scrobbler V2"] = "Scrobbler de Last.fm V2",
     ["LastFM Scrobbler V2 Settings"] = "Ajustes de Last.fm Scrobbler V2",
     ["Could not remove an old Last.fm file from the SD card"] = "No se pudo eliminar un archivo antiguo de Last.fm de la tarjeta SD",
@@ -294,6 +298,8 @@ local T = {
     ["Sync now"] = "Sincronizar ahora",
   },
   fi = {
+    ["Scrobble audiobooks"] = "Skrobblaa äänikirjat",
+    ["Audiobook, not scrobbled"] = "Äänikirja, ei skrobblata",
     ["LastFM Scrobbler V2"] = "Last.fm-skrobbleri V2",
     ["LastFM Scrobbler V2 Settings"] = "Last.fm-skrobbleri V2 -asetukset",
     ["Could not remove an old Last.fm file from the SD card"] = "Vanhaa Last.fm-tiedostoa ei voitu poistaa SD-kortilta",
@@ -440,6 +446,8 @@ local T = {
     ["Sync now"] = "Synkronoi nyt",
   },
   fr = {
+    ["Scrobble audiobooks"] = "Scrobbler les livres audio",
+    ["Audiobook, not scrobbled"] = "Livre audio, non scrobblé",
     ["LastFM Scrobbler V2"] = "Scrobbler Last.fm V2",
     ["LastFM Scrobbler V2 Settings"] = "Réglages Scrobbler Last.fm V2",
     ["Could not remove an old Last.fm file from the SD card"] = "Impossible de supprimer un ancien fichier Last.fm de la carte SD",
@@ -586,6 +594,8 @@ local T = {
     ["Sync now"] = "Synchroniser maintenant",
   },
   it = {
+    ["Scrobble audiobooks"] = "Scrobbling degli audiolibri",
+    ["Audiobook, not scrobbled"] = "Audiolibro, scrobbling escluso",
     ["LastFM Scrobbler V2"] = "Scrobbler Last.fm V2",
     ["LastFM Scrobbler V2 Settings"] = "Impostazioni Scrobbler Last.fm V2",
     ["Could not remove an old Last.fm file from the SD card"] = "Impossibile rimuovere un vecchio file Last.fm dalla scheda SD",
@@ -732,6 +742,8 @@ local T = {
     ["Sync now"] = "Sincronizza ora",
   },
   ja = {
+    ["Scrobble audiobooks"] = "オーディオブックもスクロブル",
+    ["Audiobook, not scrobbled"] = "オーディオブックのため対象外",
     ["LastFM Scrobbler V2"] = "Last.fmスクロブラー V2",
     ["LastFM Scrobbler V2 Settings"] = "Last.fmスクロブラー V2 設定",
     ["Could not remove an old Last.fm file from the SD card"] = "SDカードから古いLast.fmファイルを削除できませんでした",
@@ -878,6 +890,8 @@ local T = {
     ["Sync now"] = "今すぐ同期",
   },
   nl = {
+    ["Scrobble audiobooks"] = "Luisterboeken scrobbelen",
+    ["Audiobook, not scrobbled"] = "Luisterboek, wordt niet gescrobbeld",
     ["LastFM Scrobbler V2"] = "Last.fm-scrobbler V2",
     ["LastFM Scrobbler V2 Settings"] = "Last.fm-scrobbler V2-instellingen",
     ["Could not remove an old Last.fm file from the SD card"] = "Kon een oud Last.fm-bestand niet van de SD-kaart verwijderen",
@@ -1024,6 +1038,8 @@ local T = {
     ["Sync now"] = "Nu synchroniseren",
   },
   pt = {
+    ["Scrobble audiobooks"] = "Scrobbling de audiolivros",
+    ["Audiobook, not scrobbled"] = "Audiolivro, sem scrobbling",
     ["LastFM Scrobbler V2"] = "Scrobbler do Last.fm V2",
     ["LastFM Scrobbler V2 Settings"] = "Ajustes do Scrobbler do Last.fm V2",
     ["Could not remove an old Last.fm file from the SD card"] = "Não foi possível remover um arquivo antigo do Last.fm do cartão SD",
@@ -1170,6 +1186,8 @@ local T = {
     ["Sync now"] = "Sincronizar agora",
   },
   ru = {
+    ["Scrobble audiobooks"] = "Скробблить аудиокниги",
+    ["Audiobook, not scrobbled"] = "Аудиокнига, не скробблится",
     ["LastFM Scrobbler V2"] = "Скробблер Last.fm V2",
     ["LastFM Scrobbler V2 Settings"] = "Настройки Скробблера Last.fm V2",
     ["Could not remove an old Last.fm file from the SD card"] = "Не удалось удалить старый файл Last.fm с карты SD",
@@ -1316,6 +1334,8 @@ local T = {
     ["Sync now"] = "Синхронизировать сейчас",
   },
   uk = {
+    ["Scrobble audiobooks"] = "Скробблити аудіокниги",
+    ["Audiobook, not scrobbled"] = "Аудіокнига, не скробблиться",
     ["LastFM Scrobbler V2"] = "Скроблер Last.fm V2",
     ["LastFM Scrobbler V2 Settings"] = "Налаштування скроблера Last.fm V2",
     ["Could not remove an old Last.fm file from the SD card"] = "Не вдалося вилучити старий файл Last.fm з картки SD",
@@ -1462,6 +1482,8 @@ local T = {
     ["Sync now"] = "Синхронізувати зараз",
   },
   vi = {
+    ["Scrobble audiobooks"] = "Scrobble sách nói",
+    ["Audiobook, not scrobbled"] = "Sách nói, không scrobble",
     ["LastFM Scrobbler V2"] = "Last.fm Scrobbler V2",
     ["LastFM Scrobbler V2 Settings"] = "Cài đặt Last.fm Scrobbler V2",
     ["Could not remove an old Last.fm file from the SD card"] = "Không thể xóa tệp Last.fm cũ khỏi thẻ SD",
@@ -1608,6 +1630,8 @@ local T = {
     ["Sync now"] = "Đồng bộ ngay",
   },
   zh_CN = {
+    ["Scrobble audiobooks"] = "记录有声书",
+    ["Audiobook, not scrobbled"] = "有声书，不记录",
     ["LastFM Scrobbler V2"] = "Last.fm 播放记录器 V2",
     ["LastFM Scrobbler V2 Settings"] = "Last.fm 播放记录器 V2 设置",
     ["Could not remove an old Last.fm file from the SD card"] = "无法从 SD 卡删除旧的 Last.fm 文件",
@@ -2380,10 +2404,22 @@ local function remove_queued(key, id)
   return true
 end
 
+local function signed_in()
+  return state.session_key ~= nil and not session_expired
+end
+
+-- Quick drawer tile: the Scrobbling setting, off while signed out.
+local TILE_ID = "compas.lastfm_scrobbler"
+local tile_shown = false
+local function sync_tile()
+  if tile_shown then plugin.set_quick_toggle(TILE_ID, state.enabled and signed_in()) end
+end
+
 -- UI handle and safe refresh declarations
 local current_main_handle = nil
 local main_refresh_pending = false
 local refresh_main_list
+local open_settings_screen
 local current_record, current_record_account, current_delivery
 
 local sync_queue
@@ -2541,7 +2577,27 @@ local function retry_now()
   if refresh_main_list then refresh_main_list() end
 end
 
+-- Audiobooks: files in the SD card's Audiobooks folder, and .m4b files anywhere.
+local AUDIOBOOKS_DIR = (plugin.sd_root() .. "/Audiobooks/"):lower()
+local scrobble_audiobooks = plugin.storage.get("audiobooks", "1") == "1"
+
+local function is_audiobook()
+  local path = (plugin.get_current_track_path() or ""):lower()
+  return path:sub(1, #AUDIOBOOKS_DIR) == AUDIOBOOKS_DIR or path:sub(-4) == ".m4b"
+end
+
+local function set_scrobble_audiobooks(value)
+  if plugin.storage.set("audiobooks", value and "1" or "0") then
+    scrobble_audiobooks = value
+  else
+    plugin.show_toast(tr("Could not save scrobbling preference. Try again."))
+    open_settings_screen()
+  end
+  refresh_main_list()
+end
+
 local current_title, current_artist, current_album, current_duration = nil, nil, nil, 0
+local current_audiobook = false
 local track_start_time = 0
 local listened_seconds = 0
 local playing_since = nil
@@ -2561,6 +2617,7 @@ local current_account = nil
 
 local function save_current_play()
   local account = current_account
+  if current_audiobook and not scrobble_audiobooks then return end
   if scrobbled_this_track or not state.enabled or not account or not current_title or not current_artist
       or current_duration < 30 or listened_now() < math.min(current_duration / 2, 240) then return end
   current_record = current_record or { timestamp = track_start_time, artist = current_artist,
@@ -2579,6 +2636,7 @@ local function save_current_play()
 end
 
 local function update_now_playing()
+  if current_audiobook and not scrobble_audiobooks then return end
   if not service_ready() then
     if is_gateway_token(state.session_key) and not get_gateway_url() then
       persistent_error = "Last.fm service not configured."
@@ -2621,6 +2679,7 @@ plugin.on("track_started", function(title, artist, album, duration_seconds)
   close_stretch()
   save_current_play()
   current_title, current_artist, current_album, current_duration = title, artist, album, duration_seconds or 0
+  current_audiobook = is_audiobook()
   current_account = not session_expired and state.session_key and state.username or nil
   track_start_time = os.time()
   listened_seconds = 0
@@ -3168,7 +3227,7 @@ local function open_how_it_works()
   end
 end
 
-local function open_settings_screen()
+open_settings_screen = function()
   local rows = {}
   if not uses_gateway() then
     rows[#rows + 1] = {
@@ -3227,6 +3286,12 @@ local function open_settings_screen()
     }
   end
 
+  rows[#rows + 1] = {
+    type = "toggle",
+    label = tr("Scrobble audiobooks"),
+    value = scrobble_audiobooks,
+    on_change = set_scrobble_audiobooks,
+  }
   rows[#rows + 1] = {
     type = "row",
     label = tr("How Scrobbling Works"),
@@ -3343,6 +3408,8 @@ local function build_main_menu()
     track_label = tr("This track: No music playing")
   elseif not state.enabled then
     track_label = tr("This track: Scrobbling off")
+  elseif current_audiobook and not scrobble_audiobooks and not current_delivery then
+    track_label = string.format(tr("This track: %s"), tr("Audiobook, not scrobbled"))
   elseif current_duration <= 0 then
     track_label = tr("This track: Reading length")
   elseif current_duration < 30 then
@@ -3434,6 +3501,7 @@ local function on_main_select(index)
 end
 
 refresh_main_list = function()
+  sync_tile()
   main_refresh_pending = true
   if not current_main_handle then return end
   if plugin.has_capability and plugin.has_capability("ui.list_update") and is_main_showing() then
@@ -3463,6 +3531,40 @@ local function open_main_list()
 end
 
 plugin.register_list_item("playback", tr("LastFM Scrobbler V2"), open_main_list)
+
+-- The "off" picture follows the theme, like the built-in tiles: themes that
+-- draw the drawer from theme1 get the light one. A theme change reloads plugins.
+local function tile_off_icon()
+  local function read(path)
+    local f = io.open(path, "r")
+    if not f then return nil end
+    local text = f:read("a")
+    f:close()
+    return text
+  end
+  local selected = (read("/usr/data/.compas/theme_native_state.txt") or ""):match("\nselected=([^\r\n]+)")
+  local theme = selected and (read(plugin.sd_root() .. "/Themes/" .. selected)
+    or read("/usr/resource/litegui/theme2/themes/" .. selected)) or ""
+  local roots = {}
+  for line in theme:gmatch("[^\r\n]+") do
+    local key, value = line:match("^%s*([%w_]+)%s*=%s*(.-)%s*$")
+    if key then roots[key] = value end
+  end
+  local root = roots.drawer_root
+  if not root or root == "" then root = roots.icon_root end
+  return root == "theme1" and "LastFmScrobblerV2/tile_light.png" or "LastFmScrobblerV2/tile.png"
+end
+
+-- The player accepts four plugin tiles; without room the plugin works as before.
+if plugin.has_capability("ui.quick_toggle") then
+  tile_shown = pcall(plugin.register_quick_toggle, TILE_ID, "Last.fm", function(value)
+    if signed_in() then set_scrobbling(value) else plugin.show_toast(tr("Sign In to Last.fm")) end
+    sync_tile()
+  end, {
+    icon = tile_off_icon(), icon_selected = "LastFmScrobblerV2/tile_s.png",
+    value = state.enabled and signed_in(), on_hold = open_main_list,
+  })
+end
 
 if not credentials_rejected and state.enabled and state.session_key then
   sync_queue()

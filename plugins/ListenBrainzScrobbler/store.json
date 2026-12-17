@@ -1,5 +1,19 @@
 {
   "description": "Scrobbles plays to ListenBrainz with a user token. Keeps up to 100 listens offline per account and sends them as soon as Wi-Fi is back.",
   "category": "Listening",
-  "author": "Compás"
+  "author": "Compás",
+  "files": [
+    {
+      "src": "tile.png",
+      "dest": ".plugins/ListenBrainzScrobbler/tile.png"
+    },
+    {
+      "src": "tile_light.png",
+      "dest": ".plugins/ListenBrainzScrobbler/tile_light.png"
+    },
+    {
+      "src": "tile_s.png",
+      "dest": ".plugins/ListenBrainzScrobbler/tile_s.png"
+    }
+  ]
 }

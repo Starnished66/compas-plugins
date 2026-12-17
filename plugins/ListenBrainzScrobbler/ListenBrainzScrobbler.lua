@@ -1,9 +1,11 @@
 -- The one place the plugin version lives; the index builder reads define().
-local PLUGIN_VERSION = "1.2.2"
+local PLUGIN_VERSION = "1.3.0"
 plugin.define({ id = "compas.listenbrainz_scrobbler", name = "ListenBrainz Scrobbler", version = PLUGIN_VERSION, api_min = 19 })
 
 local T = {
   de = {
+    ["Scrobble audiobooks"] = "Hörbücher scrobbeln",
+    ["Audiobook, not scrobbled"] = "Hörbuch, wird nicht gescrobbelt",
     ["Could not open text entry. Try again."] = "Texteingabe konnte nicht geöffnet werden. Erneut versuchen.",
     ["ListenBrainz did not accept the user token. Saved listens are kept."] = "ListenBrainz hat das Benutzertoken abgelehnt. Gespeicherte Wiedergaben bleiben erhalten.",
     ["ListenBrainz queue is full. The oldest saved listens were kept."] = "ListenBrainz-Warteschlange voll. Die ältesten Wiedergaben blieben erhalten.",
@@ -114,6 +116,8 @@ local T = {
     ["How ListenBrainz Scrobbling Works:\n\n1. 30-Second Rule: Tracks under 30 seconds are not scrobbled.\n\n2. Listening Threshold: A listen qualifies after half its length or 4 minutes, whichever comes first.\n\n3. Pauses & Seeking: Time spent paused or seeking does not count toward the threshold.\n\n4. Offline Queue: Up to 100 listens (64 KB) are saved offline and sent automatically when connected.\n\n5. Account Separation: Waiting listens are kept per ListenBrainz account.\n\n6. Unknown Length: Streams without a known length, such as most radio, are not sent.\n\n7. Token: On a phone or computer, copy your user token from listenbrainz.org/settings into a text file on the SD card, then use Read token from SD card."] = "So funktioniert das ListenBrainz-Scrobbeln:\n\n1. 30-Sekunden-Regel: Titel unter 30 Sekunden werden nicht gescrobbelt.\n\n2. Hörschwelle: Eine Wiedergabe zählt nach der halben Dauer oder 4 Minuten (was zuerst eintritt).\n\n3. Pause & Spulen: Pausierte oder gespulte Zeit zählt nicht zur Schwelle.\n\n4. Offline-Warteschlange: Bis zu 100 Wiedergaben (64 KB) werden offline gespeichert und bei Verbindung gesendet.\n\n5. Kontentrennung: Wartende Wiedergaben werden pro ListenBrainz-Konto aufbewahrt.\n\n6. Unbekannte Länge: Streams ohne bekannte Länge, etwa die meisten Radiosender, werden nicht gesendet.\n\n7. Token: Kopiere auf einem Smartphone oder Computer dein Benutzertoken von listenbrainz.org/settings in eine Textdatei auf der SD-Karte und wähle dann „Token von SD-Karte lesen“.",
   },
   es = {
+    ["Scrobble audiobooks"] = "Scrobbling de audiolibros",
+    ["Audiobook, not scrobbled"] = "Audiolibro, sin scrobbling",
     ["Could not open text entry. Try again."] = "No se pudo abrir la entrada de texto. Inténtalo de nuevo.",
     ["ListenBrainz did not accept the user token. Saved listens are kept."] = "ListenBrainz no aceptó el token de usuario. Se conservan las escuchas guardadas.",
     ["ListenBrainz queue is full. The oldest saved listens were kept."] = "La cola de ListenBrainz está llena. Se conservaron las escuchas más antiguas.",
@@ -224,6 +228,8 @@ local T = {
     ["How ListenBrainz Scrobbling Works:\n\n1. 30-Second Rule: Tracks under 30 seconds are not scrobbled.\n\n2. Listening Threshold: A listen qualifies after half its length or 4 minutes, whichever comes first.\n\n3. Pauses & Seeking: Time spent paused or seeking does not count toward the threshold.\n\n4. Offline Queue: Up to 100 listens (64 KB) are saved offline and sent automatically when connected.\n\n5. Account Separation: Waiting listens are kept per ListenBrainz account.\n\n6. Unknown Length: Streams without a known length, such as most radio, are not sent.\n\n7. Token: On a phone or computer, copy your user token from listenbrainz.org/settings into a text file on the SD card, then use Read token from SD card."] = "Cómo funciona el scrobbling de ListenBrainz:\n\n1. Regla de 30 segundos: Las pistas de menos de 30 segundos no se envían.\n\n2. Umbral de escucha: Una escucha califica tras la mitad de su duración o 4 minutos (lo que ocurra antes).\n\n3. Pausas y búsqueda: El tiempo en pausa o buscando no cuenta para el umbral.\n\n4. Cola sin conexión: Se guardan hasta 100 escuchas (64 KB) y se envían al conectar.\n\n5. Separación por cuenta: Las escuchas en espera se conservan por cuenta de ListenBrainz.\n\n6. Duración desconocida: Las emisiones sin duración conocida, como casi toda la radio, no se envían.\n\n7. Token: En un teléfono u ordenador, copia tu token de usuario de listenbrainz.org/settings en un archivo de texto de la tarjeta SD y usa después “Leer token desde la tarjeta SD”.",
   },
   fi = {
+    ["Scrobble audiobooks"] = "Skrobblaa äänikirjat",
+    ["Audiobook, not scrobbled"] = "Äänikirja, ei skrobblata",
     ["Could not open text entry. Try again."] = "Tekstinsyöttöä ei voitu avata. Yritä uudelleen.",
     ["ListenBrainz did not accept the user token. Saved listens are kept."] = "ListenBrainz ei hyväksynyt käyttäjätunnistetta. Tallennetut kuuntelut säilytetään.",
     ["ListenBrainz queue is full. The oldest saved listens were kept."] = "ListenBrainz-jono on täynnä. Vanhimmat tallennetut kuuntelut säilytettiin.",
@@ -334,6 +340,8 @@ local T = {
     ["How ListenBrainz Scrobbling Works:\n\n1. 30-Second Rule: Tracks under 30 seconds are not scrobbled.\n\n2. Listening Threshold: A listen qualifies after half its length or 4 minutes, whichever comes first.\n\n3. Pauses & Seeking: Time spent paused or seeking does not count toward the threshold.\n\n4. Offline Queue: Up to 100 listens (64 KB) are saved offline and sent automatically when connected.\n\n5. Account Separation: Waiting listens are kept per ListenBrainz account.\n\n6. Unknown Length: Streams without a known length, such as most radio, are not sent.\n\n7. Token: On a phone or computer, copy your user token from listenbrainz.org/settings into a text file on the SD card, then use Read token from SD card."] = "Miten ListenBrainz-skrobblaus toimii:\n\n1. 30 sekunnin sääntö: Alle 30 sekunnin kappaleita ei skroblata.\n\n2. Kuuntelukynnys: Kuuntelu hyväksytään puolivälissä tai 4 minuutin jälkeen (kumpi täyttyy ensin).\n\n3. Tauot ja kelaus: Tauolla tai kelatessa vietettyä aikaa ei lasketa kynnykseen.\n\n4. Offline-jono: Jopa 100 kuuntelua (64 KB) tallennetaan offline-tilassa ja lähetetään yhdistettäessä.\n\n5. Tilikohtainen erottelu: Odottavat kuuntelut säilytetään erikseen kullekin ListenBrainz-tilille.\n\n6. Tuntematon kesto: Virtoja, joiden kestoa ei tiedetä, kuten useimpia radioasemia, ei lähetetä.\n\n7. Tunniste: Kopioi puhelimella tai tietokoneella käyttäjätunnisteesi osoitteesta listenbrainz.org/settings tekstitiedostoon SD-kortille ja valitse sitten ”Lue tunniste SD-kortilta”.",
   },
   fr = {
+    ["Scrobble audiobooks"] = "Scrobbler les livres audio",
+    ["Audiobook, not scrobbled"] = "Livre audio, non scrobblé",
     ["Could not open text entry. Try again."] = "Impossible d'ouvrir la saisie de texte. Réessayez.",
     ["ListenBrainz did not accept the user token. Saved listens are kept."] = "ListenBrainz a refusé le jeton utilisateur. Les écoutes enregistrées sont conservées.",
     ["ListenBrainz queue is full. The oldest saved listens were kept."] = "La file ListenBrainz est pleine. Les écoutes les plus anciennes ont été conservées.",
@@ -444,6 +452,8 @@ local T = {
     ["How ListenBrainz Scrobbling Works:\n\n1. 30-Second Rule: Tracks under 30 seconds are not scrobbled.\n\n2. Listening Threshold: A listen qualifies after half its length or 4 minutes, whichever comes first.\n\n3. Pauses & Seeking: Time spent paused or seeking does not count toward the threshold.\n\n4. Offline Queue: Up to 100 listens (64 KB) are saved offline and sent automatically when connected.\n\n5. Account Separation: Waiting listens are kept per ListenBrainz account.\n\n6. Unknown Length: Streams without a known length, such as most radio, are not sent.\n\n7. Token: On a phone or computer, copy your user token from listenbrainz.org/settings into a text file on the SD card, then use Read token from SD card."] = "Fonctionnement du scrobble ListenBrainz :\n\n1. Règle des 30 secondes : Les morceaux de moins de 30 secondes ne sont pas scrobblés.\n\n2. Seuil d'écoute : Une écoute est validée après la moitié de sa durée ou 4 minutes (au premier des deux).\n\n3. Pauses et recherche : Le temps en pause ou en avance rapide ne compte pas dans le seuil.\n\n4. File hors ligne : Jusqu'à 100 écoutes (64 Ko) enregistrées hors ligne et envoyées dès la connexion.\n\n5. Séparation des comptes : Les écoutes en attente sont conservées par compte ListenBrainz.\n\n6. Durée inconnue : Les flux de durée inconnue, comme la plupart des radios, ne sont pas envoyés.\n\n7. Jeton : sur un téléphone ou un ordinateur, copiez votre jeton utilisateur depuis listenbrainz.org/settings dans un fichier texte sur la carte SD, puis utilisez « Lire le jeton depuis la carte SD ».",
   },
   it = {
+    ["Scrobble audiobooks"] = "Scrobbling degli audiolibri",
+    ["Audiobook, not scrobbled"] = "Audiolibro, scrobbling escluso",
     ["Could not open text entry. Try again."] = "Impossibile aprire l'inserimento testo. Riprova.",
     ["ListenBrainz did not accept the user token. Saved listens are kept."] = "ListenBrainz non ha accettato il token utente. Gli ascolti salvati vengono mantenuti.",
     ["ListenBrainz queue is full. The oldest saved listens were kept."] = "La coda di ListenBrainz è piena. Gli ascolti salvati più vecchi sono stati mantenuti.",
@@ -554,6 +564,8 @@ local T = {
     ["How ListenBrainz Scrobbling Works:\n\n1. 30-Second Rule: Tracks under 30 seconds are not scrobbled.\n\n2. Listening Threshold: A listen qualifies after half its length or 4 minutes, whichever comes first.\n\n3. Pauses & Seeking: Time spent paused or seeking does not count toward the threshold.\n\n4. Offline Queue: Up to 100 listens (64 KB) are saved offline and sent automatically when connected.\n\n5. Account Separation: Waiting listens are kept per ListenBrainz account.\n\n6. Unknown Length: Streams without a known length, such as most radio, are not sent.\n\n7. Token: On a phone or computer, copy your user token from listenbrainz.org/settings into a text file on the SD card, then use Read token from SD card."] = "Come funziona lo scrobbling di ListenBrainz:\n\n1. Regola dei 30 secondi: I brani sotto i 30 secondi non vengono inviati.\n\n2. Soglia di ascolto: Un ascolto è valido dopo metà durata o 4 minuti (quello che viene prima).\n\n3. Pause e avanzamento: Il tempo in pausa o ricerca non conta ai fini della soglia.\n\n4. Coda non in linea: Fino a 100 ascolti (64 KB) salvati offline e inviati automaticamente alla connessione.\n\n5. Separazione account: Gli ascolti in attesa sono conservati per ogni account ListenBrainz.\n\n6. Durata sconosciuta: Gli stream di durata sconosciuta, come la maggior parte delle radio, non vengono inviati.\n\n7. Token: da telefono o computer, copia il tuo token utente da listenbrainz.org/settings in un file di testo sulla scheda SD, poi usa “Leggi token dalla scheda SD”.",
   },
   ja = {
+    ["Scrobble audiobooks"] = "オーディオブックもスクロブル",
+    ["Audiobook, not scrobbled"] = "オーディオブックのため対象外",
     ["Could not open text entry. Try again."] = "テキスト入力を開けませんでした。もう一度お試しください。",
     ["ListenBrainz did not accept the user token. Saved listens are kept."] = "ListenBrainz がユーザートークンを拒否しました。保存済みの再生履歴は保持されます。",
     ["ListenBrainz queue is full. The oldest saved listens were kept."] = "ListenBrainz のキューが満杯です。最も古い再生履歴を保持しました。",
@@ -664,6 +676,8 @@ local T = {
     ["How ListenBrainz Scrobbling Works:\n\n1. 30-Second Rule: Tracks under 30 seconds are not scrobbled.\n\n2. Listening Threshold: A listen qualifies after half its length or 4 minutes, whichever comes first.\n\n3. Pauses & Seeking: Time spent paused or seeking does not count toward the threshold.\n\n4. Offline Queue: Up to 100 listens (64 KB) are saved offline and sent automatically when connected.\n\n5. Account Separation: Waiting listens are kept per ListenBrainz account.\n\n6. Unknown Length: Streams without a known length, such as most radio, are not sent.\n\n7. Token: On a phone or computer, copy your user token from listenbrainz.org/settings into a text file on the SD card, then use Read token from SD card."] = "ListenBrainz スクロブルの仕組み：\n\n1. 30秒ルール：30秒未満のトラックはスクロブルされません。\n\n2. 再生しきい値：曲の半分または4分のいずれか早い方に達すると再生履歴としてカウントされます。\n\n3. 一時停止とシーク：一時停止中やシーク中の時間はしきい値に含まれません。\n\n4. オフラインキュー：最大100件（64 KB）までオフライン保存され、接続時に自動送信されます。\n\n5. アカウント分離：待機中の再生履歴は ListenBrainz アカウントごとに保持されます。\n\n6. 長さ不明：長さが不明なストリーム（ほとんどのラジオなど）は送信されません。\n\n7. トークン：スマートフォンまたはパソコンで listenbrainz.org/settings からユーザートークンをコピーし、SDカード上のテキストファイルに貼り付けてから「SDカードからトークンを読み込む」を使います。",
   },
   nl = {
+    ["Scrobble audiobooks"] = "Luisterboeken scrobbelen",
+    ["Audiobook, not scrobbled"] = "Luisterboek, wordt niet gescrobbeld",
     ["Could not open text entry. Try again."] = "Tekstinvoer kon niet worden geopend. Probeer opnieuw.",
     ["ListenBrainz did not accept the user token. Saved listens are kept."] = "ListenBrainz heeft de gebruikerstoken geweigerd. Opgeslagen luisterbeurten blijven behouden.",
     ["ListenBrainz queue is full. The oldest saved listens were kept."] = "ListenBrainz-wachtrij is vol. De oudste opgeslagen luisterbeurten zijn behouden.",
@@ -774,6 +788,8 @@ local T = {
     ["How ListenBrainz Scrobbling Works:\n\n1. 30-Second Rule: Tracks under 30 seconds are not scrobbled.\n\n2. Listening Threshold: A listen qualifies after half its length or 4 minutes, whichever comes first.\n\n3. Pauses & Seeking: Time spent paused or seeking does not count toward the threshold.\n\n4. Offline Queue: Up to 100 listens (64 KB) are saved offline and sent automatically when connected.\n\n5. Account Separation: Waiting listens are kept per ListenBrainz account.\n\n6. Unknown Length: Streams without a known length, such as most radio, are not sent.\n\n7. Token: On a phone or computer, copy your user token from listenbrainz.org/settings into a text file on the SD card, then use Read token from SD card."] = "Hoe ListenBrainz-scrobbelen werkt:\n\n1. 30-secondenregel: Nummers onder 30 seconden worden niet gescrobbeld.\n\n2. Luisterdrempel: Een luisterbeurt telt na de helft van de duur of 4 minuten (wat eerst komt).\n\n3. Pauzes & spoelen: Tijd gepauzeerd of spoelend telt niet mee voor de drempel.\n\n4. Offline wachtrij: Tot 100 luisterbeurten (64 KB) offline opgeslagen en automatisch verzonden bij verbinding.\n\n5. Accountscheiding: Wachtende luisterbeurten worden per ListenBrainz-account bewaard.\n\n6. Onbekende lengte: Streams zonder bekende lengte, zoals de meeste radio, worden niet verzonden.\n\n7. Token: kopieer op een telefoon of computer je gebruikerstoken van listenbrainz.org/settings naar een tekstbestand op de SD-kaart en gebruik daarna “Token van SD-kaart lezen”.",
   },
   pt = {
+    ["Scrobble audiobooks"] = "Scrobbling de audiolivros",
+    ["Audiobook, not scrobbled"] = "Audiolivro, sem scrobbling",
     ["Could not open text entry. Try again."] = "Não foi possível abrir a entrada de texto. Tente novamente.",
     ["ListenBrainz did not accept the user token. Saved listens are kept."] = "O ListenBrainz não aceitou o token de usuário. As reproduções salvas foram mantidas.",
     ["ListenBrainz queue is full. The oldest saved listens were kept."] = "A fila do ListenBrainz está cheia. As reproduções salvas mais antigas foram mantidas.",
@@ -884,6 +900,8 @@ local T = {
     ["How ListenBrainz Scrobbling Works:\n\n1. 30-Second Rule: Tracks under 30 seconds are not scrobbled.\n\n2. Listening Threshold: A listen qualifies after half its length or 4 minutes, whichever comes first.\n\n3. Pauses & Seeking: Time spent paused or seeking does not count toward the threshold.\n\n4. Offline Queue: Up to 100 listens (64 KB) are saved offline and sent automatically when connected.\n\n5. Account Separation: Waiting listens are kept per ListenBrainz account.\n\n6. Unknown Length: Streams without a known length, such as most radio, are not sent.\n\n7. Token: On a phone or computer, copy your user token from listenbrainz.org/settings into a text file on the SD card, then use Read token from SD card."] = "Como funciona o scrobbling no ListenBrainz:\n\n1. Regra dos 30 segundos: Faixas com menos de 30 segundos não são registradas.\n\n2. Limite de reprodução: Uma reprodução é válida após metade da duração ou 4 minutos (o que ocorrer primeiro).\n\n3. Pausas e busca: O tempo pausado ou avançando não conta para o limite.\n\n4. Fila offline: Até 100 reproduções (64 KB) salvas offline e enviadas automaticamente ao conectar.\n\n5. Separação de contas: As reproduções em espera são mantidas por conta do ListenBrainz.\n\n6. Duração desconhecida: Transmissões sem duração conhecida, como a maioria das rádios, não são enviadas.\n\n7. Token: em um celular ou computador, copie seu token de usuário de listenbrainz.org/settings para um arquivo de texto no cartão SD e depois use “Ler token do cartão SD”.",
   },
   ru = {
+    ["Scrobble audiobooks"] = "Скробблить аудиокниги",
+    ["Audiobook, not scrobbled"] = "Аудиокнига, не скробблится",
     ["Could not open text entry. Try again."] = "Не удалось открыть ввод текста. Повторите попытку.",
     ["ListenBrainz did not accept the user token. Saved listens are kept."] = "ListenBrainz не принял токен пользователя. Сохранённые прослушивания оставлены.",
     ["ListenBrainz queue is full. The oldest saved listens were kept."] = "Очередь ListenBrainz заполнена. Самые старые прослушивания сохранены.",
@@ -994,6 +1012,8 @@ local T = {
     ["How ListenBrainz Scrobbling Works:\n\n1. 30-Second Rule: Tracks under 30 seconds are not scrobbled.\n\n2. Listening Threshold: A listen qualifies after half its length or 4 minutes, whichever comes first.\n\n3. Pauses & Seeking: Time spent paused or seeking does not count toward the threshold.\n\n4. Offline Queue: Up to 100 listens (64 KB) are saved offline and sent automatically when connected.\n\n5. Account Separation: Waiting listens are kept per ListenBrainz account.\n\n6. Unknown Length: Streams without a known length, such as most radio, are not sent.\n\n7. Token: On a phone or computer, copy your user token from listenbrainz.org/settings into a text file on the SD card, then use Read token from SD card."] = "Как работает скробблинг ListenBrainz:\n\n1. Правило 30 секунд: Треки короче 30 секунд не скробблятся.\n\n2. Порог прослушивания: Прослушивание засчитывается после половины длины или 4 минут (что наступит раньше).\n\n3. Паузы и перемотка: Время на паузе или перемотке не учитывается в пороге.\n\n4. Офлайн-очередь: До 100 прослушиваний (64 КБ) сохраняются офлайн и отправляются при подключении.\n\n5. Разделение аккаунтов: Ожидающие прослушивания хранятся отдельно для каждого аккаунта ListenBrainz.\n\n6. Неизвестная длина: Потоки с неизвестной длиной, например большинство радио, не отправляются.\n\n7. Токен: на телефоне или компьютере скопируйте свой пользовательский токен со страницы listenbrainz.org/settings в текстовый файл на SD-карте, затем выберите «Прочитать токен с SD-карты».",
   },
   uk = {
+    ["Scrobble audiobooks"] = "Скробблити аудіокниги",
+    ["Audiobook, not scrobbled"] = "Аудіокнига, не скробблиться",
     ["Could not open text entry. Try again."] = "Не вдалося відкрити введення тексту. Спробуйте ще раз.",
     ["ListenBrainz did not accept the user token. Saved listens are kept."] = "ListenBrainz не прийняв токен користувача. Збережені прослуховування залишено.",
     ["ListenBrainz queue is full. The oldest saved listens were kept."] = "Черга ListenBrainz заповнена. Найстаріші прослуховування збережено.",
@@ -1104,6 +1124,8 @@ local T = {
     ["How ListenBrainz Scrobbling Works:\n\n1. 30-Second Rule: Tracks under 30 seconds are not scrobbled.\n\n2. Listening Threshold: A listen qualifies after half its length or 4 minutes, whichever comes first.\n\n3. Pauses & Seeking: Time spent paused or seeking does not count toward the threshold.\n\n4. Offline Queue: Up to 100 listens (64 KB) are saved offline and sent automatically when connected.\n\n5. Account Separation: Waiting listens are kept per ListenBrainz account.\n\n6. Unknown Length: Streams without a known length, such as most radio, are not sent.\n\n7. Token: On a phone or computer, copy your user token from listenbrainz.org/settings into a text file on the SD card, then use Read token from SD card."] = "Як працює скробблінг ListenBrainz:\n\n1. Правило 30 секунд: Треки менше 30 секунд не скроббляться.\n\n2. Поріг прослуховування: Прослуховування зараховується після половини тривалості або 4 хвилин (що настане раніше).\n\n3. Паузи та перемотування: Час на паузі або перемотуванні не враховується.\n\n4. Офлайн-черга: До 100 прослуховувань (64 КБ) зберігаються офлайн і надсилаються при підключенні.\n\n5. Розділення акаунтів: Очікувані прослуховування зберігаються окремо для кожного облікового запису ListenBrainz.\n\n6. Невідома тривалість: Потоки з невідомою тривалістю, як-от більшість радіо, не надсилаються.\n\n7. Токен: на телефоні або комп’ютері скопіюйте свій токен користувача зі сторінки listenbrainz.org/settings у текстовий файл на SD-картці, потім виберіть «Прочитати токен з SD-картки».",
   },
   vi = {
+    ["Scrobble audiobooks"] = "Scrobble sách nói",
+    ["Audiobook, not scrobbled"] = "Sách nói, không scrobble",
     ["Could not open text entry. Try again."] = "Không thể mở mục nhập văn bản. Hãy thử lại.",
     ["ListenBrainz did not accept the user token. Saved listens are kept."] = "ListenBrainz không chấp nhận mã người dùng. Các lượt nghe đã lưu vẫn được giữ.",
     ["ListenBrainz queue is full. The oldest saved listens were kept."] = "Hàng đợi ListenBrainz đã đầy. Các lượt nghe cũ nhất vẫn được giữ.",
@@ -1214,6 +1236,8 @@ local T = {
     ["How ListenBrainz Scrobbling Works:\n\n1. 30-Second Rule: Tracks under 30 seconds are not scrobbled.\n\n2. Listening Threshold: A listen qualifies after half its length or 4 minutes, whichever comes first.\n\n3. Pauses & Seeking: Time spent paused or seeking does not count toward the threshold.\n\n4. Offline Queue: Up to 100 listens (64 KB) are saved offline and sent automatically when connected.\n\n5. Account Separation: Waiting listens are kept per ListenBrainz account.\n\n6. Unknown Length: Streams without a known length, such as most radio, are not sent.\n\n7. Token: On a phone or computer, copy your user token from listenbrainz.org/settings into a text file on the SD card, then use Read token from SD card."] = "Cách hoạt động của Scrobble ListenBrainz:\n\n1. Quy tắc 30 giây: Bài hát dưới 30 giây không được scrobble.\n\n2. Ngưỡng nghe: Lượt nghe hợp lệ sau một nửa thời lượng hoặc 4 phút (tùy điều kiện nào đến trước).\n\n3. Tạm dừng & Tua: Thời gian tạm dừng hoặc tua không được tính vào ngưỡng.\n\n4. Hàng đợi ngoại tuyến: Lưu tối đa 100 lượt nghe (64 KB) ngoại tuyến và tự động gửi khi có kết nối.\n\n5. Tách biệt tài khoản: Các lượt nghe chờ được giữ riêng theo từng tài khoản ListenBrainz.\n\n6. Độ dài không xác định: Luồng phát không rõ độ dài, như hầu hết đài radio, sẽ không được gửi.\n\n7. Mã: trên điện thoại hoặc máy tính, hãy sao chép mã người dùng từ listenbrainz.org/settings vào một tệp văn bản trên thẻ SD, rồi dùng “Đọc mã từ thẻ SD”.",
   },
   zh_CN = {
+    ["Scrobble audiobooks"] = "记录有声书",
+    ["Audiobook, not scrobbled"] = "有声书，不记录",
     ["Could not open text entry. Try again."] = "无法打开文本输入。请重试。",
     ["ListenBrainz did not accept the user token. Saved listens are kept."] = "ListenBrainz 未接受该用户令牌。已保存的收听记录已保留。",
     ["ListenBrainz queue is full. The oldest saved listens were kept."] = "ListenBrainz 队列已满。最早保存的收听记录已保留。",
@@ -1390,6 +1414,7 @@ local queue_write_told = false
 local missing_api_told = false
 local batch_size_override = nil
 local refresh_main_list = function() end
+local open_settings_screen
 local current_main_handle = nil
 local main_refresh_pending = false
 
@@ -1705,10 +1730,22 @@ local function request(method, url, token, body, callback)
   return plugin.http_request(options, callback)
 end
 
+local function signed_in()
+  return current_token() ~= nil and not auth_hold
+end
+
+-- Quick drawer tile: the Scrobbling setting, off while signed out.
+local TILE_ID = "compas.listenbrainz_scrobbler"
+local tile_shown = false
+local function sync_tile()
+  if tile_shown then plugin.set_quick_toggle(TILE_ID, state.enabled and signed_in()) end
+end
+
 local function hold_auth()
   if auth_hold then return end
   auth_hold = true
   plugin.storage.set("auth_hold", "1")
+  sync_tile()
   plugin.show_toast(tr("ListenBrainz did not accept the user token. Saved listens are kept."))
   refresh_main_list()
 end
@@ -1853,6 +1890,7 @@ local function switch_account(new_token, user_name)
   end
   remember_user(name)
   if token == new_token then reset_account_state() end
+  sync_tile()
   if saved or (token == new_token and old_token == new_token) then return true end
   return false, new_token and tr("Could not save the ListenBrainz token. Try again.")
     or tr("Could not log out of ListenBrainz. Try again.")
@@ -2054,8 +2092,31 @@ local function metadata_ok(artist, track)
   return artist ~= "" and track ~= ""
 end
 
+-- Audiobooks: files in the SD card's Audiobooks folder, and .m4b files anywhere.
+local AUDIOBOOKS_DIR = (plugin.sd_root() .. "/Audiobooks/"):lower()
+local scrobble_audiobooks = plugin.storage.get("audiobooks", "1") == "1"
+
+local function is_audiobook()
+  local path = (plugin.get_current_track_path() or ""):lower()
+  return path:sub(1, #AUDIOBOOKS_DIR) == AUDIOBOOKS_DIR or path:sub(-4) == ".m4b"
+end
+
+local function set_scrobble_audiobooks(value)
+  if plugin.storage.set("audiobooks", value and "1" or "0") then
+    scrobble_audiobooks = value
+  else
+    plugin.show_toast(tr("Could not save scrobbling preference. Try again."))
+    open_settings_screen()
+  end
+  refresh_main_list()
+end
+
+local function skipped(snap)
+  return snap.audiobook and not scrobble_audiobooks
+end
+
 local function consider(snap)
-  if not snap or snap.submitted or not state.enabled then return end
+  if not snap or snap.submitted or not state.enabled or skipped(snap) then return end
   if not metadata_ok(snap.artist, snap.track) or snap.duration < 30 then return end
   if snap.listened < threshold(snap.duration) then return end
   local token = current_token()
@@ -2102,7 +2163,7 @@ end
 
 local function send_playing_now(snap)
   -- Only while it really plays; the 5 s poll sends it once playback resumes.
-  if snap.now_sent or not state.enabled or not is_active() or auth_hold or not can_http or not can_json then return end
+  if snap.now_sent or skipped(snap) or not state.enabled or not is_active() or auth_hold or not can_http or not can_json then return end
   if os.time() < next_sync_at or os.time() < rate_limited_until or wifi_disabled() then return end
   if not metadata_ok(snap.artist, snap.track) or snap.duration < 30 then return end
   local token = current_token()
@@ -2147,6 +2208,7 @@ local function begin_track(title, artist, album, duration_seconds, picked_up)
     track = clip(title),
     release = clip(album),
     duration = tonumber(duration_seconds) or 0,
+    audiobook = is_audiobook(),
     started = picked_up and now - math.floor(pos) or now,
     listened = 0,
     active = is_active(),
@@ -2339,6 +2401,7 @@ set_scrobbling = function(value, fail_message)
       plugin.show_toast(tr("Could not save scrobbling preference. Try again."))
     end
   end
+  sync_tile()
   refresh_main_list()
   return true
 end
@@ -2354,7 +2417,6 @@ local function finish_confirmation(handle, title, message)
   end
 end
 
-local open_settings_screen
 local is_main_showing
 
 local UUID_PATTERN = "%x%x%x%x%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x"
@@ -2584,6 +2646,12 @@ open_settings_screen = function()
       on_select = confirm_discard_queue,
     }
   end
+  rows[#rows + 1] = {
+    type = "toggle",
+    label = tr("Scrobble audiobooks"),
+    value = scrobble_audiobooks,
+    on_change = set_scrobble_audiobooks,
+  }
   rows[#rows + 1] = { type = "row", label = tr("How Scrobbling Works"), on_select = open_how_it_works }
   plugin.show_settings_list(tr("Account & settings"), rows, { update = true })
 end
@@ -2608,6 +2676,9 @@ local function track_label()
   local snap = current
   if not snap or snap.track == "" then return tr("This track: No music playing") end
   if not state.enabled then return tr("This track: Scrobbling off") end
+  if skipped(snap) and not snap.delivery then
+    return string.format(tr("This track: %s"), tr("Audiobook, not scrobbled"))
+  end
   if snap.duration <= 0 then return tr("This track: Reading length") end
   if snap.duration < 30 then return tr("This track: Too short (<30s)") end
   if snap.delivery then return string.format(tr("This track: %s"), tr(snap.delivery)) end
@@ -2733,6 +2804,40 @@ local function open_main_list()
 end
 
 plugin.register_list_item("playback", tr("ListenBrainz Scrobbler"), open_main_list)
+
+-- The "off" picture follows the theme, like the built-in tiles: themes that
+-- draw the drawer from theme1 get the light one. A theme change reloads plugins.
+local function tile_off_icon()
+  local function read(path)
+    local f = io.open(path, "r")
+    if not f then return nil end
+    local text = f:read("a")
+    f:close()
+    return text
+  end
+  local selected = (read("/usr/data/.compas/theme_native_state.txt") or ""):match("\nselected=([^\r\n]+)")
+  local theme = selected and (read(plugin.sd_root() .. "/Themes/" .. selected)
+    or read("/usr/resource/litegui/theme2/themes/" .. selected)) or ""
+  local roots = {}
+  for line in theme:gmatch("[^\r\n]+") do
+    local key, value = line:match("^%s*([%w_]+)%s*=%s*(.-)%s*$")
+    if key then roots[key] = value end
+  end
+  local root = roots.drawer_root
+  if not root or root == "" then root = roots.icon_root end
+  return root == "theme1" and "ListenBrainzScrobbler/tile_light.png" or "ListenBrainzScrobbler/tile.png"
+end
+
+-- The player accepts four plugin tiles; without room the plugin works as before.
+if plugin.has_capability("ui.quick_toggle") then
+  tile_shown = pcall(plugin.register_quick_toggle, TILE_ID, "ListenBrainz", function(value)
+    if signed_in() then set_scrobbling(value) else plugin.show_toast(tr("Set ListenBrainz user token")) end
+    sync_tile()
+  end, {
+    icon = tile_off_icon(), icon_selected = "ListenBrainzScrobbler/tile_s.png",
+    value = state.enabled and signed_in(), on_hold = open_main_list,
+  })
+end
 
 if not auth_hold then sync_queue() end
 
