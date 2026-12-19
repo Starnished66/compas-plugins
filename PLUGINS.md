@@ -1913,6 +1913,47 @@ not prove the internet is reachable. Check `plugin.has_capability("network.statu
 first when you also support older players. Subscribe to the `network_changed`
 event instead of polling.
 
+### `plugin.set_wifi_enabled(enabled)`
+
+Turns Wi-Fi on (`true`) or off (`false`), the same as the Wi-Fi tile in the
+Quick Drawer: the player remembers it as the user's choice, and turning it off
+stops the features that need Wi-Fi. Returns `true` when the request was
+accepted, also when Wi-Fi is already in that state, and `false` when it was
+refused:
+
+- while your plugin is still loading;
+- while Wi-Fi is still changing toward the other state;
+- while the player is going to sleep or waking up;
+- while the radios are asleep, after the screen has been off for a while on
+  battery, until the screen is turned on again;
+- if the player could not start the change.
+
+When it returns `false`, try again a few seconds later from a timer.
+
+Turning Wi-Fi on takes a few seconds, and the first `network_changed` may
+still say `connected = false`. Before a transfer, check
+`plugin.network_status().connected`; if it is false, wait for a
+`network_changed` with `connected = true`. Check
+`plugin.has_capability("network.wifi_control")` first; it does not raise
+`PLUGIN_API_VERSION`.
+
+```lua
+if plugin.has_capability("network.wifi_control") then
+  local waiting = false
+  local function sync() --[[ download, then plugin.set_wifi_enabled(false) ]] end
+
+  plugin.on("network_changed", function(state)
+    if state.connected and waiting then waiting = false; sync() end
+  end)
+
+  -- Call from a timer; call again later if Wi-Fi was not ready.
+  function start_sync()
+    if plugin.network_status().connected then sync(); return end
+    waiting = plugin.set_wifi_enabled(true)
+  end
+end
+```
+
 ### `plugin.http_request(options, callback)`
 
 The way to make HTTP requests. It returns a handle immediately, the request
