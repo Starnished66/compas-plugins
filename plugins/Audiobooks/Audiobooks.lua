@@ -1,11 +1,22 @@
-plugin.define({ id = "example.audiobooks", name = "Audiobooks", version = "3.9.1", api_min = 19 })
+plugin.define({ id = "example.audiobooks", name = "Audiobooks", version = "3.10.0", api_min = 19 })
 
 local T = {
     de = {
         ["Audiobooks"] = "Hörbücher",
         ["Audiobooks settings"] = "Hörbuch-Einstellungen",
-        ["Skip by 30 seconds"] = "30 Sekunden springen",
-        ["30 second skip requires a newer player"] = "30-Sekunden-Sprung erfordert eine neuere Player-Version",
+        ["Skip length"] = "Sprunglänge",
+        ["Skip length: %s"] = "Sprunglänge: %s",
+        ["Skip length requires a newer player"] = "Sprunglänge erfordert eine neuere Player-Version",
+        ["Skip length saved"] = "Sprunglänge gespeichert",
+        ["Rewind after pause"] = "Nach Pause zurückspulen",
+        ["Rewind after pause: %s"] = "Nach Pause zurückspulen: %s",
+        ["Rewind after pause saved"] = "Zurückspulen nach Pause gespeichert",
+        ["Could not save rewind after pause setting"] = "Einstellung zum Zurückspulen nach Pause konnte nicht gespeichert werden",
+        ["3 seconds"] = "3 Sekunden",
+        ["5 seconds"] = "5 Sekunden",
+        ["10 seconds"] = "10 Sekunden",
+        ["30 seconds"] = "30 Sekunden",
+        ["60 seconds"] = "60 Sekunden",
         ["Could not apply transport skip setting"] = "Sprung-Einstellung konnte nicht angewendet werden",
         ["Could not save transport skip setting"] = "Sprung-Einstellung konnte nicht gespeichert werden",
         ["Playback speed: %sx"] = "Geschwindigkeit: %sx",
@@ -101,8 +112,19 @@ local T = {
     es = {
         ["Audiobooks"] = "Audiolibros",
         ["Audiobooks settings"] = "Ajustes de audiolibros",
-        ["Skip by 30 seconds"] = "Saltar 30 segundos",
-        ["30 second skip requires a newer player"] = "El salto de 30 segundos requiere un reproductor más reciente",
+        ["Skip length"] = "Duración del salto",
+        ["Skip length: %s"] = "Duración del salto: %s",
+        ["Skip length requires a newer player"] = "La duración del salto requiere un reproductor más reciente",
+        ["Skip length saved"] = "Duración del salto guardada",
+        ["Rewind after pause"] = "Retroceder tras pausa",
+        ["Rewind after pause: %s"] = "Retroceder tras pausa: %s",
+        ["Rewind after pause saved"] = "Retroceso tras pausa guardado",
+        ["Could not save rewind after pause setting"] = "No se pudo guardar el ajuste de retroceso tras pausa",
+        ["3 seconds"] = "3 segundos",
+        ["5 seconds"] = "5 segundos",
+        ["10 seconds"] = "10 segundos",
+        ["30 seconds"] = "30 segundos",
+        ["60 seconds"] = "60 segundos",
         ["Could not apply transport skip setting"] = "No se pudo aplicar el ajuste de salto",
         ["Could not save transport skip setting"] = "No se pudo guardar el ajuste de salto",
         ["Playback speed: %sx"] = "Velocidad de reproducción: %sx",
@@ -176,7 +198,7 @@ local T = {
         ["60 minutes"] = "60 minutos",
         ["90 minutes"] = "90 minutos",
         ["End of this chapter"] = "Final de este capítulo",
-        ["Off"] = "Apagado",
+        ["Off"] = "Off",
         ["Sleep timer"] = "Temporizador de apagado",
         ["Sleep timer: %s"] = "Temporizador: %s",
         ["Open folder in File Manager"] = "Abrir carpeta en el gestor de archivos",
@@ -198,8 +220,19 @@ local T = {
     fi = {
         ["Audiobooks"] = "Äänikirjat",
         ["Audiobooks settings"] = "Äänikirja-asetukset",
-        ["Skip by 30 seconds"] = "Ohita 30 sekuntia",
-        ["30 second skip requires a newer player"] = "30 sekunnin ohitus vaatii uudemman soittimen",
+        ["Skip length"] = "Ohituksen pituus",
+        ["Skip length: %s"] = "Ohituksen pituus: %s",
+        ["Skip length requires a newer player"] = "Ohituksen pituus vaatii uudemman soittimen",
+        ["Skip length saved"] = "Ohituksen pituus tallennettu",
+        ["Rewind after pause"] = "Kelaus tauon jälkeen",
+        ["Rewind after pause: %s"] = "Kelaus tauon jälkeen: %s",
+        ["Rewind after pause saved"] = "Kelaus tauon jälkeen tallennettu",
+        ["Could not save rewind after pause setting"] = "Kelausasetusta ei voitu tallentaa",
+        ["3 seconds"] = "3 sekuntia",
+        ["5 seconds"] = "5 sekuntia",
+        ["10 seconds"] = "10 sekuntia",
+        ["30 seconds"] = "30 sekuntia",
+        ["60 seconds"] = "60 sekuntia",
         ["Could not apply transport skip setting"] = "Ohitusasetusta ei voitu ottaa käyttöön",
         ["Could not save transport skip setting"] = "Ohitusasetusta ei voitu tallentaa",
         ["Playback speed: %sx"] = "Toistonopeus: %sx",
@@ -295,8 +328,19 @@ local T = {
     fr = {
         ["Audiobooks"] = "Livres audio",
         ["Audiobooks settings"] = "Paramètres des livres audio",
-        ["Skip by 30 seconds"] = "Saut de 30 secondes",
-        ["30 second skip requires a newer player"] = "Le saut de 30 secondes nécessite un lecteur plus récent",
+        ["Skip length"] = "Durée du saut",
+        ["Skip length: %s"] = "Durée du saut : %s",
+        ["Skip length requires a newer player"] = "La durée du saut nécessite un lecteur plus récent",
+        ["Skip length saved"] = "Durée du saut enregistrée",
+        ["Rewind after pause"] = "Retour après pause",
+        ["Rewind after pause: %s"] = "Retour après pause : %s",
+        ["Rewind after pause saved"] = "Retour après pause enregistré",
+        ["Could not save rewind after pause setting"] = "Impossible d'enregistrer le retour après pause",
+        ["3 seconds"] = "3 secondes",
+        ["5 seconds"] = "5 secondes",
+        ["10 seconds"] = "10 secondes",
+        ["30 seconds"] = "30 secondes",
+        ["60 seconds"] = "60 secondes",
         ["Could not apply transport skip setting"] = "Impossible d'appliquer le paramètre de saut",
         ["Could not save transport skip setting"] = "Impossible d'enregistrer le paramètre de saut",
         ["Playback speed: %sx"] = "Vitesse de lecture : %sx",
@@ -392,8 +436,19 @@ local T = {
     it = {
         ["Audiobooks"] = "Audiolibri",
         ["Audiobooks settings"] = "Impostazioni audiolibri",
-        ["Skip by 30 seconds"] = "Salta di 30 secondi",
-        ["30 second skip requires a newer player"] = "Il salto di 30 secondi richiede un lettore più recente",
+        ["Skip length"] = "Durata salto",
+        ["Skip length: %s"] = "Durata salto: %s",
+        ["Skip length requires a newer player"] = "La durata del salto richiede un lettore più recente",
+        ["Skip length saved"] = "Durata salto salvata",
+        ["Rewind after pause"] = "Riavvolgi dopo pausa",
+        ["Rewind after pause: %s"] = "Riavvolgi dopo pausa: %s",
+        ["Rewind after pause saved"] = "Riavvolgimento dopo pausa salvato",
+        ["Could not save rewind after pause setting"] = "Impossibile salvare il riavvolgimento dopo pausa",
+        ["3 seconds"] = "3 secondi",
+        ["5 seconds"] = "5 secondi",
+        ["10 seconds"] = "10 secondi",
+        ["30 seconds"] = "30 secondi",
+        ["60 seconds"] = "60 secondi",
         ["Could not apply transport skip setting"] = "Impossibile applicare l'impostazione di salto",
         ["Could not save transport skip setting"] = "Impossibile salvare l'impostazione di salto",
         ["Playback speed: %sx"] = "Velocità di riproduzione: %sx",
@@ -489,8 +544,19 @@ local T = {
     ja = {
         ["Audiobooks"] = "オーディオブック",
         ["Audiobooks settings"] = "オーディオブック設定",
-        ["Skip by 30 seconds"] = "30秒スキップ",
-        ["30 second skip requires a newer player"] = "30秒スキップには新しいプレーヤーが必要です",
+        ["Skip length"] = "スキップ幅",
+        ["Skip length: %s"] = "スキップ幅: %s",
+        ["Skip length requires a newer player"] = "スキップ幅の設定には新しいプレーヤーが必要です",
+        ["Skip length saved"] = "スキップ幅を保存しました",
+        ["Rewind after pause"] = "一時停止後の巻き戻し",
+        ["Rewind after pause: %s"] = "一時停止後の巻き戻し: %s",
+        ["Rewind after pause saved"] = "一時停止後の巻き戻しを保存しました",
+        ["Could not save rewind after pause setting"] = "一時停止後の巻き戻し設定を保存できませんでした",
+        ["3 seconds"] = "3秒",
+        ["5 seconds"] = "5秒",
+        ["10 seconds"] = "10秒",
+        ["30 seconds"] = "30秒",
+        ["60 seconds"] = "60秒",
         ["Could not apply transport skip setting"] = "スキップ設定を適用できませんでした",
         ["Could not save transport skip setting"] = "スキップ設定を保存できませんでした",
         ["Playback speed: %sx"] = "再生速度: %sx",
@@ -586,8 +652,19 @@ local T = {
     nl = {
         ["Audiobooks"] = "Luisterboeken",
         ["Audiobooks settings"] = "Luisterboekinstellingen",
-        ["Skip by 30 seconds"] = "30 seconden springen",
-        ["30 second skip requires a newer player"] = "30 seconden springen vereist een nieuwere speler",
+        ["Skip length"] = "Spronglengte",
+        ["Skip length: %s"] = "Spronglengte: %s",
+        ["Skip length requires a newer player"] = "Spronglengte vereist een nieuwere speler",
+        ["Skip length saved"] = "Spronglengte opgeslagen",
+        ["Rewind after pause"] = "Terugspoelen na pauze",
+        ["Rewind after pause: %s"] = "Terugspoelen na pauze: %s",
+        ["Rewind after pause saved"] = "Terugspoelen na pauze opgeslagen",
+        ["Could not save rewind after pause setting"] = "Kon instelling voor terugspoelen na pauze niet opslaan",
+        ["3 seconds"] = "3 seconden",
+        ["5 seconds"] = "5 seconden",
+        ["10 seconds"] = "10 seconden",
+        ["30 seconds"] = "30 seconden",
+        ["60 seconds"] = "60 seconden",
         ["Could not apply transport skip setting"] = "Kon springinstelling niet toepassen",
         ["Could not save transport skip setting"] = "Kon springinstelling niet opslaan",
         ["Playback speed: %sx"] = "Afspeelsnelheid: %sx",
@@ -683,8 +760,19 @@ local T = {
     pt = {
         ["Audiobooks"] = "Audiolivros",
         ["Audiobooks settings"] = "Configurações de audiolivros",
-        ["Skip by 30 seconds"] = "Pular 30 segundos",
-        ["30 second skip requires a newer player"] = "O pulo de 30 segundos requer um reprodutor mais recente",
+        ["Skip length"] = "Duração do pulo",
+        ["Skip length: %s"] = "Duração do pulo: %s",
+        ["Skip length requires a newer player"] = "A duração do pulo requer um reprodutor mais recente",
+        ["Skip length saved"] = "Duração do pulo salva",
+        ["Rewind after pause"] = "Retroceder após pausa",
+        ["Rewind after pause: %s"] = "Retroceder após pausa: %s",
+        ["Rewind after pause saved"] = "Retrocesso após pausa salvo",
+        ["Could not save rewind after pause setting"] = "Não foi possível salvar o retrocesso após pausa",
+        ["3 seconds"] = "3 segundos",
+        ["5 seconds"] = "5 segundos",
+        ["10 seconds"] = "10 segundos",
+        ["30 seconds"] = "30 segundos",
+        ["60 seconds"] = "60 segundos",
         ["Could not apply transport skip setting"] = "Não foi possível aplicar a configuração de pulo",
         ["Could not save transport skip setting"] = "Não foi possível salvar a configuração de pulo",
         ["Playback speed: %sx"] = "Velocidade de reprodução: %sx",
@@ -780,8 +868,19 @@ local T = {
     ru = {
         ["Audiobooks"] = "Аудиокниги",
         ["Audiobooks settings"] = "Настройки аудиокниг",
-        ["Skip by 30 seconds"] = "Перемотка на 30 секунд",
-        ["30 second skip requires a newer player"] = "Перемотка на 30 секунд требует более новой версии плеера",
+        ["Skip length"] = "Шаг перемотки",
+        ["Skip length: %s"] = "Шаг перемотки: %s",
+        ["Skip length requires a newer player"] = "Шаг перемотки требует более новой версии плеера",
+        ["Skip length saved"] = "Шаг перемотки сохранён",
+        ["Rewind after pause"] = "Откат после паузы",
+        ["Rewind after pause: %s"] = "Откат после паузы: %s",
+        ["Rewind after pause saved"] = "Откат после паузы сохранён",
+        ["Could not save rewind after pause setting"] = "Не удалось сохранить настройку отката после паузы",
+        ["3 seconds"] = "3 секунды",
+        ["5 seconds"] = "5 секунд",
+        ["10 seconds"] = "10 секунд",
+        ["30 seconds"] = "30 секунд",
+        ["60 seconds"] = "60 секунд",
         ["Could not apply transport skip setting"] = "Не удалось применить настройку перемотки",
         ["Could not save transport skip setting"] = "Не удалось сохранить настройку перемотки",
         ["Playback speed: %sx"] = "Скорость: %sx",
@@ -877,8 +976,19 @@ local T = {
     uk = {
         ["Audiobooks"] = "Аудіокниги",
         ["Audiobooks settings"] = "Налаштування аудіокниг",
-        ["Skip by 30 seconds"] = "Перемотування на 30 секунд",
-        ["30 second skip requires a newer player"] = "Перемотування на 30 секунд потребує новішої версії плеєра",
+        ["Skip length"] = "Крок перемотування",
+        ["Skip length: %s"] = "Крок перемотування: %s",
+        ["Skip length requires a newer player"] = "Крок перемотування потребує новішої версії плеєра",
+        ["Skip length saved"] = "Крок перемотування збережено",
+        ["Rewind after pause"] = "Відкат після паузи",
+        ["Rewind after pause: %s"] = "Відкат після паузи: %s",
+        ["Rewind after pause saved"] = "Відкат після паузи збережено",
+        ["Could not save rewind after pause setting"] = "Не вдалося зберегти налаштування відкату після паузи",
+        ["3 seconds"] = "3 секунди",
+        ["5 seconds"] = "5 секунд",
+        ["10 seconds"] = "10 секунд",
+        ["30 seconds"] = "30 секунд",
+        ["60 seconds"] = "60 секунд",
         ["Could not apply transport skip setting"] = "Не вдалося застосувати налаштування перемотування",
         ["Could not save transport skip setting"] = "Не вдалося зберегти налаштування перемотування",
         ["Playback speed: %sx"] = "Швидкість: %sx",
@@ -974,8 +1084,19 @@ local T = {
     vi = {
         ["Audiobooks"] = "Sách nói",
         ["Audiobooks settings"] = "Cài đặt sách nói",
-        ["Skip by 30 seconds"] = "Tua 30 giây",
-        ["30 second skip requires a newer player"] = "Tua 30 giây cần phiên bản máy phát mới hơn",
+        ["Skip length"] = "Độ dài tua",
+        ["Skip length: %s"] = "Độ dài tua: %s",
+        ["Skip length requires a newer player"] = "Độ dài tua cần phiên bản máy phát mới hơn",
+        ["Skip length saved"] = "Đã lưu độ dài tua",
+        ["Rewind after pause"] = "Tua lại sau khi tạm dừng",
+        ["Rewind after pause: %s"] = "Tua lại sau khi tạm dừng: %s",
+        ["Rewind after pause saved"] = "Đã lưu tua lại sau khi tạm dừng",
+        ["Could not save rewind after pause setting"] = "Không thể lưu cài đặt tua lại sau khi tạm dừng",
+        ["3 seconds"] = "3 giây",
+        ["5 seconds"] = "5 giây",
+        ["10 seconds"] = "10 giây",
+        ["30 seconds"] = "30 giây",
+        ["60 seconds"] = "60 giây",
         ["Could not apply transport skip setting"] = "Không thể áp dụng cài đặt tua",
         ["Could not save transport skip setting"] = "Không thể lưu cài đặt tua",
         ["Playback speed: %sx"] = "Tốc độ phát: %sx",
@@ -1071,8 +1192,19 @@ local T = {
     zh_CN = {
         ["Audiobooks"] = "有声书",
         ["Audiobooks settings"] = "有声书设置",
-        ["Skip by 30 seconds"] = "跳过 30 秒",
-        ["30 second skip requires a newer player"] = "30 秒跳转需要更新版本的播放器",
+        ["Skip length"] = "跳转时长",
+        ["Skip length: %s"] = "跳转时长：%s",
+        ["Skip length requires a newer player"] = "跳转时长功能需要更新版本的播放器",
+        ["Skip length saved"] = "已保存跳转时长",
+        ["Rewind after pause"] = "暂停后回退",
+        ["Rewind after pause: %s"] = "暂停后回退：%s",
+        ["Rewind after pause saved"] = "已保存暂停后回退",
+        ["Could not save rewind after pause setting"] = "无法保存暂停后回退设置",
+        ["3 seconds"] = "3 秒",
+        ["5 seconds"] = "5 秒",
+        ["10 seconds"] = "10 秒",
+        ["30 seconds"] = "30 秒",
+        ["60 seconds"] = "60 秒",
         ["Could not apply transport skip setting"] = "无法应用跳转设置",
         ["Could not save transport skip setting"] = "无法保存跳转设置",
         ["Playback speed: %sx"] = "播放速度：%sx",
@@ -1228,10 +1360,46 @@ local bookmark_serial = 0 -- session identities, so a stale row never acts on an
 local open_book, open_library, remember_book
 local apply_reading_room
 local atomic_write
-local skip_by_30 = true
+local SKIP_LENGTHS = { 0, 10, 30, 60 }
+local REWIND_LENGTHS = { 0, 3, 5, 10, 30 }
+local SECONDS_LABELS = {
+    [3] = "3 seconds",
+    [5] = "5 seconds",
+    [10] = "10 seconds",
+    [30] = "30 seconds",
+    [60] = "60 seconds",
+}
+local skip_length = 30
+local rewind_after_pause = 0
+local paused_audiobook_path = nil
 local playback_speed = 1.0
 local speed_retry_pending = false
 local SPEEDS = { 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0 }
+-- The value when it is one of the listed choices, else nil.
+local function choice_value(value, choices)
+    for _, choice in ipairs(choices) do
+        if value == choice then return choice end
+    end
+    return nil
+end
+local function seconds_label(seconds)
+    if not seconds or seconds <= 0 then
+        return tr("Off")
+    end
+    local key = SECONDS_LABELS[seconds]
+    return key and tr(key) or tostring(seconds)
+end
+local function seconds_choices(values)
+    local choices = {}
+    for _, value in ipairs(values) do
+        choices[#choices + 1] = seconds_label(value)
+    end
+    return choices
+end
+local function transport_skip_supported()
+    return plugin.has_capability and plugin.has_capability("playback.transport_skip")
+        and type(plugin.set_transport_skip) == "function"
+end
 local function speed_supported()
     return plugin.has_capability and plugin.has_capability("playback.speed")
         and type(plugin.set_playback_speed) == "function"
@@ -1255,73 +1423,124 @@ local function read_settings()
     if not f then
         return
     end
+    local legacy_skip = nil
+    local found_skip_length = false
     for _ = 1, 16 do
         local line = f:read("*l")
         if not line then break end
-        if line == "skip_by_30\t1" then skip_by_30 = true end
-        if line == "skip_by_30\t0" then skip_by_30 = false end
+        if line == "skip_by_30\t1" then legacy_skip = 30 end
+        if line == "skip_by_30\t0" then legacy_skip = 0 end
+        local skip_val = choice_value(tonumber(line:match("^skip_length\t(%d+)$")), SKIP_LENGTHS)
+        if skip_val then
+            skip_length = skip_val
+            found_skip_length = true
+        end
+        rewind_after_pause = choice_value(tonumber(line:match("^rewind_after_pause\t(%d+)$")), REWIND_LENGTHS)
+            or rewind_after_pause
         local value = tonumber(line:match("^playback_speed\t([%d%.]+)$"))
         for _, speed in ipairs(SPEEDS) do
             if value == speed then playback_speed = value end
         end
     end
     f:close()
+    if not found_skip_length and legacy_skip ~= nil then
+        skip_length = legacy_skip
+    end
 end
 
 local function save_settings()
     return atomic_write(SETTINGS_PATH, function(f)
-        f:write("skip_by_30\t", skip_by_30 and "1" or "0", "\n")
+        f:write("skip_length\t", tostring(skip_length), "\n")
+        f:write("rewind_after_pause\t", tostring(rewind_after_pause), "\n")
         f:write("playback_speed\t", tostring(playback_speed), "\n")
     end)
 end
 
-local function set_transport_skip(enabled)
-    if not (plugin.has_capability and plugin.has_capability("playback.transport_skip")) then
+local function set_transport_skip(seconds)
+    if not transport_skip_supported() then
         return false
     end
-    if type(plugin.set_transport_skip) ~= "function" then
-        return false
-    end
-    local ok = pcall(plugin.set_transport_skip, ROOT, enabled and 30 or 0)
+    local value = math.floor(tonumber(seconds) or 0)
+    if value < 0 then value = 0 end
+    if value > 300 then value = 300 end
+    local ok = pcall(plugin.set_transport_skip, ROOT, value)
     return ok
 end
 
 local open_settings
+local open_skip_menu
+local open_rewind_menu
 local open_speed_menu
 open_settings = function(update_existing)
-    local available = plugin.has_capability and plugin.has_capability("playback.transport_skip")
+    local wrap = plugin.has_capability and plugin.has_capability("ui.settings_list_wrap") == true
     local rows = {
         {
-            type = "toggle", label = tr("Skip by 30 seconds"), value = skip_by_30,
+            type = "row",
+            label = string.format(tr("Skip length: %s"), seconds_label(skip_length)),
             icon = ICON_SETTINGS,
-            on_change = function(value)
-                if not available then
-                    plugin.show_toast(tr("30 second skip requires a newer player"))
-                    return
-                end
-                local previous = skip_by_30
-                skip_by_30 = value == true
-                if not set_transport_skip(skip_by_30) then
-                    skip_by_30 = previous
-                    plugin.show_toast(tr("Could not apply transport skip setting"))
-                    return
-                end
-                if not save_settings() then
-                    skip_by_30 = previous
-                    set_transport_skip(skip_by_30)
-                    plugin.show_toast(tr("Could not save transport skip setting"))
-                    return
-                end
-            end,
+            wrap = wrap,
+            on_select = function() open_skip_menu() end,
         },
-    }
-    rows[#rows + 1] = {
-        type = "row", label = string.format(tr("Playback speed: %sx"), tostring(playback_speed)),
-        icon = ICON_SETTINGS,
-        on_select = function() open_speed_menu(true) end,
+        {
+            type = "row",
+            label = string.format(tr("Rewind after pause: %s"), seconds_label(rewind_after_pause)),
+            icon = ICON_SETTINGS,
+            wrap = wrap,
+            on_select = function() open_rewind_menu() end,
+        },
+        {
+            type = "row",
+            label = string.format(tr("Playback speed: %sx"), tostring(playback_speed)),
+            icon = ICON_SETTINGS,
+            wrap = wrap,
+            on_select = function() open_speed_menu(true) end,
+        },
     }
     plugin.show_settings_list(tr("Audiobooks settings"), rows,
         update_existing and { update = true } or nil)
+end
+
+open_skip_menu = function()
+    if not transport_skip_supported() then
+        plugin.show_toast(tr("Skip length requires a newer player"))
+        return
+    end
+    plugin.show_list(tr("Skip length"), seconds_choices(SKIP_LENGTHS), function(index)
+        local value = SKIP_LENGTHS[index]
+        if value == nil then return end
+        local previous = skip_length
+        if not set_transport_skip(value) then
+            plugin.show_toast(tr("Could not apply transport skip setting"))
+            return
+        end
+        skip_length = value
+        if not save_settings() then
+            skip_length = previous
+            set_transport_skip(previous)
+            plugin.show_toast(tr("Could not save transport skip setting"))
+            return
+        end
+        -- Keep the chooser in front and refresh the covered settings list
+        -- so Back returns to the updated skip-length label.
+        open_settings(true)
+        plugin.show_toast(tr("Skip length saved"))
+    end)
+end
+
+open_rewind_menu = function()
+    plugin.show_list(tr("Rewind after pause"), seconds_choices(REWIND_LENGTHS), function(index)
+        local value = REWIND_LENGTHS[index]
+        if value == nil then return end
+        local previous = rewind_after_pause
+        rewind_after_pause = value
+        if not save_settings() then
+            rewind_after_pause = previous
+            plugin.show_toast(tr("Could not save rewind after pause setting"))
+            return
+        end
+        open_settings(true)
+        plugin.show_toast(tr("Rewind after pause saved"))
+    end)
 end
 
 open_speed_menu = function(refresh_settings)
@@ -2762,6 +2981,7 @@ end
 local function begin_seek(path, target, key, rel)
     target = math.max(0, math.floor(target or 0))
     pending_seek = { path = path, position = target, tries = 0, seeked = false, book_key = key, file = rel }
+    paused_audiobook_path = nil
     last_seen = nil -- an older sample must not be checkpointed over this jump
 end
 
@@ -4069,6 +4289,7 @@ end
 
 local function handle_track_started()
     last_terminal_flush = nil
+    paused_audiobook_path = nil
     speed_retry_pending = true
     local previous_seen = last_seen
     last_saved_position = -1
@@ -4149,7 +4370,7 @@ end
 ensure_root()
 load_tags()
 read_settings()
-set_transport_skip(skip_by_30)
+set_transport_skip(skip_length)
 if not read_state_file(STATE_PATH, false) then
     if read_state_file(OLD_STATE_PATH, true) then
         state_dirty = true
@@ -4161,10 +4382,46 @@ speed_retry_pending = true
 plugin.on("track_started", handle_track_started)
 plugin.on("paused", function()
     progress_save(true, "paused")
+    local path = current_audiobook_path()
+    if path and not pending_seek and counters_trusted(path) then
+        paused_audiobook_path = path
+    else
+        paused_audiobook_path = nil
+    end
     last_seen = nil
+end)
+plugin.on("resumed", function()
+    local paused_path = paused_audiobook_path
+    paused_audiobook_path = nil
+    if rewind_after_pause <= 0 or not paused_path then
+        return
+    end
+    local path = current_audiobook_path()
+    if not path or path ~= paused_path or pending_seek or not counters_trusted(path) then
+        return
+    end
+    local pos
+    if plugin.has_capability and plugin.has_capability("playback.progress")
+        and type(plugin.get_playback_progress) == "function" then
+        local ok, sample = pcall(plugin.get_playback_progress, path)
+        if not ok or type(sample) ~= "table" or sample.terminal ~= "active" then
+            return
+        end
+        pos = sample.position
+    else
+        pos = tonumber(plugin.get_position())
+    end
+    if not finite(pos, 0, 10000000) then
+        return
+    end
+    local target = math.max(0, pos - rewind_after_pause)
+    if target < pos then
+        pcall(plugin.seek, target)
+    end
 end)
 plugin.on("stopped", function()
     idle_flush_pending = nil
+    paused_audiobook_path = nil
     progress_save(true, "manual_stop")
     active_book_key = nil
     last_seen = nil
@@ -4231,6 +4488,8 @@ local function skip_seconds(delta)
     if finite(duration, 0, 10000000) and duration > 0 then
         target = math.min(target, duration)
     end
+    -- A position the user just chose must not be rewound by the next resume.
+    paused_audiobook_path = nil
     pcall(plugin.seek, target)
 end
 

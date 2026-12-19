@@ -1,5 +1,5 @@
 {
-  "description": "Listen to audiobooks with File Manager browsing, resume, bookmarks, chapters, optional 30 second transport skipping, and a sleep timer. Includes a Reading Room player layout with 15 second seek controls and playback speed.",
+  "description": "Listen to audiobooks with File Manager browsing, resume, bookmarks, chapters, a choice of 10, 30 or 60 second transport skipping, an optional rewind after pause, and a sleep timer. Includes a Reading Room player layout with 15 second seek controls and playback speed.",
   "category": "Listening",
   "author": "Comp\u00e1s",
   "files": [
