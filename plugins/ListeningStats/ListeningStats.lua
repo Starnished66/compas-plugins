@@ -15,20 +15,15 @@ local C = {
     ICON_GAUGE_ARTISTS = "ListeningStats/images/artists.png",
     ICON_FALLBACK_ARTIST = "ListeningStats/images/artist.png",
     ICON_FALLBACK_ALBUM = "ListeningStats/images/album.png",
-    TRACK_SHARDS = 16,
-    ALL_SHARDS = 4,
     SAMPLE_INTERVAL = 5,
+    RETRY_INTERVAL = 60,
     SAMPLE_CAP = 6,
     MIN_TRACK_CATALOG_SEC = 10,
-    FLUSH_INTERVAL = 60,
     CAPTION_REFRESH_INTERVAL = 60,
     MAX_LIST_ROWS = 100,
     MAX_COVER_IN_FLIGHT = 16,
     ICON_BATCH_SIZE = 4,
-    OPEN_LOAD_BUDGET_SEC = 0.004,
-    SWITCH_LOAD_BUDGET_SEC = 0.006,
     MAX_PACKED_LIB_ID = 0x3FFFFE, -- 4,194,302 (lib_id + 1 fits in 22 bits)
-    MAX_TRACK_ID = 0x1FFFFF,      -- 2,097,151 (fits in 21 bits for tid << 43)
 }
 
 --------------------------------------------------------------------------------
@@ -42,6 +37,7 @@ local T = {
         ["Top songs"] = "Top-Titel", ["Reset statistics"] = "Statistik zurücksetzen",
         ["No plays in this period yet."] = "Noch keine Wiedergaben in diesem Zeitraum.",
         ["Reset listening statistics?"] = "Hörstatistik zurücksetzen?", ["Reset"] = "Zurücksetzen",
+        ["Could not save statistics"] = "Statistik konnte nicht gespeichert werden",
         ["Statistics cleared"] = "Statistik zurückgesetzt", ["Track not available"] = "Titel nicht verfügbar",
         ["Unknown artist"] = "Unbekannter Interpret", ["Unknown album"] = "Unbekanntes Album",
         ["%s listened · %s"] = "%s · %s", ["%d min"] = "%d min", ["%d h"] = "%d h",
@@ -58,6 +54,7 @@ local T = {
         ["Top songs"] = "Canciones más reproducidas", ["Reset statistics"] = "Restablecer estadísticas",
         ["No plays in this period yet."] = "Aún no hay reproducciones en este período.",
         ["Reset listening statistics?"] = "¿Restablecer las estadísticas?", ["Reset"] = "Restablecer",
+        ["Could not save statistics"] = "No se pudieron guardar las estadísticas",
         ["Statistics cleared"] = "Estadísticas restablecidas", ["Track not available"] = "Pista no disponible",
         ["Unknown artist"] = "Artista desconocido", ["Unknown album"] = "Álbum desconocido",
         ["%s listened · %s"] = "%s escuchados · %s", ["%d min"] = "%d min", ["%d h"] = "%d h",
@@ -74,6 +71,7 @@ local T = {
         ["Top songs"] = "Suosituimmat kappaleet", ["Reset statistics"] = "Palauta tilastot",
         ["No plays in this period yet."] = "Ei vielä toistoja tällä aikavälillä.",
         ["Reset listening statistics?"] = "Palautetaanko kuuntelutilastot?", ["Reset"] = "Palauta",
+        ["Could not save statistics"] = "Tilastojen tallennus epäonnistui",
         ["Statistics cleared"] = "Tilastot palautettu", ["Track not available"] = "Kappale ei ole saatavilla",
         ["Unknown artist"] = "Tuntematon esittäjä", ["Unknown album"] = "Tuntematon albumi",
         ["%s listened · %s"] = "%s kuunneltu · %s", ["%d min"] = "%d min", ["%d h"] = "%d h",
@@ -90,6 +88,7 @@ local T = {
         ["Top songs"] = "Morceaux les plus écoutés", ["Reset statistics"] = "Réinitialiser les statistiques",
         ["No plays in this period yet."] = "Aucune lecture sur cette période.",
         ["Reset listening statistics?"] = "Réinitialiser les statistiques ?", ["Reset"] = "Réinitialiser",
+        ["Could not save statistics"] = "Impossible d’enregistrer les statistiques",
         ["Statistics cleared"] = "Statistiques réinitialisées", ["Track not available"] = "Morceau indisponible",
         ["Unknown artist"] = "Artiste inconnu", ["Unknown album"] = "Album inconnu",
         ["%s listened · %s"] = "%s d'écoute · %s", ["%d min"] = "%d min", ["%d h"] = "%d h",
@@ -106,6 +105,7 @@ local T = {
         ["Top songs"] = "Brani più ascoltati", ["Reset statistics"] = "Ripristina statistiche",
         ["No plays in this period yet."] = "Nessuna riproduzione in questo periodo.",
         ["Reset listening statistics?"] = "Ripristinare le statistiche?", ["Reset"] = "Ripristina",
+        ["Could not save statistics"] = "Impossibile salvare le statistiche",
         ["Statistics cleared"] = "Statistiche ripristinate", ["Track not available"] = "Brano non disponibile",
         ["Unknown artist"] = "Artista sconosciuto", ["Unknown album"] = "Album sconosciuto",
         ["%s listened · %s"] = "%s di ascolto · %s", ["%d min"] = "%d min", ["%d h"] = "%d h",
@@ -122,6 +122,7 @@ local T = {
         ["Top songs"] = "よく再生する曲", ["Reset statistics"] = "統計をリセット",
         ["No plays in this period yet."] = "この期間の再生履歴はありません。",
         ["Reset listening statistics?"] = "再生統計をリセットしますか？", ["Reset"] = "リセット",
+        ["Could not save statistics"] = "統計を保存できませんでした",
         ["Statistics cleared"] = "統計をリセットしました", ["Track not available"] = "曲を再生できません",
         ["Unknown artist"] = "不明なアーティスト", ["Unknown album"] = "不明なアルバム",
         ["%s listened · %s"] = "%s 再生 · %s", ["%d min"] = "%d分", ["%d h"] = "%d時間",
@@ -138,6 +139,7 @@ local T = {
         ["Top songs"] = "인기 곡", ["Reset statistics"] = "통계 초기화",
         ["No plays in this period yet."] = "이 기간의 재생 기록이 없습니다.",
         ["Reset listening statistics?"] = "청취 통계를 초기화할까요?", ["Reset"] = "초기화",
+        ["Could not save statistics"] = "통계를 저장할 수 없습니다",
         ["Statistics cleared"] = "통계를 초기화했습니다", ["Track not available"] = "곡을 재생할 수 없습니다",
         ["Unknown artist"] = "알 수 없는 아티스트", ["Unknown album"] = "알 수 없는 앨범",
         ["%s listened · %s"] = "%s 청취 · %s", ["%d min"] = "%d분", ["%d h"] = "%d시간",
@@ -154,6 +156,7 @@ local T = {
         ["Top songs"] = "Topnummers", ["Reset statistics"] = "Statistieken herstellen",
         ["No plays in this period yet."] = "Nog niets afgespeeld in deze periode.",
         ["Reset listening statistics?"] = "Luisterstatistieken herstellen?", ["Reset"] = "Herstellen",
+        ["Could not save statistics"] = "Statistieken opslaan mislukt",
         ["Statistics cleared"] = "Statistieken hersteld", ["Track not available"] = "Nummer niet beschikbaar",
         ["Unknown artist"] = "Onbekende artiest", ["Unknown album"] = "Onbekend album",
         ["%s listened · %s"] = "%s geluisterd · %s", ["%d min"] = "%d min", ["%d h"] = "%d uur",
@@ -170,6 +173,7 @@ local T = {
         ["Top songs"] = "Músicas mais tocadas", ["Reset statistics"] = "Redefinir estatísticas",
         ["No plays in this period yet."] = "Nenhuma reprodução neste período.",
         ["Reset listening statistics?"] = "Redefinir estatísticas?", ["Reset"] = "Redefinir",
+        ["Could not save statistics"] = "Não foi possível salvar as estatísticas",
         ["Statistics cleared"] = "Estatísticas redefinidas", ["Track not available"] = "Faixa indisponível",
         ["Unknown artist"] = "Artista desconhecido", ["Unknown album"] = "Álbum desconhecido",
         ["%s listened · %s"] = "%s ouvidos · %s", ["%d min"] = "%d min", ["%d h"] = "%d h",
@@ -186,6 +190,7 @@ local T = {
         ["Top songs"] = "Топ песен", ["Reset statistics"] = "Сбросить статистику",
         ["No plays in this period yet."] = "Пока нет прослушиваний за этот период.",
         ["Reset listening statistics?"] = "Сбросить статистику прослушиваний?", ["Reset"] = "Сброс",
+        ["Could not save statistics"] = "Не удалось сохранить статистику",
         ["Statistics cleared"] = "Статистика сброшена", ["Track not available"] = "Трек недоступен",
         ["Unknown artist"] = "Неизвестный исполнитель", ["Unknown album"] = "Неизвестный альбом",
         ["%s listened · %s"] = "%s · %s", ["%d min"] = "%d мин", ["%d h"] = "%d ч",
@@ -202,6 +207,7 @@ local T = {
         ["Top songs"] = "Топ композицій", ["Reset statistics"] = "Скинути статистику",
         ["No plays in this period yet."] = "Ще немає прослуховувань за цей період.",
         ["Reset listening statistics?"] = "Скинути статистику прослуховувань?", ["Reset"] = "Скинути",
+        ["Could not save statistics"] = "Не вдалося зберегти статистику",
         ["Statistics cleared"] = "Статистику скинуто", ["Track not available"] = "Композиція недоступна",
         ["Unknown artist"] = "Невідомий виконавець", ["Unknown album"] = "Невідомий альбом",
         ["%s listened · %s"] = "%s · %s", ["%d min"] = "%d хв", ["%d h"] = "%d год",
@@ -218,6 +224,7 @@ local T = {
         ["Top songs"] = "Bài hát hàng đầu", ["Reset statistics"] = "Đặt lại thống kê",
         ["No plays in this period yet."] = "Chưa có lượt phát trong khoảng thời gian này.",
         ["Reset listening statistics?"] = "Đặt lại thống kê nghe?", ["Reset"] = "Đặt lại",
+        ["Could not save statistics"] = "Không thể lưu thống kê",
         ["Statistics cleared"] = "Đã đặt lại thống kê", ["Track not available"] = "Bài hát không khả dụng",
         ["Unknown artist"] = "Nghệ sĩ không xác định", ["Unknown album"] = "Album không xác định",
         ["%s listened · %s"] = "Nghe %s · %s", ["%d min"] = "%d phút", ["%d h"] = "%d giờ",
@@ -234,6 +241,7 @@ local T = {
         ["Top songs"] = "热门歌曲", ["Reset statistics"] = "重置统计",
         ["No plays in this period yet."] = "此时间段暂无播放记录。",
         ["Reset listening statistics?"] = "重置收听统计？", ["Reset"] = "重置",
+        ["Could not save statistics"] = "无法保存统计数据",
         ["Statistics cleared"] = "统计已重置", ["Track not available"] = "歌曲不可用",
         ["Unknown artist"] = "未知艺术家", ["Unknown album"] = "未知专辑",
         ["%s listened · %s"] = "已听 %s · %s", ["%d min"] = "%d 分钟", ["%d h"] = "%d 小时",
@@ -310,12 +318,6 @@ local function today_parts(ts)
     return t.year, t.month, t.day
 end
 
-local function ym_key(y, m) return string.format("%04d-%02d", y, m) end
-local function parse_ym(ym)
-    local y, m = ym:match("^(%d%d%d%d)%-(%d%d)$")
-    if y then return tonumber(y), tonumber(m) end
-end
-
 local function esc(s)
     if not s or s == "" then return "" end
     return (s:gsub("\\", "\\\\"):gsub("\t", "\\t"):gsub("\n", "\\n"):gsub("\r", "\\r"))
@@ -352,84 +354,74 @@ local function is_remote_track(p, provider)
 end
 
 --------------------------------------------------------------------------------
--- Compact low-memory catalog, all-time totals & two-tier monthly cache
+-- Track catalog and all-time totals
 --------------------------------------------------------------------------------
 local VALID_PERIODS = { week = true, month = true, year = true, all = true }
-local meta = { period = "all", next_id = 1, all_sec = 0, all_plays = 0, months = {} }
+local meta = { period = "all", next_id = 1, all_sec = 0, all_plays = 0 }
 
--- Interned artist & album IDs
-local artist_to_id, artist_names, next_artist_id = {}, {}, 0
-local album_to_id, album_names, album_artists, next_album_id = {}, {}, {}, 0
-
-local function intern_artist(name)
-    name = name or ""
-    local id = artist_to_id[name]
-    if id then return id end
-    next_artist_id = next_artist_id + 1
-    artist_to_id[name] = next_artist_id
-    artist_names[next_artist_id] = name
-    return next_artist_id
+-- Store names in small string buckets. IDs point straight to their offsets.
+local function catalog()
+    local buckets, offsets = {}, {}
+    local function find(name)
+        local h = 0
+        for i = 1, #name do h = (h * 16777619 + name:byte(i)) & 4095 end
+        local data, pos = buckets[h] or "", 1
+        while pos <= #data do
+            local id, value
+            id, value, pos = string.unpack("I4s4", data, pos)
+            if value == name then return id end
+        end
+        return nil, h, data
+    end
+    local function intern(name, id)
+        local old, h, data = find(name)
+        if old then return old end
+        id = id or #offsets + 1
+        offsets[id] = (#data + 5) << 12 | h
+        buckets[h] = data .. string.pack("I4s4", id, name)
+        return id
+    end
+    local function read(_, id)
+        local at = offsets[id]
+        if at then return (string.unpack("s4", buckets[at & 4095], at >> 12)) end
+    end
+    return setmetatable({}, {__index = read}), intern, find
 end
 
-local function intern_album(alb, aa)
-    if not alb or alb == "" then return 0 end
-    aa = aa or ""
-    local key = aa .. "\0" .. alb
-    local id = album_to_id[key]
-    if id then return id end
-    next_album_id = next_album_id + 1
-    album_to_id[key] = next_album_id
-    album_names[next_album_id] = alb
-    album_artists[next_album_id] = aa
-    return next_album_id
-end
+local artist_names, intern_artist = catalog()
+local albums, intern_album = catalog()
+local function album_name(id) return (albums[id] or ""):match("%z(.*)$") or "" end
+local function album_artist(id) return (albums[id] or ""):match("^(.-)%z") or "" end
 
 -- Dense packed arrays (zero per-track tables; 64-bit Lua 5.5 integers)
-local tr_path, tr_title, tr_ids = {}, {}, {} -- tr_ids[tid] = (aid<<42)|(albid<<22)|(lib_id+1)
+local tr_path, intern_path, id_by_path = catalog()
+local tr_title, tr_ids = {}, {} -- tr_ids[tid] = (aid<<42)|(albid<<22)|(lib_id+1)
 local tr_aa, tr_rkey = {}, {}                -- sparse: only set when album_artist differs or remote
-local id_by_path, id_by_rkey = {}, {}
+local id_by_rkey = {}
 
 local all_ps = {}                            -- all_ps[tid] = (plays<<38)|sec
 local all_song_count, all_artist_count, all_album_count = 0, 0, 0
-local all_artist_plays, all_artist_sec, all_album_plays = {}, {}, {}
+local all_artist_plays, all_artist_sec, played_albums = {}, {}, {}
 
 local function pack_ids(aid, albid, lib_id)
     local lib = (lib_id or 0) + 1
     if lib < 0 then
         lib = 0 -- -1 (known not in library)
     elseif lib > 0x3FFFFF then
-        lib = 1 -- 0 (unknown; re-resolved via get_track_metadata when needed)
+        lib = 1 -- 0 (unknown; look up in the library when needed)
     end
     return ((aid or 0) << 42) | ((albid or 0) << 22) | lib
 end
 local function get_aid(tid) return (tr_ids[tid] or 0) >> 42 end
 local function get_albid(tid) return ((tr_ids[tid] or 0) >> 22) & 0xFFFFF end
 local function get_lib(tid) return ((tr_ids[tid] or 0) & 0x3FFFFF) - 1 end
-local function pack_m(tid, p, sc)
-    if p > 0xFFFF then p = 0xFFFF end
-    if sc > 0x7FFFFFF then sc = 0x7FFFFFF end
-    return (tid << 43) | (p << 27) | sc
-end
-
--- Monthly cache (each entry is 1 packed 64-bit integer: (tid<<43)|(p<<27)|sec):
--- Boundary months (at most 3: today_ym, prev_ym, year_cutoff_ym):
---   { boundary = true, days = { [d] = { packed, ... } } }
--- Interior months (strictly inside 365-day window):
---   { boundary = false, flat = { packed, ... } }
-local month_cache = {}
-local last_checked_ym = nil
-
-local dirty_meta = false
-local dirty_t_shards, dirty_a_shards, dirty_months = {}, {}, {}
-local last_flush_wall = os.time()
 
 local plays_version = 0
 local last_caption_refresh_wall = os.time()
 local live_sec_unrendered = 0
 
 local catalog_ready = false
-local bg_loader = { phase = "t", idx = 0, month_list = nil, months_scanned = false, tid_limit_logged = false }
-local pending_deltas = {}
+local artist_index = {}
 local summary_cache = {}
 
 local function invalidate_summaries()
@@ -448,7 +440,7 @@ local function track_key_for_lookup(path, title, artist, provider, track_id, rem
 end
 
 local function lookup_tid(rkey, lpath)
-    if lpath then return id_by_path[lpath] end
+    if lpath then return (id_by_path(lpath)) end
     if rkey then return id_by_rkey[rkey] end
     return nil
 end
@@ -478,35 +470,12 @@ local function add_all_time_counters(tid, add_p, add_s)
         end
     end
     local albid = get_albid(tid)
-    if albid > 0 and add_p ~= 0 then
-        local oal = all_album_plays[albid] or 0
-        local nal = oal + add_p
-        all_album_plays[albid] = nal > 0 and nal or nil
-        if oal == 0 and nal > 0 then all_album_count = all_album_count + 1
-        elseif oal > 0 and nal == 0 then all_album_count = math.max(0, all_album_count - 1) end
-    end
-end
-
-local function rebuild_all_time_counters()
-    all_song_count, all_artist_count, all_album_count = 0, 0, 0
-    all_artist_plays, all_artist_sec, all_album_plays = {}, {}, {}
-    for tid, ps in pairs(all_ps) do
-        if tr_path[tid] then
-            local p = ps >> 38
-            if p > 0 then
-                all_song_count = all_song_count + 1
-                local aid = get_aid(tid)
-                if aid > 0 then
-                    if not all_artist_plays[aid] then all_artist_count = all_artist_count + 1 end
-                    all_artist_plays[aid] = (all_artist_plays[aid] or 0) + p
-                    all_artist_sec[aid] = (all_artist_sec[aid] or 0) + (ps & 0x3FFFFFFFFF)
-                end
-                local albid = get_albid(tid)
-                if albid > 0 then
-                    if not all_album_plays[albid] then all_album_count = all_album_count + 1 end
-                    all_album_plays[albid] = (all_album_plays[albid] or 0) + p
-                end
-            end
+    if albid > 0 and add_p > 0 then
+        local word, bit = albid >> 6, 1 << (albid & 63)
+        local seen = played_albums[word] or 0
+        if seen & bit == 0 then
+            played_albums[word] = seen | bit
+            all_album_count = all_album_count + 1
         end
     end
 end
@@ -515,17 +484,15 @@ local function register_track(tid, path, title, artist, album, album_artist, lib
     local aid = intern_artist(artist)
     local aa = (album_artist and album_artist ~= "" and album_artist ~= artist) and album_artist or nil
     local eff_aa = aa or (artist or "")
-    local albid = intern_album(album, eff_aa)
-    tr_path[tid] = path or ""
+    local albid = album and album ~= "" and intern_album(eff_aa .. "\0" .. album) or 0
+    if rkey then tr_path[tid] = path or "" else intern_path(path, tid) end
     tr_title[tid] = title or ""
     tr_ids[tid] = pack_ids(aid, albid, lib_id or 0)
     tr_aa[tid] = aa
     tr_rkey[tid] = rkey
     if rkey then
         id_by_rkey[rkey] = tid
-    elseif is_local_path(path) then
-        id_by_path[path] = tid
-    else
+    elseif not is_local_path(path) then
         local uk = "u:" .. (path or "") .. "\t" .. (artist or "") .. "\t" .. (title or "")
         tr_rkey[tid] = uk
         id_by_rkey[uk] = tid
@@ -533,562 +500,424 @@ local function register_track(tid, path, title, artist, album, album_artist, lib
     if tid >= meta.next_id then meta.next_id = tid + 1 end
 end
 
--- Canonical schema: tid \t path \t title \t artist \t album \t album_artist \t lib_id [\t rkey]
-local function load_track_shard(raw)
-    for line in raw:gmatch("[^\n]+") do
-        local p1 = line:find("\t", 1, true)
-        if p1 then
-            local tid = tonumber(line:sub(1, p1 - 1))
-            local p2 = (tid and tid >= 1 and tid <= C.MAX_TRACK_ID) and line:find("\t", p1 + 1, true)
-            if p2 then
-                local p3 = line:find("\t", p2 + 1, true)
-                local p4 = p3 and line:find("\t", p3 + 1, true)
-                local p5 = p4 and line:find("\t", p4 + 1, true)
-                local p6 = p5 and line:find("\t", p5 + 1, true)
-                local p7 = p6 and line:find("\t", p6 + 1, true)
-                local path = unesc(line:sub(p1 + 1, p2 - 1))
-                local title = p3 and unesc(line:sub(p2 + 1, p3 - 1)) or unesc(line:sub(p2 + 1))
-                local art = p4 and unesc(line:sub(p3 + 1, p4 - 1)) or (p3 and unesc(line:sub(p3 + 1)) or "")
-                local alb = p5 and unesc(line:sub(p4 + 1, p5 - 1)) or (p4 and unesc(line:sub(p4 + 1)) or "")
-                local aa = p6 and unesc(line:sub(p5 + 1, p6 - 1)) or (p5 and unesc(line:sub(p5 + 1)) or "")
-                local lid = p7 and (tonumber(line:sub(p6 + 1, p7 - 1)) or 0) or (p6 and (tonumber(line:sub(p6 + 1)) or 0) or 0)
-                local rk = (p7 and p7 < #line) and unesc(line:sub(p7 + 1)) or nil
-                register_track(tid, path, title, art, alb, aa, lid, rk)
-            end
-        end
-    end
+local session
+local days, loaded, merged, dirty = {}, {}, {}, {}
+local refresh_due, warned, period_dirty, period_read
+local deadline, merging, months, retry_range, reset
+local keys, fold_retry, full_months = {}, {}, {}
+
+local function remove_key(key)
+    if not plugin.storage.delete(key) then return false end
+    keys[key] = nil
+    return true
 end
 
-local function load_all_shard(raw)
-    for line in raw:gmatch("[^\n]+") do
-        local tid_s, p_s, s_s = line:match("^([^\t]+)\t([^\t]+)\t([^\t]+)$")
-        local tid = tonumber(tid_s)
-        if tid then
-            local p, sc = tonumber(p_s) or 0, tonumber(s_s) or 0
-            if p > 0 or sc > 0 then add_all_time_counters(tid, p, sc) end
-        end
-    end
+local function checkpoint()
+    if os.clock() >= deadline then coroutine.yield() end
 end
 
-local function is_boundary_month(ym)
-    local y, m, d = today_parts()
-    local cur = ym_key(y, m)
-    local prev = (m == 1) and ym_key(y - 1, 12) or ym_key(y, m - 1)
-    local sy, sm = days_to_civil(civil_to_days(y, m, d) - 364)
-    return ym == cur or ym == prev or ym == ym_key(sy, sm)
-end
-
-local function recent_year_months()
-    local y, m, d = today_parts()
-    local sy, sm = days_to_civil(civil_to_days(y, m, d) - 364)
-    local out, cy, cm = {}, sy, sm
-    while cy < y or (cy == y and cm <= m) do
-        local ym = ym_key(cy, cm)
-        if meta.months[ym] then out[#out + 1] = ym end
-        cm = cm + 1
-        if cm > 12 then cm = 1; cy = cy + 1 end
-    end
-    return out
-end
-
-local function collapse_days_to_flat(days)
-    local acc = {}
-    for _, arr in pairs(days) do
-        for i = 1, #arr do
-            local v = arr[i]
-            local tid = v >> 43
-            local cur = acc[tid] or 0
-            local p = (cur >> 27) + ((v >> 27) & 0xFFFF)
-            local sc = (cur & 0x7FFFFFF) + (v & 0x7FFFFFF)
-            if p > 0xFFFF then p = 0xFFFF end
-            if sc > 0x7FFFFFF then sc = 0x7FFFFFF end
-            acc[tid] = (p << 27) | sc
-        end
-    end
-    local flat, k = {}, 0
-    for tid, ps in pairs(acc) do
-        if ps > 0 then k = k + 1; flat[k] = (tid << 43) | ps end
-    end
-    return flat
-end
-
-local function maintain_month_cache()
-    local y, m = today_parts()
-    local cur = ym_key(y, m)
-    if last_checked_ym == cur then return end
-    last_checked_ym = cur
-    local keep = {}
-    for _, ym in ipairs(recent_year_months()) do keep[ym] = true end
-    for ym, mb in pairs(month_cache) do
-        if not keep[ym] and not dirty_months[ym] then
-            month_cache[ym] = nil
-        elseif mb.boundary and not is_boundary_month(ym) and not dirty_months[ym] then
-            month_cache[ym] = { boundary = false, flat = collapse_days_to_flat(mb.days) }
-        end
-    end
-end
-
-local function load_month(ym, force_boundary)
-    maintain_month_cache()
-    local existing = month_cache[ym]
-    if existing and (not force_boundary or existing.boundary) then return existing end
-    local boundary = force_boundary or is_boundary_month(ym)
-    local raw = meta.months[ym] and plugin.storage.get("m:" .. ym) or nil
-
-    if boundary then
-        local days = {}
-        if raw and raw ~= "" then
-            for line in raw:gmatch("[^\n]+") do
-                local d_s, tid_s, p_s, s_s = line:match("^(%d+)\t(%d+)\t(%d+)\t(%d+)$")
-                local d, tid = tonumber(d_s), tonumber(tid_s)
-                if d and d >= 1 and d <= 31 and tid and tid >= 1 and tid <= C.MAX_TRACK_ID then
-                    local p, sc = tonumber(p_s) or 0, tonumber(s_s) or 0
-                    if p > 0 or sc > 0 then
-                        local arr = days[d]
-                        if not arr then arr = {}; days[d] = arr end
-                        arr[#arr + 1] = pack_m(tid, p, sc)
-                    end
-                end
-            end
-        end
-        local mb = { boundary = true, days = days }
-        month_cache[ym] = mb
-        return mb
-    end
-
-    -- Interior month: parse into ONE temporary packed map, then store 1 integer per track.
-    local acc = {}
-    if raw and raw ~= "" then
-        for line in raw:gmatch("[^\n]+") do
-            local tid_s, p_s, s_s = line:match("^%d+\t(%d+)\t(%d+)\t(%d+)$")
-            local tid = tonumber(tid_s)
-            if tid and tid >= 1 and tid <= C.MAX_TRACK_ID then
-                local p, sc = tonumber(p_s) or 0, tonumber(s_s) or 0
-                if p > 0 or sc > 0 then
-                    local cur = acc[tid] or 0
-                    local np = (cur >> 27) + p
-                    local ns = (cur & 0x7FFFFFF) + sc
-                    if np > 0xFFFF then np = 0xFFFF end
-                    if ns > 0x7FFFFFF then ns = 0x7FFFFFF end
-                    acc[tid] = (np << 27) | ns
-                end
-            end
-        end
-    end
-    local flat, k = {}, 0
-    for tid, ps in pairs(acc) do
-        k = k + 1; flat[k] = (tid << 43) | ps
-    end
-    local mb = { boundary = false, flat = flat }
-    month_cache[ym] = mb
-    return mb
-end
-
-local function sorted_month_list()
-    local list = {}
-    for ym in pairs(meta.months) do list[#list + 1] = ym end
-    table.sort(list)
-    return list
-end
-
-local function load_meta()
-    local raw = plugin.storage.get("meta")
-    if not raw or raw == "" then return end
-    for line in raw:gmatch("[^\n]+") do
-        local k, v = line:match("^([^=]+)=(.*)$")
-        if k == "period" and VALID_PERIODS[v] then meta.period = v
-        elseif k == "next_id" then local n = tonumber(v); if n and n >= 1 then meta.next_id = math.floor(n) end
-        elseif k == "all_sec" then local n = tonumber(v); if n and n >= 0 then meta.all_sec = math.floor(n) end
-        elseif k == "all_plays" then local n = tonumber(v); if n and n >= 0 then meta.all_plays = math.floor(n) end
-        elseif k == "months" and v ~= "" then
-            for ym in v:gmatch("[^,]+") do if parse_ym(ym) then meta.months[ym] = true end end
-        end
-    end
-end
-
-local ensure_track, record_delta_on_day -- forward declarations
-
-local function apply_pending_deltas()
-    if #pending_deltas == 0 then return end
-    local batch = pending_deltas
-    pending_deltas = {}
-    for i = 1, #batch do
-        local it = batch[i]
-        local tid = ensure_track(it.rkey, it.path, it.title, it.artist,
-                                 it.album, it.album_artist, it.is_remote, it.lib_id)
-        if tid then record_delta_on_day(tid, it.sec, it.plays, it.y, it.m, it.d) end
-    end
-end
-
-local function discover_month_keys_once()
-    if bg_loader.months_scanned then return end
-    bg_loader.months_scanned = true
-    local keys = plugin.storage.list("m:")
-    if type(keys) == "table" then
-        for i = 1, #keys do
-            local ym = keys[i]:match("^m:(%d%d%d%d%-%d%d)$")
-            if ym then meta.months[ym] = true end
-        end
-    end
-end
-
--- Loads at most ONE non-empty shard (or ONE recent month) per tick.
-local function bg_load_step()
-    if bg_loader.phase == "done" then return false end
-    if bg_loader.phase == "t" then
-        while bg_loader.phase == "t" and bg_loader.idx < C.TRACK_SHARDS do
-            local s = bg_loader.idx
-            bg_loader.idx = s + 1
-            local raw = plugin.storage.get("t:" .. s)
-            if bg_loader.idx >= C.TRACK_SHARDS then bg_loader.phase = "a"; bg_loader.idx = 0 end
-            if raw and raw ~= "" then load_track_shard(raw); collectgarbage("step", 64); return true end
-        end
-    end
-    if bg_loader.phase == "a" then
-        while bg_loader.phase == "a" and bg_loader.idx < C.ALL_SHARDS do
-            local s = bg_loader.idx
-            bg_loader.idx = s + 1
-            local raw = plugin.storage.get("a:" .. s)
-            if raw and raw ~= "" then load_all_shard(raw) end
-            if bg_loader.idx >= C.ALL_SHARDS then
-                catalog_ready = true
-                apply_pending_deltas()
-                invalidate_summaries()
-                discover_month_keys_once()
-                bg_loader.month_list = recent_year_months()
-                bg_loader.phase = "m"
-                bg_loader.idx = 1
-                collectgarbage("step", 64)
-                return true
-            end
-            if raw and raw ~= "" then collectgarbage("step", 64); return true end
-        end
-    end
-    if bg_loader.phase == "m" then
-        local mlist = bg_loader.month_list or {}
-        while bg_loader.idx <= #mlist do
-            local ym = mlist[bg_loader.idx]
-            bg_loader.idx = bg_loader.idx + 1
-            if not month_cache[ym] then
-                load_month(ym, false)
-                invalidate_summaries()
-                collectgarbage("step", 64)
-                return true
-            end
-        end
-        bg_loader.phase = "done"
+local function warn_save()
+    if not warned then
+        warned = true
+        plugin.show_toast(tr("Could not save statistics"), 3000)
     end
     return false
 end
 
-local function load_catalog_with_budget(budget_sec)
-    if catalog_ready then return true end
-    local t0 = os.clock()
-    while not catalog_ready do
-        bg_load_step()
-        if catalog_ready then return true end
-        if (os.clock() - t0) >= budget_sec then return false end
-    end
-    return true
-end
-
-local function load_all_catalog_sync()
-    while not catalog_ready do bg_load_step() end
-end
-
---------------------------------------------------------------------------------
--- Serialization & ordered 2 MiB eviction (no value truncation)
---------------------------------------------------------------------------------
-local function serialize_meta()
-    return table.concat({
-        "period=" .. meta.period,
-        "next_id=" .. tostring(meta.next_id),
-        "all_sec=" .. tostring(meta.all_sec),
-        "all_plays=" .. tostring(meta.all_plays),
-        "months=" .. table.concat(sorted_month_list(), ","),
-    }, "\n")
-end
-
-local function serialize_t_shard(shard)
-    local lines = {}
-    for tid, path in pairs(tr_path) do
-        if tid % C.TRACK_SHARDS == shard then
-            local albid = get_albid(tid)
-            local alb = albid > 0 and (album_names[albid] or "") or ""
-            local cols = {
-                tostring(tid), esc(path), esc(tr_title[tid]), esc(track_artist_name(tid)),
-                esc(alb), esc(tr_aa[tid] or ""), tostring(get_lib(tid)),
-            }
-            local rk = tr_rkey[tid]
-            if rk and rk:sub(1, 2) == "r:" then cols[8] = esc(rk) end
-            lines[#lines + 1] = table.concat(cols, "\t")
-        end
-    end
-    return table.concat(lines, "\n")
-end
-
-local function serialize_a_shard(shard)
-    local lines = {}
-    for tid, ps in pairs(all_ps) do
-        if tid % C.ALL_SHARDS == shard and ps > 0 then
-            lines[#lines + 1] = tid .. "\t" .. (ps >> 38) .. "\t" .. (ps & 0x3FFFFFFFFF)
-        end
-    end
-    return table.concat(lines, "\n")
-end
-
-local function serialize_month(ym)
-    local mb = month_cache[ym]
-    if not mb or not mb.boundary then return "" end
-    local lines = {}
-    for day = 1, 31 do
-        local arr = mb.days[day]
-        if arr then
-            for i = 1, #arr do
-                local v = arr[i]
-                local p, sc = (v >> 27) & 0xFFFF, v & 0x7FFFFFF
-                if p > 0 or sc > 0 then
-                    lines[#lines + 1] = day .. "\t" .. (v >> 43) .. "\t" .. p .. "\t" .. sc
-                end
-            end
-        end
-    end
-    return table.concat(lines, "\n")
-end
-
-local session = nil
-
-local function save_meta_now()
-    local ok = plugin.storage.set("meta", serialize_meta())
-    if ok then dirty_meta = false end
-    return ok
-end
-
-local function evict_oldest_month(protected_ym)
-    discover_month_keys_once()
-    for _, ym in ipairs(sorted_month_list()) do
-        if ym ~= protected_ym then
-            plugin.storage.delete("m:" .. ym)
-            meta.months[ym] = nil
-            month_cache[ym] = nil
-            dirty_months[ym] = nil
-            dirty_meta = true
-            invalidate_summaries()
-            return true
-        end
-    end
-    return false
-end
-
-local function evict_unreferenced_single_plays()
-    load_all_catalog_sync()
-    discover_month_keys_once()
-    local referenced = {}
-    if session and session.tid then referenced[session.tid] = true end
-    for ym in pairs(meta.months) do
-        local mb = month_cache[ym]
-        if mb then
-            if mb.boundary then
-                for _, arr in pairs(mb.days) do
-                    for i = 1, #arr do referenced[arr[i] >> 43] = true end
-                end
-            else
-                local flat = mb.flat
-                for i = 1, #flat do referenced[flat[i] >> 43] = true end
-            end
-        else
-            -- Scan older uncached months directly from storage without caching them.
-            local raw = plugin.storage.get("m:" .. ym)
-            if raw then
-                for line in raw:gmatch("[^\n]+") do
-                    local tid = tonumber(line:match("^[^\t]+\t([^\t]+)"))
-                    if tid then referenced[tid] = true end
-                end
-            end
-        end
-    end
-
-    local touched_t, touched_a, pruned = {}, {}, 0
-    for tid, path in pairs(tr_path) do
-        local ps = all_ps[tid] or 0
-        local p = ps >> 38
-        if p <= 1 and not referenced[tid] then
-            meta.all_plays = math.max(0, meta.all_plays - p)
-            meta.all_sec = math.max(0, meta.all_sec - (ps & 0x3FFFFFFFFF))
-            if tr_rkey[tid] then id_by_rkey[tr_rkey[tid]] = nil
-            else id_by_path[path] = nil end
-            tr_path[tid], tr_title[tid], tr_ids[tid] = nil, nil, nil
-            tr_aa[tid], tr_rkey[tid], all_ps[tid] = nil, nil, nil
-            touched_t[tid % C.TRACK_SHARDS] = true
-            touched_a[tid % C.ALL_SHARDS] = true
-            pruned = pruned + 1
-        end
-    end
-    if pruned == 0 then return false end
-    rebuild_all_time_counters()
-    invalidate_summaries()
-
-    local function write_compacted(prefix, touched, dirty_tbl, ser_fn)
-        for sh in pairs(touched) do
-            local val = ser_fn(sh)
-            if val == "" then
-                plugin.storage.delete(prefix .. sh); dirty_tbl[sh] = nil
-            elseif plugin.storage.set(prefix .. sh, val) then
-                dirty_tbl[sh] = nil
-            else
-                dirty_tbl[sh] = true
-            end
-        end
-    end
-    write_compacted("t:", touched_t, dirty_t_shards, serialize_t_shard)
-    write_compacted("a:", touched_a, dirty_a_shards, serialize_a_shard)
-    dirty_meta = true
-    save_meta_now()
-    return true
-end
-
-local function storage_set_with_eviction(key, val, protected_ym)
-    if val == "" then plugin.storage.delete(key); return true end
-    if plugin.storage.set(key, val) then return true end
-    while evict_oldest_month(protected_ym) do
-        save_meta_now()
-        if plugin.storage.set(key, val) then return true end
-    end
-    if evict_unreferenced_single_plays() and plugin.storage.set(key, val) then
+local function save(key, value)
+    if plugin.storage.set(key, value) then
+        if key ~= "period" then keys[key] = true end
         return true
     end
-    print("[ListeningStats] storage full: failed to save key " .. tostring(key) .. " (" .. tostring(#val) .. " B)")
-    return false
+    if key ~= "period" then
+        local existing, err = plugin.storage.get(key)
+        if existing or err then keys[key] = true end
+    end
+    return warn_save()
 end
 
-local function flush_storage(flush_all)
-    if not catalog_ready then
-        if dirty_meta then save_meta_now() end
-        return
+local function update_period()
+    if not period_read then
+        local p, err = plugin.storage.get("period")
+        if err then return end
+        period_read = true
+        if not period_dirty and VALID_PERIODS[p] then meta.period, refresh_due = p, true end
     end
-    if not dirty_meta and not next(dirty_t_shards) and not next(dirty_a_shards) and not next(dirty_months) then
-        return
+    if period_dirty and os.time() >= period_dirty then
+        if save("period", meta.period) then period_dirty = nil
+        else period_dirty = os.time() + C.RETRY_INTERVAL end
     end
-    local cur_ym = ym_key(today_parts())
-    local budget, written = flush_all and 1000 or 2, 0
-    for sh in pairs(dirty_t_shards) do
-        if written >= budget then return end
-        if storage_set_with_eviction("t:" .. sh, serialize_t_shard(sh), cur_ym) then dirty_t_shards[sh] = nil end
-        written = written + 1
-    end
-    for sh in pairs(dirty_a_shards) do
-        if written >= budget then return end
-        if storage_set_with_eviction("a:" .. sh, serialize_a_shard(sh), cur_ym) then dirty_a_shards[sh] = nil end
-        written = written + 1
-    end
-    for ym in pairs(dirty_months) do
-        if written >= budget then return end
-        local val = serialize_month(ym)
-        if val ~= "" then
-            meta.months[ym] = true; dirty_meta = true
-            if storage_set_with_eviction("m:" .. ym, val, cur_ym) then dirty_months[ym] = nil end
-        else
-            dirty_months[ym] = nil
+end
+
+local function credit(tid, plays, sec)
+    meta.all_sec = meta.all_sec + sec
+    meta.all_plays = meta.all_plays + plays
+    local first = not all_ps[tid]
+    add_all_time_counters(tid, plays, sec)
+    if (first or plays > 0) and is_local_path(tr_path[tid]) then
+        local aid = get_aid(tid)
+        local entry = artist_index[aid]
+        if not entry then artist_index[aid] = tid; return end
+        if type(entry) == "number" then
+            if entry == tid then return end
+            entry = { tr_path[entry], best = entry }
+            artist_index[aid] = entry
         end
-        written = written + 1
+        if first and #entry < 5 then entry[#entry + 1] = tr_path[tid] end
+        if not entry.best or (all_ps[tid] >> 38) > (all_ps[entry.best] >> 38) then entry.best = tid end
     end
-    if dirty_meta and storage_set_with_eviction("meta", serialize_meta(), cur_ym) then
-        dirty_meta = false
-    end
-    last_flush_wall = os.time()
 end
 
---------------------------------------------------------------------------------
--- Track creation (deferred >= 10 s) & delta recording
---------------------------------------------------------------------------------
-ensure_track = function(rkey, path, title, artist, album, album_artist, is_remote, known_lib_id)
-    local lpath = (not is_remote and is_local_path(path)) and path or nil
-    local tid = lookup_tid(rkey, lpath)
-    local lib_id, aa = known_lib_id or 0, album_artist or ""
-    if lpath then
-        local cur_lib = tid and get_lib(tid) or 0
-        local cur_aa = tid and (tr_aa[tid] or "") or ""
-        if cur_lib > 0 and (aa ~= "" or cur_aa ~= "") then
-            lib_id = cur_lib
-            if aa == "" then aa = cur_aa end
+-- Day and month rows use the same packed counters as all_ps in memory.
+local function encode(rows, mask, order)
+    local lines = mask and { "days=" .. mask } or {}
+    for tid, ps in pairs(rows) do
+        lines[#lines + 1] = table.concat({
+            ps >> 38, ps & 0x3FFFFFFFFF, esc(tr_path[tid]), esc(tr_title[tid]),
+            esc(track_artist_name(tid)), esc(album_name(get_albid(tid))),
+            esc(tr_aa[tid]), get_lib(tid), esc(tr_rkey[tid]),
+        }, "\t")
+        if order then order[#order + 1] = tid end
+        if mask then checkpoint() end
+    end
+    return table.concat(lines, "\n")
+end
+
+local function decode(raw, rows, count)
+    for line in raw:gmatch("[^\n]+") do
+        local p, s, path, title, artist, album, aa, lib, rk =
+            line:match("^(%d+)\t(%d+)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t(-?%d+)\t(.*)$")
+        if p then
+            path, rk = unesc(path), rk ~= "" and unesc(rk) or nil
+            local tid = lookup_tid(rk, not rk and path)
+            if not tid then
+                tid = meta.next_id
+                register_track(tid, path, unesc(title), unesc(artist), unesc(album), unesc(aa), tonumber(lib), rk)
+            end
+            p, s = tonumber(p), tonumber(s)
+            if rows then rows[tid] = (rows[tid] or 0) + (p << 38) + s end
+            if count then credit(tid, p, s) end
+        end
+        checkpoint()
+    end
+end
+
+local function day_bit(date) return 1 << (tonumber(date:sub(9)) - 1) end
+
+local function part_key(base, part)
+    return base .. (part == 1 and "" or string.format(":%04d", part))
+end
+
+local VALUE_LIMIT = 256 * 1024
+local function split_part(value, prefix)
+    local stop = value:sub(1, VALUE_LIMIT - #prefix + 1):match("^.*()\n")
+    if stop and stop > 1 then return prefix .. value:sub(1, stop - 1), value:sub(stop + 1) end
+end
+
+local function load_month(ym)
+    if merged[ym] then return true end
+    local key = "m:" .. ym
+    local raw, err = plugin.storage.get(key, "")
+    if err then return false end
+    local mask = tonumber(raw:match("^days=(%d+)"))
+    if mask then
+        keys[key] = true
+        decode(raw, nil, true)
+    end
+    merged[ym] = mask or 0
+    return true
+end
+
+-- Keep saved counters packed. Only unsaved samples need a mutable table.
+local pending, day_writes = {}, {}
+local function pack_day(rows)
+    local buf = {}
+    for tid, ps in pairs(rows) do buf[#buf + 1] = string.pack("I4J", tid, ps) end
+    return table.concat(buf)
+end
+
+local function each_day(date, fn, tail, saved_only)
+    local day = days[date] or {}
+    for i = tail and #day or 1, #day do
+        local data = day[i]
+        for pos = 1, #data, 12 do
+            local tid, ps = string.unpack("I4J", data, pos)
+            fn(tid, ps)
+        end
+    end
+    if not saved_only then
+        for tid, ps in pairs(pending[date] or {}) do fn(tid, ps) end
+    end
+end
+
+local function delete_day(date, n)
+    for i = n, 1, -1 do
+        if not remove_key(part_key("d:" .. date, i)) then return false end
+        coroutine.yield()
+    end
+    return true
+end
+
+local function load_day(date, keep_empty)
+    if loaded[date] then return true end
+    local ym = date:sub(1, 7)
+    if not load_month(ym) then return false end
+    local chunks = {}
+    while true do
+        local key = part_key("d:" .. date, #chunks + 1)
+        local raw, err = plugin.storage.get(key, "")
+        if err then return false end
+        if raw == "" then break end
+        keys[key], chunks[#chunks + 1] = true, raw
+        checkpoint()
+    end
+    if #chunks > 0 then
+        if (merged[ym] & day_bit(date) ~= 0) ~= (chunks[1]:match("^again\n") ~= nil) then
+            if not delete_day(date, #chunks) then return false end
         else
-            local ok, md = pcall(plugin.get_track_metadata, path)
-            if ok and type(md) == "table" then
-                if md.id and md.id > 0 then lib_id = md.id end
-                if md.album_artist and md.album_artist ~= "" then aa = md.album_artist end
+            days[date] = {}
+            for i, raw in ipairs(chunks) do
+                local rows = {}
+                decode(raw, rows, true)
+                days[date][i] = pack_day(rows)
             end
         end
     end
-    if tid then
-        local changed, group_changed = false, false
-        local aid, albid, cur_lib = get_aid(tid), get_albid(tid), get_lib(tid)
-        if title and title ~= "" and tr_title[tid] ~= title then tr_title[tid] = title; changed = true end
-        local cur_art = artist_names[aid] or ""
-        if artist and artist ~= "" and cur_art ~= artist then
-            aid = intern_artist(artist); cur_art = artist; changed = true; group_changed = true
-        end
-        local cur_alb = albid > 0 and (album_names[albid] or "") or ""
-        local eff_alb = (album and album ~= "") and album or cur_alb
-        if eff_alb ~= cur_alb then changed = true; group_changed = true end
-        local norm_aa = (aa ~= "" and aa ~= cur_art) and aa or nil
-        if aa ~= "" and tr_aa[tid] ~= norm_aa then tr_aa[tid] = norm_aa; changed = true; group_changed = true end
-        local packed_lib = (lib_id > 0 and lib_id <= C.MAX_PACKED_LIB_ID) and lib_id or 0
-        if packed_lib > 0 and cur_lib ~= packed_lib then cur_lib = packed_lib; changed = true end
-        if group_changed then
-            albid = intern_album(eff_alb, tr_aa[tid] or cur_art)
-            tr_ids[tid] = pack_ids(aid, albid, cur_lib)
-            rebuild_all_time_counters()
-            invalidate_summaries()
-        elseif changed then
-            tr_ids[tid] = pack_ids(aid, albid, cur_lib)
-        end
-        if changed then dirty_t_shards[tid % C.TRACK_SHARDS] = true end
-        return tid
-    end
-    if meta.next_id > C.MAX_TRACK_ID then
-        if not bg_loader.tid_limit_logged then
-            bg_loader.tid_limit_logged = true
-            print("[ListeningStats] track ID limit reached (" .. C.MAX_TRACK_ID .. "); new tracks will not be recorded")
-        end
-        return nil
-    end
-    tid = meta.next_id
-    meta.next_id = tid + 1
-    dirty_meta = true
-    register_track(tid, path, title, artist, album, aa, lib_id, rkey)
-    dirty_t_shards[tid % C.TRACK_SHARDS] = true
-    return tid
+    if days[date] or keep_empty then loaded[date] = true end
+    return true
 end
 
-record_delta_on_day = function(tid, add_sec, add_play, y, m, d)
-    if add_sec <= 0 and add_play <= 0 then return end
-    local ym = ym_key(y, m)
-    local mb = load_month(ym, true)
-    local arr = mb.days[d]
-    if not arr then arr = {}; mb.days[d] = arr end
-    local found = false
-    for i = 1, #arr do
-        local v = arr[i]
-        if (v >> 43) == tid then
-            arr[i] = pack_m(tid, ((v >> 27) & 0xFFFF) + add_play, (v & 0x7FFFFFF) + add_sec)
-            found = true
-            break
+local function save_day(date)
+    if not months or not loaded[date] then
+        dirty[date] = 0
+        return
+    end
+    local ym = date:sub(1, 7)
+    if fold_retry[ym] == date then return end
+    if not months[ym] then
+        local now = os.time()
+        if reset or (retry_range and now < retry_range) then
+            dirty[date] = retry_range or 0
+            return
+        end
+        local index = { ym }
+        for month in pairs(months) do index[#index + 1] = month end
+        table.sort(index)
+        local _, err
+        if retry_range then _, err = plugin.storage.get("range") end
+        if err or not save("range", table.concat(index, " ")) then
+            retry_range = now + C.RETRY_INTERVAL
+            dirty[date] = retry_range
+            return
+        end
+        months[ym], retry_range = true, nil
+    end
+    local base = "d:" .. date
+    local day = days[date] or {}
+    local attempt = day_writes[date]
+    if attempt then
+        local key = part_key(base, attempt.part)
+        local _, err = plugin.storage.get(key)
+        if err or not save(key, attempt.value) then
+            dirty[date] = os.time() + C.RETRY_INTERVAL
+            return
+        end
+        day[attempt.part], days[date], day_writes[date] = attempt.packed, day, nil
+        local pending_rows = pending[date]
+        for pos = 1, #attempt.delta, 12 do
+            local tid, ps = string.unpack("I4J", attempt.delta, pos)
+            local left = pending_rows[tid] - ps
+            pending_rows[tid] = left ~= 0 and left or nil
+        end
+        if next(pending_rows) then dirty[date] = 0
+        else pending[date], dirty[date] = nil, nil end
+        return
+    end
+    local prefix = merged[ym] & day_bit(date) ~= 0 and "again\n" or ""
+    local rows = {}
+    if #day > 0 then
+        each_day(date, function(tid, ps) rows[tid] = (rows[tid] or 0) + ps end, true)
+    else rows = pending[date] end
+    local part, value = math.max(1, #day), prefix .. encode(rows)
+    local partial
+    if #value > VALUE_LIMIT then
+        part, rows = #day + 1, pending[date]
+        local order = {}
+        local raw = encode(rows, nil, order)
+        value = prefix .. raw
+        if #value > VALUE_LIMIT then
+            value = split_part(raw, prefix)
+            if value then
+                partial = {}
+                local i = 0
+                for _ in value:sub(#prefix + 1):gmatch("[^\n]+") do
+                    i = i + 1
+                    local tid = order[i]
+                    partial[tid] = rows[tid]
+                end
+                rows = partial
+            end
         end
     end
-    if not found then arr[#arr + 1] = pack_m(tid, add_play, add_sec) end
-    if add_sec > 0 then
-        meta.all_sec = meta.all_sec + add_sec
-        live_sec_unrendered = live_sec_unrendered + add_sec
-        for _, scache in pairs(summary_cache) do scache.total_sec = scache.total_sec + add_sec end
+    if not value then warn_save() end
+    local packed = value and pack_day(rows)
+    if packed and save(part_key(base, part), value) then
+        day[part], days[date] = packed, day
+        if partial then
+            for tid in pairs(partial) do pending[date][tid] = nil end
+            dirty[date] = 0
+        else
+            pending[date], dirty[date] = nil, nil
+        end
+    else
+        if packed then
+            -- A failed sync can leave the new value visible. Retry the same part.
+            day_writes[date] = {
+                part = part, value = value, packed = packed,
+                delta = part > #day and packed or pack_day(pending[date]),
+            }
+        end
+        dirty[date] = os.time() + C.RETRY_INTERVAL
     end
-    if add_play > 0 then meta.all_plays = meta.all_plays + add_play end
-    add_all_time_counters(tid, add_play, add_sec)
-    meta.months[ym] = true
-    dirty_months[ym] = true
-    dirty_a_shards[tid % C.ALL_SHARDS] = true
-    dirty_meta = true
-    if add_play > 0 then invalidate_summaries() end
 end
+
+local function flush_today()
+    local date = os.date("%Y-%m-%d")
+    local state = dirty[date]
+    if state == true or (state and os.time() >= state) then save_day(date) end
+end
+
+local function history_dates(index)
+    return coroutine.wrap(function()
+        for i = #index, 1, -1 do
+            local ym = index[i]
+            local y, m = tonumber(ym:sub(1, 4)), tonumber(ym:sub(6, 7))
+            local count = civil_to_days(y + m // 12, m % 12 + 1, 1) - civil_to_days(y, m, 1)
+            for day = count, 1, -1 do coroutine.yield(string.format("%s-%02d", ym, day)) end
+        end
+    end)
+end
+
+local function fold_day(ym, date)
+    local key = "m:" .. ym
+    local value, err = plugin.storage.get(key, "")
+    if err then return end
+    local stored = tonumber(value:match("^days=(%d+)"))
+    -- Toggling also handles days reopened after a clock change.
+    local mask = merged[ym] ~ day_bit(date)
+    -- A failed sync can leave this exact fold visible. Write it again before deleting.
+    if stored ~= mask then
+        merging = ym
+        local rows = {}
+        if stored then decode(value, rows, false) end
+        each_day(date, function(tid, ps)
+            rows[tid] = (rows[tid] or 0) + ps
+            checkpoint()
+        end, false, true)
+        value = encode(rows, mask)
+        checkpoint()
+        if not merging then return end
+        merging = nil
+        if #value > VALUE_LIMIT then
+            full_months[ym] = true
+            return
+        end
+    end
+    if not save(key, value) then
+        fold_retry[ym] = date
+        return
+    end
+    local count = #days[date]
+    merged[ym], fold_retry[ym], days[date], loaded[date] = mask, nil, nil, nil
+    coroutine.yield()
+    delete_day(date, count)
+    return true
+end
+
+local function maintain_history()
+    local cutoff = string.format("%04d-%02d-%02d", days_to_civil(civil_to_days(today_parts()) - 365))
+    local groups = {}
+    for date in pairs(days) do
+        local ym = date:sub(1, 7)
+        if fold_retry[ym] == date or (date < cutoff and not full_months[ym]) then
+            groups[ym] = groups[ym] or {}
+            table.insert(groups[ym], date)
+        end
+    end
+    for ym, dates in pairs(groups) do
+        local retry = fold_retry[ym]
+        if not retry or fold_day(ym, retry) then
+            table.sort(dates)
+            for _, date in ipairs(dates) do
+                if date ~= retry and (dirty[date] or not fold_day(ym, date)) then break end
+                checkpoint()
+            end
+        end
+        checkpoint()
+    end
+end
+
+local function background()
+    local index = {}
+    repeat
+        local value, err = plugin.storage.get("range", "")
+        if err and reset then
+            reset = nil
+            plugin.show_toast(tr("Could not save statistics"), 3000)
+        end
+        if err then coroutine.yield()
+        else
+            months = {}
+            if value ~= "" then keys.range = true end
+            for ym in value:gmatch("%S+") do
+                if ym:match("^%d%d%d%d%-%d%d$") then
+                    months[ym], index[#index + 1] = true, ym
+                end
+            end
+        end
+    until months
+    -- Older days may still need merging after time away or a failed write.
+    local dates, retry, pending = history_dates(index), {}, {}
+    local checked_day, next_check, last_today
+    while true do
+        local today = os.date("%Y-%m-%d")
+        if last_today and last_today ~= today and not days[last_today] and not dirty[last_today] then
+            loaded[last_today] = nil
+        end
+        last_today = today
+        local ready = load_day(today, true)
+        for date in pairs(dirty) do ready = load_day(date, true) and ready end
+        if dates or #retry > 0 or #pending > 0 then
+            for i = 1, 8 do
+                local date = dates and dates() or table.remove(retry)
+                if not date then
+                    dates, retry, pending = nil, pending, {}
+                    if not catalog_ready then
+                        invalidate_summaries()
+                        catalog_ready, refresh_due = true, true
+                    end
+                    break
+                end
+                if not load_day(date) then pending[#pending + 1] = date
+                elseif catalog_ready then invalidate_summaries(); refresh_due = true end
+                checkpoint()
+            end
+            collectgarbage("step", 128)
+        end
+        if reset and not dates then
+            if ready and #retry + #pending == 0 then return reset() end
+            reset = nil
+            plugin.show_toast(tr("Could not save statistics"), 3000)
+        end
+        if catalog_ready and (checked_day ~= today or os.time() >= next_check) then
+            maintain_history()
+            checked_day, next_check = today, os.time() + C.RETRY_INTERVAL
+        end
+        coroutine.yield()
+    end
+end
+
+local worker = coroutine.create(background)
 
 --------------------------------------------------------------------------------
 -- Playback tracking engine
@@ -1103,7 +932,7 @@ local function start_session(title, artist, album, duration, provider, track_id,
     local remote = is_remote_track(path, provider)
     local rkey, lpath = track_key_for_lookup(path, eff_title, eff_artist, provider, track_id, remote)
     session = {
-        tid = catalog_ready and lookup_tid(rkey, lpath) or nil,
+        tid = lookup_tid(rkey, lpath),
         rkey = rkey, path = path, title = eff_title, artist = eff_artist, album = album or "",
         is_remote = remote, duration = tonumber(duration) or 0,
         active = not picked_up or (plugin.is_playing() == true and plugin.is_paused() ~= true),
@@ -1113,7 +942,7 @@ local function start_session(title, artist, album, duration, provider, track_id,
 end
 
 local function commit_or_credit_session(dt, cur_pos)
-    if not session or session.untracked or dt <= 0 then return end
+    if not session or dt <= 0 then return end
     if dt > C.SAMPLE_CAP then dt = C.SAMPLE_CAP end
     if cur_pos ~= nil and session.last_pos ~= nil and dt >= 2 and math.abs(cur_pos - session.last_pos) < 0.05 then
         return
@@ -1121,45 +950,35 @@ local function commit_or_credit_session(dt, cur_pos)
     session.listened = session.listened + dt
     local dur = session.duration
     local threshold = (dur and dur > 0) and math.min(dur / 2, 240) or 30
-    local y, m, d = today_parts()
-
     if not session.tid then
         session.uncommitted_sec = session.uncommitted_sec + dt
         if session.listened < C.MIN_TRACK_CATALOG_SEC then return end
-        local add_play = (not session.counted and session.listened >= threshold) and 1 or 0
-        if add_play == 1 then session.counted = true end
-        local sec = session.uncommitted_sec
-        session.uncommitted_sec = 0
-        if catalog_ready then
-            local tid = ensure_track(session.rkey, session.path, session.title, session.artist,
-                                     session.album, "", session.is_remote, 0)
-            if tid then
-                session.tid = tid
-                record_delta_on_day(tid, sec, add_play, y, m, d)
-            else
-                session.untracked = true
-            end
-        else
+        session.tid = lookup_tid(session.rkey, not session.is_remote and session.path)
+        if not session.tid then
             local lib_id, aa = 0, ""
-            if not session.is_remote and is_local_path(session.path) then
+            if not session.is_remote then
                 local ok, md = pcall(plugin.get_track_metadata, session.path)
-                if ok and type(md) == "table" then
-                    if md.id and md.id > 0 then lib_id = md.id end
-                    if md.album_artist and md.album_artist ~= "" then aa = md.album_artist end
-                end
+                if ok and md then lib_id, aa = md.id or 0, md.album_artist or "" end
             end
-            pending_deltas[#pending_deltas + 1] = {
-                rkey = session.rkey, path = session.path, title = session.title, artist = session.artist,
-                album = session.album, album_artist = aa, is_remote = session.is_remote,
-                lib_id = lib_id, sec = sec, plays = add_play, y = y, m = m, d = d,
-            }
+            session.tid = meta.next_id
+            register_track(session.tid, session.path, session.title, session.artist, session.album, aa, lib_id, session.rkey)
         end
-        return
+        dt, session.uncommitted_sec = session.uncommitted_sec, 0
     end
-
-    local add_play = (not session.counted and session.listened >= threshold) and 1 or 0
-    if add_play == 1 then session.counted = true end
-    record_delta_on_day(session.tid, dt, add_play, y, m, d)
+    local play = (not session.counted and session.listened >= threshold) and 1 or 0
+    if play == 1 then session.counted = true end
+    local date, tid = os.date("%Y-%m-%d"), session.tid
+    local rows = pending[date] or {}
+    pending[date] = rows
+    -- A clock change can put a live sample in a month being merged.
+    if merging == date:sub(1, 7) then merging = nil end
+    rows[tid] = (rows[tid] or 0) + (play << 38) + dt
+    -- A number schedules a retry. Live samples wait for the track to end.
+    dirty[date] = dirty[date] or true
+    credit(tid, play, dt)
+    live_sec_unrendered = live_sec_unrendered + dt
+    for _, cached in pairs(summary_cache) do cached.total_sec = cached.total_sec + dt end
+    if play == 1 then invalidate_summaries() end
 end
 
 local function sample_session(allow_credit, closing)
@@ -1178,6 +997,7 @@ local function sample_session(allow_credit, closing)
             session.last_pos = prog.position or session.last_pos
             session.last_wall = now
             session.active = playing_now and not eof
+            if eof and not closing then session = nil; flush_today() end
             return
         end
         if closing and allow_credit and session.active and dt > 0 then commit_or_credit_session(dt, nil) end
@@ -1185,7 +1005,8 @@ local function sample_session(allow_credit, closing)
         session.active = false
         return
     end
-    local playing_now = (plugin.is_playing() == true) and (plugin.is_paused() ~= true)
+    local paused = plugin.is_paused() == true
+    local playing_now = plugin.is_playing() == true and not paused
     local dur = tonumber(plugin.get_duration()) or 0
     if dur > 0 and session.duration <= 0 then session.duration = dur end
     local pos = tonumber(plugin.get_position())
@@ -1194,7 +1015,9 @@ local function sample_session(allow_credit, closing)
     end
     if pos ~= nil then session.last_pos = pos end
     session.last_wall = now
+    local finished = session.active and not playing_now and not paused
     session.active = playing_now
+    if finished and not closing then flush_today() end
 end
 
 local render_main, main_handle
@@ -1244,64 +1067,28 @@ local function top_k_ids(plays_tbl, sec_tbl, name_fn, k, filter_fn)
     return heap
 end
 
-local function period_window(period)
-    local y, m, d = today_parts()
-    local today_serial = civil_to_days(y, m, d)
-    local span = (period == "week") and 7 or (period == "month" and 30 or 365)
-    local sy, sm, sd = days_to_civil(today_serial - (span - 1))
-    return y, m, d, today_serial, sy, sm, sd
-end
-
--- Iterates every (tid, plays, sec) in a rolling period across cached months.
-local function for_each_period_slice(period, load_budget_sec, fn)
-    local y, m, d, _, sy, sm, sd = period_window(period)
-    local t0, partial = load_budget_sec and os.clock() or nil, false
-    local cy, cm = sy, sm
-    while cy < y or (cy == y and cm <= m) do
-        local ym = ym_key(cy, cm)
-        if meta.months[ym] then
-            local mb = month_cache[ym]
-            if not mb then
-                if t0 and (os.clock() - t0) >= load_budget_sec then partial = true; break end
-                mb = load_month(ym, false)
-                if t0 and (os.clock() - t0) >= load_budget_sec then partial = true end
-            end
-            local is_start = (cy == sy and cm == sm)
-            local is_end = (cy == y and cm == m)
-            if not mb.boundary then
-                local flat = mb.flat
-                for i = 1, #flat do
-                    local v = flat[i]
-                    fn(v >> 43, (v >> 27) & 0xFFFF, v & 0x7FFFFFF)
-                end
-            else
-                local d_from = is_start and sd or 1
-                local d_to = is_end and d or 31
-                for day = d_from, d_to do
-                    local arr = mb.days[day]
-                    if arr then
-                        for i = 1, #arr do
-                            local v = arr[i]
-                            fn(v >> 43, (v >> 27) & 0xFFFF, v & 0x7FFFFFF)
-                        end
-                    end
-                end
-            end
-            if partial then break end
+local function for_each_period_slice(period, fn)
+    local today = civil_to_days(today_parts())
+    local span = period == "week" and 7 or (period == "month" and 30 or 365)
+    for serial = today - span + 1, today do
+        local date = string.format("%04d-%02d-%02d", days_to_civil(serial))
+        if days[date] or pending[date] then
+            each_day(date, function(tid, ps) fn(tid, ps >> 38, ps & 0x3FFFFFFFFF) end)
         end
-        cm = cm + 1
-        if cm > 12 then cm = 1; cy = cy + 1 end
     end
-    return partial
 end
 
 local function artist_name_by_id(aid) return artist_names[aid] or "" end
-local function album_sort_key(albid) return (album_names[albid] or "") .. "\0" .. (album_artists[albid] or "") end
+local function album_sort_key(albid) return (album_name(albid) or "") .. "\0" .. (album_artist(albid) or "") end
 local function song_sort_key(tid) return (tr_title[tid] or "") .. "\0" .. track_artist_name(tid) end
 
-local function compute_period_summary(period, load_budget_sec)
-    load_catalog_with_budget(load_budget_sec or C.OPEN_LOAD_BUDGET_SEC)
-    local _, _, _, today_serial = period_window(period)
+-- Rolling periods can visit dense IDs in reverse order.
+local function counters()
+    return table.create(meta.next_id)
+end
+
+local function compute_period_summary(period)
+    local today_serial = civil_to_days(today_parts())
     local cached = summary_cache[period]
     if cached and cached.ver == plays_version and cached.day == today_serial then return cached end
 
@@ -1324,9 +1111,9 @@ local function compute_period_summary(period, load_budget_sec)
 
     local total_sec, total_plays = 0, 0
     local song_count, album_count, artist_count = 0, 0, 0
-    local seen_song, seen_alb, art_plays, art_sec = {}, {}, {}, {}
+    local seen_song, seen_alb, art_plays, art_sec = counters(), counters(), counters(), counters()
 
-    local partial = for_each_period_slice(period, load_budget_sec or C.SWITCH_LOAD_BUDGET_SEC, function(tid, p, sc)
+    for_each_period_slice(period, function(tid, p, sc)
         total_sec = total_sec + sc
         total_plays = total_plays + p
         if p > 0 and tr_path[tid] then
@@ -1354,18 +1141,17 @@ local function compute_period_summary(period, load_budget_sec)
         song_count = song_count, album_count = album_count, artist_count = artist_count,
         top3 = top3,
     }
-    if catalog_ready and not partial then summary_cache[period] = res end
+    if catalog_ready then summary_cache[period] = res end
     return res
 end
 
 local function build_top_artists(period)
-    load_all_catalog_sync()
     local ap, as
     if period == "all" then
         ap, as = all_artist_plays, all_artist_sec
     else
-        ap, as = {}, {}
-        for_each_period_slice(period, nil, function(tid, p, sc)
+        ap, as = counters(), counters()
+        for_each_period_slice(period, function(tid, p, sc)
             if p > 0 and tr_path[tid] then
                 local aid = get_aid(tid)
                 if aid > 0 then
@@ -1385,8 +1171,7 @@ local function build_top_artists(period)
 end
 
 local function build_top_albums(period)
-    load_all_catalog_sync()
-    local alp, als, top_tid, top_p = {}, {}, {}, {}
+    local alp, als, top_tid, top_p = counters(), counters(), counters(), counters()
     local function acc_track(tid, p, sc)
         local albid = p > 0 and tr_path[tid] and get_albid(tid) or 0
         if albid > 0 then
@@ -1401,7 +1186,7 @@ local function build_top_albums(period)
     if period == "all" then
         for tid, ps in pairs(all_ps) do acc_track(tid, ps >> 38, ps & 0x3FFFFFFFFF) end
     else
-        for_each_period_slice(period, nil, acc_track)
+        for_each_period_slice(period, acc_track)
     end
     local ids = top_k_ids(alp, als, album_sort_key, C.MAX_LIST_ROWS)
     local out = {}
@@ -1409,8 +1194,8 @@ local function build_top_albums(period)
         local albid = ids[i]
         out[i] = {
             albid = albid,
-            name = album_names[albid] or "",
-            album_artist = album_artists[albid] or "",
+            name = album_name(albid) or "",
+            album_artist = album_artist(albid) or "",
             plays = alp[albid] or 0,
             top_tid = top_tid[albid],
         }
@@ -1419,13 +1204,12 @@ local function build_top_albums(period)
 end
 
 local function build_top_songs(period, filter_aid)
-    load_all_catalog_sync()
     local ps_tbl
     if period == "all" then
         ps_tbl = all_ps
     else
-        ps_tbl = {}
-        for_each_period_slice(period, nil, function(tid, p, sc)
+        ps_tbl = counters()
+        for_each_period_slice(period, function(tid, p, sc)
             if (p > 0 or sc > 0) and tr_path[tid] and (not filter_aid or get_aid(tid) == filter_aid) then
                 local cur = ps_tbl[tid] or 0
                 local np = (cur >> 38) + p
@@ -1447,22 +1231,11 @@ local function build_top_songs(period, filter_aid)
     return out
 end
 
-local function find_artist_sample_tracks(aid, max_n)
-    local best_tid, best_p, paths = nil, -1, {}
-    for tid, pth in pairs(tr_path) do
-        if get_aid(tid) == aid and is_local_path(pth) then
-            local p = (all_ps[tid] or 0) >> 38
-            if p > best_p then best_p, best_tid = p, tid end
-            if #paths < max_n then paths[#paths + 1] = pth end
-        end
-    end
-    return best_tid, paths
-end
-
 --------------------------------------------------------------------------------
 -- Unified async artwork & avatar resolution (batched UI refresh, disk-cached)
 --------------------------------------------------------------------------------
 local ART = {
+    generation = 0, probes = {}, song_pending = {},
     cache_dir_ready = false,
     cover_cache = {}, album_cover_cache = {}, bmp_bin_cache = {},
     cover_waiters = {}, bmp_waiters = {},
@@ -1496,7 +1269,7 @@ end
 local function track_album_cache_key(tid)
     local albid = get_albid(tid)
     if albid <= 0 or not is_local_path(tr_path[tid]) then return nil end
-    return (album_artists[albid] or "") .. "\0" .. (album_names[albid] or "")
+    return (album_artist(albid) or "") .. "\0" .. (album_name(albid) or "")
 end
 
 local function cover_bin_path(akey, fallback)
@@ -1510,24 +1283,10 @@ local function resolve_lib_id(tid)
     if lid > 0 then return lid end
     if lid == -1 then return 0 end
     local aid, albid = get_aid(tid), get_albid(tid)
-    local ok, md = pcall(plugin.get_track_metadata, path)
-    if ok and type(md) == "table" and md.id and md.id > 0 then
-        local aa_changed = false
-        if md.album_artist and md.album_artist ~= "" and not tr_aa[tid] and md.album_artist ~= track_artist_name(tid) then
-            tr_aa[tid] = md.album_artist
-            if albid > 0 then albid = intern_album(album_names[albid], md.album_artist) end
-            aa_changed = true
-        end
-        if md.id <= C.MAX_PACKED_LIB_ID or aa_changed then
-            tr_ids[tid] = pack_ids(aid, albid, md.id)
-            dirty_t_shards[tid % C.TRACK_SHARDS] = true
-        end
-        return md.id
-    end
     local filters = {}
     local art = track_artist_name(tid)
     if art ~= "" then filters.artist = art end
-    if albid > 0 and album_names[albid] ~= "" then filters.album = album_names[albid] end
+    if albid > 0 and album_name(albid) ~= "" then filters.album = album_name(albid) end
     if next(filters) then
         local ok2, songs = pcall(plugin.library_get_songs, 0, 100, filters)
         if ok2 and type(songs) == "table" then
@@ -1535,7 +1294,6 @@ local function resolve_lib_id(tid)
                 if songs[i].path == path and songs[i].id and songs[i].id > 0 then
                     if songs[i].id <= C.MAX_PACKED_LIB_ID then
                         tr_ids[tid] = pack_ids(aid, albid, songs[i].id)
-                        dirty_t_shards[tid % C.TRACK_SHARDS] = true
                     end
                     return songs[i].id
                 end
@@ -1549,7 +1307,7 @@ end
 local flush_ui_batch, pump_cover_queue, pump_thumb_queue
 
 local function queues_idle()
-    return ART.cover_in_flight == 0 and #ART.cover_queue == 0 and not ART.thumb_in_flight and #ART.thumb_queue == 0
+    return #ART.probes == 0 and ART.cover_in_flight == 0 and #ART.cover_queue == 0 and not ART.thumb_in_flight and #ART.thumb_queue == 0
 end
 
 local function mark_icon_ready(did_resolve)
@@ -1602,6 +1360,32 @@ local function enqueue_cover_job(tid, artist_name)
     pump_cover_queue()
 end
 
+-- Resume at most eight SD probes per tick, even on a long list.
+local function queue_probe(fn)
+    ART.probes[#ART.probes + 1] = fn
+end
+
+local function pump_probes()
+    for i = 1, 8 do
+        local job = ART.play or ART.probes[1]
+        if not job or os.clock() >= deadline then break end
+        if type(job) == "function" then
+            job = coroutine.create(job)
+            ART.probes[1] = job
+        end
+        local ok, err = coroutine.resume(job)
+        if not ok then error(err) end
+        if coroutine.status(job) == "dead" then
+            if job == ART.probes[1] then table.remove(ART.probes, 1) else ART.play = nil end
+        end
+    end
+end
+
+local function probe_file(path)
+    coroutine.yield()
+    return file_exists(path)
+end
+
 -- LVGL's streaming BMP decoder cannot be scaled by pill_row_apply_icon(), so
 -- convert library albumart .bmp files once into cached .bin thumbnails.
 local function convert_bmp_cover(bmp_path, tid)
@@ -1612,7 +1396,7 @@ local function convert_bmp_cover(bmp_path, tid)
         return
     end
     local dest = cover_bin_path(track_album_cache_key(tid), bmp_path)
-    if file_exists(dest) then
+    if probe_file(dest) then
         local resolved = abs_icon_path(dest)
         ART.bmp_bin_cache[bmp_path] = resolved
         resolve_cover(tid, resolved)
@@ -1650,12 +1434,14 @@ pump_cover_queue = function()
     while ART.cover_in_flight < C.MAX_COVER_IN_FLIGHT and #ART.cover_queue > 0 do
         local job = table.remove(ART.cover_queue, 1)
         ART.cover_in_flight = ART.cover_in_flight + 1
+        local generation = ART.generation
         local ok, queued, err = pcall(plugin.library_album_cover_async, job.lib_id, 72, function(bmp_path, cb_err)
+            if generation ~= ART.generation then return end
             ART.cover_in_flight = math.max(0, ART.cover_in_flight - 1)
             if bmp_path and bmp_path ~= "" and not cb_err then
                 local abs_p = abs_icon_path(bmp_path)
                 if abs_p:lower():sub(-4) == ".bmp" then
-                    convert_bmp_cover(abs_p, job.tid)
+                    queue_probe(function() convert_bmp_cover(abs_p, job.tid) end)
                 else
                     resolve_cover(job.tid, abs_p)
                     mark_icon_ready(true)
@@ -1679,7 +1465,9 @@ pump_thumb_queue = function()
     ensure_cache_dir()
     local job = ART.thumb_queue[1]
     ART.thumb_in_flight, ART.thumb_retry_wait = true, false
+    local generation = ART.generation
     local function handle_result(out_path, err)
+        if generation ~= ART.generation then return end
         ART.thumb_in_flight = false
         if err == "busy" and (job.retries or 0) < 3 then
             job.retries = (job.retries or 0) + 1
@@ -1704,7 +1492,7 @@ local function find_artist_image_file(paths)
         checked[dir] = true
         for i = 1, #names do
             local p = dir .. "/" .. names[i]
-            if file_exists(p) then return p end
+            if probe_file(p) then return p end
         end
     end
     for i = 1, #paths do
@@ -1724,7 +1512,7 @@ local function cached_album_bin(tid)
     if not akey then return nil end
     if ART.album_cover_cache[akey] ~= nil then return ART.album_cover_cache[akey] end
     local dest = cover_bin_path(akey, nil)
-    if file_exists(dest) then
+    if probe_file(dest) then
         local r = abs_icon_path(dest)
         ART.album_cover_cache[akey] = r
         return r
@@ -1732,52 +1520,61 @@ local function cached_album_bin(tid)
     return nil
 end
 
-local function request_artist_avatar(ent)
-    local name = ent.name or ""
-    if ART.artist_avatar_cache[name] ~= nil then return ART.artist_avatar_cache[name] or C.ICON_FALLBACK_ARTIST end
-    if ART.artist_pending[name] then return C.ICON_FALLBACK_ARTIST end
+local function probe_artist(name, aid)
     local dest = get_cache_dir() .. "/a_" .. hash16(name) .. ".bin"
-    if file_exists(dest) then
+    if probe_file(dest) then
         local r = abs_icon_path(dest)
-        ART.artist_avatar_cache[name] = r
-        return r
+        set_artist_avatar(name, r)
+        mark_icon_ready(true)
+        return
     end
-    ART.artist_pending[name] = true
-    local fallback_tid, paths = find_artist_sample_tracks(ent.aid, 5)
+    local paths = artist_index[aid] or {}
+    if type(paths) == "number" then paths = { tr_path[paths], best = paths } end
+    local fallback_tid = paths.best
     local src = find_artist_image_file(paths)
     if src then
         ART.thumb_queue[#ART.thumb_queue + 1] = { kind = "artist", key = name, src = src, dest = dest, fallback_tid = fallback_tid, retries = 0 }
         pump_thumb_queue()
-        return C.ICON_FALLBACK_ARTIST
+        return
     end
     if fallback_tid then
         local hit = cached_album_bin(fallback_tid)
         if hit then
             ART.cover_cache[fallback_tid] = hit
             set_artist_avatar(name, hit)
-            return hit
-        end
-        if ART.cover_cache[fallback_tid] ~= nil then
-            set_artist_avatar(name, ART.cover_cache[fallback_tid])
-            return ART.cover_cache[fallback_tid] or C.ICON_FALLBACK_ARTIST
+            mark_icon_ready(true)
+            return
         end
         enqueue_cover_job(fallback_tid, name)
-        return C.ICON_FALLBACK_ARTIST
+    else
+        set_artist_avatar(name, false)
     end
-    set_artist_avatar(name, false)
-    return C.ICON_FALLBACK_ARTIST
+end
+
+local function request_artist_avatar(ent)
+    local name = ent.name or ""
+    if ART.artist_avatar_cache[name] == nil and not ART.artist_pending[name] then
+        ART.artist_pending[name] = true
+        queue_probe(function() probe_artist(name, ent.aid) end)
+    end
+    return ART.artist_avatar_cache[name] or C.ICON_FALLBACK_ARTIST
 end
 
 local function request_song_cover(tid)
-    if not tid then return C.ICON_FALLBACK_ALBUM end
-    if ART.cover_cache[tid] ~= nil then return ART.cover_cache[tid] or C.ICON_FALLBACK_ALBUM end
-    local hit = cached_album_bin(tid)
-    if hit ~= nil then
-        ART.cover_cache[tid] = hit
-        return hit or C.ICON_FALLBACK_ALBUM
+    if tid and ART.cover_cache[tid] == nil and not ART.song_pending[tid] and not ART.cover_waiters[tid] then
+        ART.song_pending[tid] = true
+        queue_probe(function()
+            local hit = cached_album_bin(tid)
+            ART.song_pending[tid] = nil
+            if hit then
+                resolve_cover(tid, hit)
+                mark_icon_ready(true)
+            else
+                enqueue_cover_job(tid, nil)
+            end
+        end)
     end
-    enqueue_cover_job(tid, nil)
-    return C.ICON_FALLBACK_ALBUM
+    return ART.cover_cache[tid] or C.ICON_FALLBACK_ALBUM
 end
 
 --------------------------------------------------------------------------------
@@ -1822,9 +1619,12 @@ flush_ui_batch = function()
 end
 
 local function show_ranked_list(kind, title, entries, on_pick)
+    local generation = ART.generation
     local st = {
         kind = kind, title = title, items = entries,
-        on_select = function(idx) if entries[idx] then on_pick(entries[idx]) end end,
+        on_select = function(idx)
+            if generation == ART.generation and entries[idx] then on_pick(entries[idx]) end
+        end,
     }
     st.handle = plugin.show_list(title, build_list_rows(st), st.on_select)
     if st.handle then
@@ -1834,12 +1634,14 @@ local function show_ranked_list(kind, title, entries, on_pick)
 end
 
 local function play_song_entry(ent)
+    ART.play = nil
     local pth = tr_path[ent.tid]
     if is_local_path(pth) and file_exists(pth) then plugin.play_file(pth)
     else plugin.show_toast(tr("Track not available"), 2500) end
 end
 
 local function play_album_entry(ent)
+    ART.play = nil
     local tracks
     if ent.album_artist ~= "" and ent.name ~= "" then
         local ok, res = pcall(plugin.get_album_tracks, ent.album_artist, ent.name)
@@ -1856,14 +1658,22 @@ local function play_album_entry(ent)
     end
     if not tracks or #tracks == 0 then
         local played = {}
-        for tid, pth in pairs(tr_path) do
-            if get_albid(tid) == ent.albid and is_local_path(pth) and file_exists(pth) then
+        for tid = 1, meta.next_id - 1 do
+            local pth = tr_path[tid]
+            if get_albid(tid) == ent.albid and is_local_path(pth) then
                 played[#played + 1] = tid
             end
         end
         table.sort(played, function(a, b) return ((all_ps[a] or 0) >> 38) > ((all_ps[b] or 0) >> 38) end)
         tracks = {}
-        for i = 1, #played do tracks[i] = tr_path[played[i]] end
+        ART.play = coroutine.create(function()
+            for _, tid in ipairs(played) do
+                if probe_file(tr_path[tid]) then tracks[#tracks + 1] = tr_path[tid] end
+            end
+            if #tracks > 0 then plugin.play_list(tracks, 1)
+            else plugin.show_toast(tr("Track not available"), 2500) end
+        end)
+        return
     end
     if #tracks > 0 then plugin.play_list(tracks, 1)
     else plugin.show_toast(tr("Track not available"), 2500) end
@@ -1875,20 +1685,29 @@ local function open_top_albums() show_ranked_list("albums", tr("Top albums"), bu
 local function open_top_songs() show_ranked_list("songs", tr("Top songs"), build_top_songs(meta.period, nil), play_song_entry) end
 
 local function do_reset()
-    local keys = plugin.storage.list("")
-    if type(keys) == "table" then
-        for i = 1, #keys do plugin.storage.delete(keys[i]) end
-    end
-    meta.next_id, meta.all_sec, meta.all_plays, meta.months = 1, 0, 0, {}
-    artist_to_id, artist_names, next_artist_id = {}, {}, 0
-    album_to_id, album_names, album_artists, next_album_id = {}, {}, {}, 0
-    tr_path, tr_title, tr_ids, tr_aa, tr_rkey = {}, {}, {}, {}, {}
-    id_by_path, id_by_rkey, all_ps = {}, {}, {}
+    local queue = {}
+    for key in pairs(keys) do queue[#queue + 1] = key end
+    -- Delete days before months, last part first. Keep range until done.
+    table.sort(queue, function(a, b)
+        if a:sub(1, 1) == b:sub(1, 1) then return a > b end
+        return a:sub(1, 1) == "d" or b == "range"
+    end)
+    months, retry_range, merging, fold_retry, full_months = nil, nil, nil, {}, {}
+    meta.next_id, meta.all_sec, meta.all_plays = 1, 0, 0
+    artist_names, intern_artist = catalog()
+    albums, intern_album = catalog()
+    tr_path, intern_path, id_by_path = catalog()
+    tr_title, tr_ids, tr_aa, tr_rkey, id_by_rkey, all_ps = {}, {}, {}, {}, {}, {}
     all_song_count, all_artist_count, all_album_count = 0, 0, 0
-    all_artist_plays, all_artist_sec, all_album_plays = {}, {}, {}
-    month_cache, pending_deltas = {}, {}
-    dirty_t_shards, dirty_a_shards, dirty_months, dirty_meta = {}, {}, {}, false
-    catalog_ready, bg_loader.phase, bg_loader.tid_limit_logged = true, "done", false
+    all_artist_plays, all_artist_sec, played_albums = {}, {}, {}
+    artist_index = {}
+    days, loaded, merged, dirty, pending, day_writes = {}, {}, {}, {}, {}, {}
+    catalog_ready, warned, refresh_due = false, false, false
+    period_dirty = 0
+    ART.generation = ART.generation + 1
+    ART.play = nil
+    ART.probes, ART.song_pending, ART.list_stack = {}, {}, {}
+    ART.cover_in_flight, ART.thumb_in_flight, ART.thumb_retry_wait, ART.pending_ui_updates = 0, false, false, 0
     invalidate_summaries()
     ART.cover_cache, ART.album_cover_cache, ART.bmp_bin_cache, ART.cover_waiters, ART.bmp_waiters = {}, {}, {}, {}, {}
     ART.cover_queue, ART.artist_avatar_cache, ART.artist_pending, ART.thumb_queue = {}, {}, {}, {}
@@ -1900,17 +1719,30 @@ local function do_reset()
             session = nil
         end
     end
-    plugin.show_toast(tr("Statistics cleared"), 2000)
-    render_main(true)
+    if main_handle and plugin.is_settings_showing(main_handle) then render_main(true) end
+    for i, key in ipairs(queue) do
+        if not remove_key(key) then
+            plugin.show_toast(tr("Could not save statistics"), 3000)
+            break
+        end
+        if i % 3 == 0 then coroutine.yield() end
+    end
+    if not next(keys) then plugin.show_toast(tr("Statistics cleared"), 2000) end
+    reset, worker = nil, coroutine.create(background)
 end
 
-local function confirm_reset() plugin.show_confirmation(tr("Reset listening statistics?"), tr("Reset"), do_reset) end
+local function confirm_reset()
+    plugin.show_confirmation(tr("Reset listening statistics?"), tr("Reset"), function()
+        if worker then reset = do_reset
+        else plugin.show_toast(tr("Could not save statistics"), 3000) end
+    end)
+end
 
 local function set_period(p)
     if meta.period == p then return end
     meta.period = p
-    dirty_meta = true
-    save_meta_now()
+    period_dirty = 0
+    update_period()
     render_main(true)
 end
 
@@ -1918,18 +1750,21 @@ local PERIODS = { "week", "month", "year", "all" }
 local PERIOD_LABELS = { week = "Week", month = "Month", year = "Year", all = "All time" }
 
 render_main = function(update)
-    local summary = compute_period_summary(meta.period, update and C.SWITCH_LOAD_BUDGET_SEC or C.OPEN_LOAD_BUDGET_SEC)
+    local summary = compute_period_summary(meta.period)
     last_caption_refresh_wall, live_sec_unrendered = os.time(), 0
     local rows = {}
     if summary.total_plays == 0 then
         rows[#rows + 1] = { type = "text", label = tr("No plays in this period yet."), wrap = true }
     else
+        local generation = ART.generation
         for i = 1, #summary.top3 do
             local ent = summary.top3[i]
             rows[#rows + 1] = {
                 type = "row", icon = request_artist_avatar(ent),
                 label = display_artist(ent.name) .. " · " .. fmt_plays(ent.plays), wrap = true,
-                on_select = function() open_artist_songs(ent) end,
+                on_select = function()
+                    if generation == ART.generation then open_artist_songs(ent) end
+                end,
             }
         end
         rows[#rows + 1] = { type = "row", label = tr("All artists"), on_select = open_all_artists }
@@ -1952,26 +1787,32 @@ render_main = function(update)
         opts.tabs[i] = { label = tr(PERIOD_LABELS[p]), selected = meta.period == p, on_select = function() set_period(p) end }
     end
     local h = plugin.show_settings_list(tr("Listening stats"), rows, opts)
-    if h then main_handle = h end
+    if h then main_handle, refresh_due = h, false end
 end
 
 local function on_background_tick()
-    if session then sample_session(true, false) end
     local now = os.time()
-
-    if not catalog_ready then
-        bg_load_step()
-        if catalog_ready and main_handle and plugin.is_settings_showing(main_handle) then render_main(true) end
-    elseif bg_loader.phase ~= "done" then
-        local did = bg_load_step()
-        if did and bg_loader.phase == "done" and main_handle and plugin.is_settings_showing(main_handle) then render_main(true) end
-    elseif (now - last_flush_wall) >= C.FLUSH_INTERVAL then
-        flush_storage(false)
+    if session and (now < session.last_wall or now - session.last_wall >= C.SAMPLE_INTERVAL) then
+        sample_session(true, false)
     end
 
-    if live_sec_unrendered > 0 and (now - last_caption_refresh_wall) >= C.CAPTION_REFRESH_INTERVAL then
+    deadline = os.clock() + 0.004
+    if worker and not coroutine.resume(worker) then
+        worker, reset = nil, nil
+        plugin.show_toast(tr("Could not save statistics"), 3000)
+    end
+    update_period()
+    local today = os.date("%Y-%m-%d")
+    for date, state in pairs(dirty) do
+        if loaded[date] and ((state == true and date ~= today) or (state ~= true and now >= state)) then
+            save_day(date)
+            break
+        end
+    end
+    if refresh_due or (live_sec_unrendered > 0 and now - last_caption_refresh_wall >= C.CAPTION_REFRESH_INTERVAL) then
         if main_handle and plugin.is_settings_showing(main_handle) then render_main(true) end
     end
+    pump_probes()
     if ART.thumb_retry_wait and not ART.thumb_in_flight and #ART.thumb_queue > 0 then pump_thumb_queue() end
     if #ART.cover_queue > 0 and ART.cover_in_flight < C.MAX_COVER_IN_FLIGHT then pump_cover_queue() end
     if ART.pending_ui_updates > 0 then flush_ui_batch() end
@@ -1979,7 +1820,7 @@ end
 
 local function ensure_timer()
     if timer_handle ~= nil then return end
-    local ok, h = pcall(plugin.set_interval, C.SAMPLE_INTERVAL, on_background_tick)
+    local ok, h = pcall(plugin.set_interval, 1, on_background_tick)
     if ok and h then timer_handle = h end
 end
 
@@ -1993,15 +1834,16 @@ end
 --------------------------------------------------------------------------------
 -- Lifecycle hooks & startup
 --------------------------------------------------------------------------------
-load_meta()
+update_period()
 
 plugin.on("track_started", function(title, artist, album, duration, provider, track_id, primary_artist)
-    if session then sample_session(true, true); flush_storage(true) end
+    ART.play = nil
+    if session then sample_session(true, true); flush_today() end
     start_session(title, artist, album, duration, provider, track_id, primary_artist, false)
 end)
 
 plugin.on("paused", function()
-    if session then sample_session(true, true); session.active = false; flush_storage(true) end
+    if session then sample_session(true, true); session.active = false; flush_today() end
 end)
 
 plugin.on("resumed", function()
@@ -2013,12 +1855,13 @@ plugin.on("resumed", function()
 end)
 
 plugin.on("stopped", function()
-    if session then sample_session(true, true); session = nil; flush_storage(true) end
+    ART.play = nil
+    if session then sample_session(true, true); session = nil; flush_today() end
 end)
 
 plugin.on("suspending", function()
     if session then sample_session(true, true); session.active = false end
-    flush_storage(true)
+    flush_today()
 end)
 
 plugin.on("system_resumed", function()
