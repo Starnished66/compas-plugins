@@ -1,5 +1,5 @@
 -- The one place the plugin version lives; the index builder reads define().
-local PLUGIN_VERSION = "1.3.0"
+local PLUGIN_VERSION = "1.3.1"
 plugin.define({ id = "compas.listenbrainz_scrobbler", name = "ListenBrainz Scrobbler", version = PLUGIN_VERSION, api_min = 19 })
 
 local T = {
@@ -1476,14 +1476,16 @@ local function read_account()
     if token then return token, name ~= "" and name or nil end
   end
   local token = plugin.secrets.get("user_token")
-  if type(token) ~= "string" or token == "" then return nil, nil end
+  if type(token) ~= "string" or token == "" then
+    local unreadable = (record == nil and plugin.secrets.exists("account"))
+      or (token == nil and plugin.secrets.exists("user_token"))
+    return nil, nil, unreadable and os.time() + 30 or nil
+  end
   local name = plugin.storage.get("user_name")
   return token, (type(name) == "string" and name ~= "") and name or nil
 end
 
-local function current_token()
-  return (read_account())
-end
+local cached_token, initial_name, next_token_read = read_account()
 
 -- Stores the pair, or logs out with nil. A write can land and still return
 -- false, so success is what storage holds afterwards.
@@ -1510,7 +1512,16 @@ local function remember_user(name)
     plugin.storage.set("last_user", name)
   end
 end
-remember_user(select(2, read_account()))
+remember_user(initial_name)
+
+local function current_token()
+  if next_token_read and os.time() >= next_token_read then
+    local token, name, retry_at = read_account()
+    cached_token, next_token_read = token, retry_at
+    if token then remember_user(name) end
+  end
+  return cached_token
+end
 
 local function token_shape_ok(token)
   return type(token) == "string" and #token >= 10 and #token <= 200 and token:match("^[%w%-%.%_%~]+$") ~= nil
@@ -1617,21 +1628,36 @@ local function parse_line(line)
   }
 end
 
+-- Keep unreadable queues separate from listens waiting in RAM.
+local queues, pending = {}, {}
+local last_sent_at = plugin.storage.get("last_sent_at", "")
+
+local function read_queue(key)
+  local raw, err = plugin.storage.get(key, "")
+  if not err and type(raw) == "string" and #raw <= QUEUE_MAX_BYTES then return raw end
+  queues[key] = nil
+  pending[key] = pending[key] or {}
+  pending[key].retry = os.time() + 30
+end
+
 -- A line that does not parse is kept verbatim. Saving never drops those bytes.
 local function load_queue(key)
-  local raw = plugin.storage.get(key, "")
-  if type(raw) ~= "string" or #raw > QUEUE_MAX_BYTES then return nil end
+  local cached = queues[key]
+  if cached then return cached.items, cached.kept end
+  if pending[key] and os.time() < pending[key].retry then return nil end
+  local raw = read_queue(key)
+  if not raw then return nil end
   local items, kept = {}, {}
-  if raw == "" then return items, kept end
   for line in raw:gmatch("([^\n]+)") do
     local item = parse_line(line)
     if item then
       items[#items + 1] = item
-      if #items > QUEUE_MAX_RECORDS then return nil end
+      if #items > QUEUE_MAX_RECORDS then queues[key] = {}; return nil end
     else
       kept[#kept + 1] = line
     end
   end
+  queues[key] = { items = items, kept = kept }
   return items, kept
 end
 
@@ -1647,15 +1673,41 @@ local function queue_raw(items, kept)
 end
 
 local function save_queue(key, items, kept)
+  if not queues[key] or not queues[key].items then return false end
   local raw = queue_raw(items, kept or {})
   if not raw then return false end
-  -- An empty queue is no key; one already missing needs no delete.
-  if raw == "" then return plugin.storage.get(key) == nil or plugin.storage.delete(key) == true end
-  return plugin.storage.set(key, raw) == true
+  local ok
+  if raw == "" then ok = plugin.storage.delete(key) else ok = plugin.storage.set(key, raw) end
+  -- A failed directory sync can leave the new file in place.
+  if not ok and read_queue(key) ~= raw then return false end
+  queues[key] = { items = items, kept = kept or {} }
+  return true
 end
 
+local function retry_queue(key, force)
+  local waiting = pending[key]
+  if not waiting or (not force and os.time() < waiting.retry) then return end
+  local items, kept = load_queue(key)
+  if not items then return end
+  local merged, bytes = { table.unpack(items) }, -1
+  for _, line in ipairs(kept) do bytes = bytes + #line + 1 end
+  for _, item in ipairs(items) do bytes = bytes + #format_line(item) + 1 end
+  for _, item in ipairs(waiting) do
+    bytes = bytes + #format_line(item) + 1
+    if #merged >= QUEUE_MAX_RECORDS or bytes > QUEUE_MAX_BYTES then break end
+    merged[#merged + 1] = item
+  end
+  if #merged > #items and save_queue(key, merged, kept) then
+    for i = 1, #merged - #items do table.remove(waiting, 1) end
+  end
+  if #waiting == 0 then pending[key] = nil else waiting.retry = os.time() + 30 end
+end
+
+local sent_cache = {}
 local function load_sent(id)
+  if sent_cache[id] then return sent_cache[id] end
   local set = {}
+  sent_cache[id] = set
   local raw = plugin.storage.get(sent_key(id), "")
   if type(raw) ~= "string" then return set end
   for line in raw:gmatch("([^\n]+)") do set[line] = true end
@@ -1671,12 +1723,15 @@ local function save_sent(id, set)
     for i = #ids - QUEUE_MAX_RECORDS + 1, #ids do trimmed[#trimmed + 1] = ids[i] end
     ids = trimmed
   end
+  sent_cache[id] = {}
+  for _, item_id in ipairs(ids) do sent_cache[id][item_id] = true end
   return plugin.storage.set(sent_key(id), table.concat(ids, "\n")) == true
 end
 
 -- False when the waiting listens could not be removed; they stay as they were.
 local function clear_queue(id)
-  if not save_queue(queue_key(id), {}) then return false end
+  if not load_queue(queue_key(id)) or not save_queue(queue_key(id), {}) then return false end
+  sent_cache[id], pending[queue_key(id)] = nil, nil
   plugin.storage.delete(sent_key(id))
   return true
 end
@@ -1871,6 +1926,24 @@ local function reset_account_state()
   reset_backoff()
 end
 
+local saved_track
+local function save_track()
+  if not current.path then return end
+  local raw = table.concat({ current.started, current.listened, current.submitted and 1 or 0,
+    current.last_pos, current.path }, "\t")
+  if raw ~= saved_track and plugin.storage.set("current_track", raw) then saved_track = raw end
+end
+
+local function restore_track(path, pos)
+  saved_track = plugin.storage.get("current_track", "")
+  local start, seconds, done, at, file = saved_track:match("^(%d+)\t([%d.]+)\t([01])\t([%d.]+)\t(.*)$")
+  if file == path and tonumber(seconds) and tonumber(at) then
+    local extra = math.min(pos - tonumber(at), os.time() - tonumber(start) - tonumber(seconds))
+    return tonumber(start), tonumber(seconds) + (state.enabled and math.max(0, extra) or 0), done == "1"
+  end
+  return os.time() - math.floor(pos), 0, false
+end
+
 -- Log in with a token (and the user name ListenBrainz gave for it), or log
 -- out with nil. Waiting listens stay in storage under their account.
 -- Returns false and a message when the change could not be stored.
@@ -1882,11 +1955,14 @@ local function switch_account(new_token, user_name)
     saved = save_account(new_token, user_name)
   end
   -- Follow what storage holds, whichever way a failed write went.
-  local token, name = read_account()
+  local token, name, retry_at = read_account()
+  if token ~= cached_token or name ~= state.user_name then queues, sent_cache = {}, {} end
+  cached_token = token
+  next_token_read = (new_token or not saved) and retry_at or nil
   if token ~= old_token then
     validation_generation = validation_generation + 1
     cancel_account_requests()
-    if current then current.submitted = true end
+    if current then current.submitted = true; save_track() end
   end
   remember_user(name)
   if token == new_token then reset_account_state() end
@@ -1921,8 +1997,10 @@ local function submit_succeeded(ctx)
     if not sent_ids[items[i].id] then remain[#remain + 1] = items[i] end
   end
   if not save_queue(ctx.key, remain, kept) then return sync_failed(CLEANUP_ERROR) end
+  retry_queue(ctx.key, true)
   reset_backoff()
-  plugin.storage.set("last_sent_at", tostring(os.time()))
+  last_sent_at = tostring(os.time())
+  plugin.storage.set("last_sent_at", last_sent_at)
   for _, id in ipairs(ctx.ids) do
     mark_delivery({ id = id, qid = ctx.qid }, DELIVERY_SENT)
   end
@@ -1975,7 +2053,11 @@ local function next_listens(key, qid, limit)
   for i = 1, #items do
     if not sent[items[i].id] and items[i].hold ~= 1 then remain[#remain + 1] = items[i] end
   end
-  if #remain ~= #items and not save_queue(key, remain, kept) then return nil end
+  if #remain ~= #items then
+    local cached = queues[key]
+    if os.time() < (cached.retry or 0) then return nil end
+    if not save_queue(key, remain, kept) then cached.retry = os.time() + 30; return nil end
+  end
   local batch = {}
   for i = 1, math.min(limit, #remain) do batch[i] = remain[i] end
   return batch
@@ -2048,24 +2130,18 @@ local function enqueue(record, qid)
   end
   local key = queue_key(qid)
   local items, kept = load_queue(key)
+  record.id = record.id or record.listened_at .. "-" .. plugin.md5(record.artist .. "|" .. record.track):sub(1, 10)
+  items = pending[key] or items
   if not items then return false end
-  if record.id then
-    for i = 1, #items do
-      if items[i].id == record.id then return true end
-    end
-  else
-    local sequence = (tonumber(plugin.storage.get("sequence", "0")) or 0) + 1
-    if sequence > 1000000 then sequence = 1 end
-    if not plugin.storage.set("sequence", tostring(sequence)) then
-      tell_queue_write()
-      return false
-    end
-    record.id = tostring(record.listened_at) .. "-" .. tostring(sequence)
+  for i = 1, #items do
+    if items[i].id == record.id then return true end
   end
   if #items >= QUEUE_MAX_RECORDS then
     tell_queue_full()
     return false
   end
+  if pending[key] and #items >= 20 then return false end
+  if not pending[key] then items = { table.unpack(items) } end
   items[#items + 1] = {
     id = record.id,
     listened_at = record.listened_at,
@@ -2075,7 +2151,7 @@ local function enqueue(record, qid)
     track = record.track,
     release = record.release or "",
   }
-  if not save_queue(key, items, kept) then
+  if not pending[key] and not save_queue(key, items, kept) then
     tell_queue_write()
     return false
   end
@@ -2115,7 +2191,7 @@ local function skipped(snap)
   return snap.audiobook and not scrobble_audiobooks
 end
 
-local function consider(snap)
+local function consider(snap, ending)
   if not snap or snap.submitted or not state.enabled or skipped(snap) then return end
   if not metadata_ok(snap.artist, snap.track) or snap.duration < 30 then return end
   if snap.listened < threshold(snap.duration) then return end
@@ -2131,12 +2207,16 @@ local function consider(snap)
     duration_ms = duration_ms,
   }
   local qid = queue_id(token)
+  if not ending and snap.record.retry and os.time() < snap.record.retry then return end
   if enqueue(snap.record, qid) then
     snap.submitted = true
+    if not ending then save_track() end
     snap.delivery, snap.delivery_qid = DELIVERY_WAITING, qid
     refresh_main_list()
     if not auth_hold then sync_queue() end
-  elseif snap.delivery ~= DELIVERY_UNSAVED then
+  else
+    snap.record.retry = os.time() + 30
+    if snap.delivery == DELIVERY_UNSAVED then return end
     snap.delivery = DELIVERY_UNSAVED
     refresh_main_list()
   end
@@ -2209,23 +2289,34 @@ local function begin_track(title, artist, album, duration_seconds, picked_up)
     release = clip(album),
     duration = tonumber(duration_seconds) or 0,
     audiobook = is_audiobook(),
-    started = picked_up and now - math.floor(pos) or now,
+    path = plugin.get_current_track_path(),
+    started = now,
     listened = 0,
     active = is_active(),
     last_poll = now,
     last_pos = pos,
     submitted = false,
   }
+  if picked_up then current.started, current.listened, current.submitted = restore_track(current.path, pos) end
+  save_track()
   send_playing_now(current)
   sync_queue()
   refresh_main_list()
 end
 
+local function close_outgoing_stretch()
+  -- The player already reports the next song's position.
+  if current.active and state.enabled then
+    local elapsed = os.time() - current.last_poll
+    current.listened = current.listened + math.max(0, math.min(elapsed, current.duration - current.last_pos))
+  end
+  current.active = false
+end
+
 plugin.on("track_started", function(title, artist, album, duration_seconds)
   if current then
-    rebase(current, current.active)
-    current.active = false
-    consider(current)
+    close_outgoing_stretch()
+    consider(current, true)
   end
   begin_track(title, artist, album, duration_seconds)
 end)
@@ -2235,6 +2326,7 @@ local function finish_stretch()
   rebase(current, current.active)
   current.active = false
   consider(current)
+  save_track()
 end
 
 local function finish_stretch_and_refresh()
@@ -2288,9 +2380,10 @@ end)
 local last_backoff_refresh = 0
 
 plugin.set_interval(5, function()
+  for key in pairs(pending) do retry_queue(key) end
   -- A real change while a child screen was open is drawn once on return.
   if main_refresh_pending then refresh_main_list() end
-  if current then
+  if current and plugin.get_current_track_path() == current.path then
     -- `was_active` is the stretch since the previous sample. Pause, stop and
     -- a new track sample that stretch themselves and clear `active`, so a
     -- later poll does not add it again.
@@ -2302,6 +2395,8 @@ plugin.set_interval(5, function()
     if current.duration ~= had_duration then main_refresh_pending = true end
     if current.duration >= 30 and not current.now_sent then send_playing_now(current) end
     consider(current)
+  elseif current then
+    close_outgoing_stretch()
   end
   sync_queue()
   -- The queue row shows "next try Nm": redraw at most once a minute while
@@ -2386,6 +2481,7 @@ set_scrobbling = function(value, fail_message)
     if current then
       rebase(current, false)
       current.active = is_active()
+      save_track()
     end
     reset_backoff()
     sync_queue()
@@ -2394,6 +2490,7 @@ set_scrobbling = function(value, fail_message)
       rebase(current, current.active)
       consider(current)
       current.submitted = true
+      save_track()
       current.active = false
     end
     state.enabled = false
@@ -2718,7 +2815,7 @@ local function queue_label(count)
       parts[#parts + 1] = string.format(tr("next try %dm"), math.max(1, math.ceil(remaining / 60)))
     end
   end
-  local last_sent = format_last_sent(plugin.storage.get("last_sent_at", ""))
+  local last_sent = format_last_sent(last_sent_at)
   if last_sent then parts[#parts + 1] = string.format(tr("sent %s"), last_sent) end
   return table.concat(parts, " \u{b7} ")
 end
@@ -2842,7 +2939,7 @@ end
 if not auth_hold then sync_queue() end
 
 -- A song may already be playing when the plugin loads. Time listened
--- counts from now; the listen timestamp is when the song really began.
+-- resumes from the last saved event for the same path.
 if plugin.get_current_track_path() then
   local title, artist, album, duration = plugin.get_now_playing()
   if title and title ~= "" then

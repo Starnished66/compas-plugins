@@ -1,4 +1,4 @@
-plugin.define({ id = "compas.lastfm_scrobbler_v2", name = "LastFM Scrobbler V2", version = "1.3.0", api_min = 19 })
+plugin.define({ id = "compas.lastfm_scrobbler_v2", name = "LastFM Scrobbler V2", version = "1.3.1", api_min = 19 })
 
 local T = {
   de = {
@@ -2211,28 +2211,74 @@ local function queue_line(item)
     queue_encode(item.artist), queue_encode(item.title), queue_encode(item.album) }, "\t")
 end
 
+-- Keep unreadable queues separate from listens waiting in RAM.
+local queues, pending = {}, {}
+local last_sent_at = plugin.storage.get("last_sent_at", "")
+
+local function read_queue(key)
+  local raw, err = plugin.storage.get(key, "")
+  if not err and type(raw) == "string" and #raw <= QUEUE_MAX_BYTES then return raw end
+  queues[key] = nil
+  pending[key] = pending[key] or {}
+  pending[key].retry = os.time() + 30
+end
+
 local function load_queue(key)
-  local raw = plugin.storage.get(key, "")
-  if #raw > QUEUE_MAX_BYTES then return nil end
+  local cached = queues[key]
+  if cached then
+    local cutoff = os.time() - QUEUE_MAX_AGE
+    if not cached.items then return nil end
+    for i = #cached.items, 1, -1 do
+      if cached.items[i].timestamp < cutoff then table.remove(cached.items, i); cached.dropped = true end
+    end
+    return cached.items, cached.dropped
+  end
+  if pending[key] and os.time() < pending[key].retry then return nil end
+  local raw = read_queue(key)
+  if not raw then return nil end
   local items, dropped = {}, false
   for line in raw:gmatch("([^\n]+)") do
     local item = parse_queue_line(line)
     if item and item.timestamp >= os.time() - QUEUE_MAX_AGE then
       items[#items + 1] = item
-      if #items > QUEUE_MAX_RECORDS then return nil end
+      if #items > QUEUE_MAX_RECORDS then queues[key] = {}; return nil end
     else
       dropped = true
     end
   end
+  queues[key] = { items = items, dropped = dropped }
   return items, dropped
 end
 
 local function save_queue(key, items)
+  if not queues[key] or not queues[key].items then return false end
   local lines = {}
   for i = 1, #items do lines[i] = queue_line(items[i]) end
   local raw = table.concat(lines, "\n")
   if #items > QUEUE_MAX_RECORDS or #raw > QUEUE_MAX_BYTES then return false end
-  return plugin.storage.set(key, raw)
+  local ok = plugin.storage.set(key, raw)
+  -- A failed directory sync can leave the new file in place.
+  if not ok and read_queue(key) ~= raw then return false end
+  queues[key] = { items = items }
+  return true
+end
+
+local function retry_queue(key, force)
+  local waiting = pending[key]
+  if not waiting or (not force and os.time() < waiting.retry) then return end
+  local items = load_queue(key)
+  if not items then return end
+  local merged, bytes = { table.unpack(items) }, -1
+  for _, item in ipairs(items) do bytes = bytes + #queue_line(item) + 1 end
+  for _, item in ipairs(waiting) do
+    bytes = bytes + #queue_line(item) + 1
+    if #merged >= QUEUE_MAX_RECORDS or bytes > QUEUE_MAX_BYTES then break end
+    merged[#merged + 1] = item
+  end
+  if #merged > #items and save_queue(key, merged) then
+    for i = 1, #merged - #items do table.remove(waiting, 1) end
+  end
+  if #waiting == 0 then pending[key] = nil else waiting.retry = os.time() + 30 end
 end
 
 local function get_queued_count(username)
@@ -2242,19 +2288,23 @@ local function get_queued_count(username)
 end
 
 local LEGACY_QUEUE_READ_BYTES = 262144
+local pending_import = legacy_account_username or plugin.storage.get("legacy_queue_account")
+local next_import_at = os.time() + 30
 local function migrate_legacy_queue()
   if plugin.storage.get("legacy_queue_done") == "1" then
+    pending_import = nil
     plugin.storage.delete("legacy_queue_account")
     remove_legacy_file(LEGACY_QUEUE_PATH)
     return
   end
-  local account = legacy_account_username or plugin.storage.get("legacy_queue_account")
+  local account = pending_import
   local f = io.open(LEGACY_QUEUE_PATH, "r")
   if not f then
+    pending_import = nil
     if account then plugin.storage.delete("legacy_queue_account") end
     return
   end
-  if not account or account == "" then f:close(); return end
+  if not account or account == "" then pending_import = nil; f:close(); return end
   local size = f:seek("end") or 0
   local start = math.max(0, size - LEGACY_QUEUE_READ_BYTES)
   f:seek("set", start)
@@ -2297,8 +2347,10 @@ local function migrate_legacy_queue()
     table.insert(take, 1, legacy[i])
     ::continue::
   end
+  items = { table.unpack(items) }
   for _, item in ipairs(take) do items[#items + 1] = item end
-  if save_queue(key, items) and plugin.storage.set("legacy_queue_done", "1") then
+  if (#take == 0 or save_queue(key, items)) and plugin.storage.set("legacy_queue_done", "1") then
+    pending_import = nil
     plugin.storage.delete("legacy_queue_account")
     remove_legacy_file(LEGACY_QUEUE_PATH)
   end
@@ -2306,28 +2358,29 @@ end
 
 migrate_legacy_queue()
 
-local sent_ids = {}
+local sent_ids, sent_order = {}, {}
+local function remember_sent(id)
+  sent_ids[id] = true
+  sent_order[#sent_order + 1] = id
+  if #sent_order > 100 then sent_ids[table.remove(sent_order, 1)] = nil end
+end
 
 local function enqueue_scrobble(item, username)
   if not item.timestamp or item.timestamp <= 0 or item.artist == "" or item.title == "" then return false end
   local key = queue_key(username)
   local items = load_queue(key)
+  items = pending[key] or items
   if not items then return false end
-  if item.id and sent_ids[item.id] then return true end
-  if item.id then
-    for _, queued in ipairs(items) do
-      if queued.id == item.id then return true end
-    end
+  item.id = item.id or item.timestamp .. "-" .. plugin.md5(item.artist .. "|" .. item.title):sub(1, 10)
+  if sent_ids[item.id] then return true end
+  for _, queued in ipairs(items) do
+    if queued.id == item.id then return true end
   end
   if #items >= QUEUE_MAX_RECORDS then return false end
-  if not item.id then
-    local sequence_key = key .. "_sequence"
-    local sequence = (tonumber(plugin.storage.get(sequence_key, "0")) or 0) + 1
-    if not plugin.storage.set(sequence_key, tostring(sequence)) then return false end
-    item.id = tostring(item.timestamp) .. "-" .. tostring(sequence)
-  end
+  if pending[key] and #items >= 20 then return false end
+  if not pending[key] then items = { table.unpack(items) } end
   items[#items + 1] = item
-  return save_queue(key, items)
+  return pending[key] ~= nil or save_queue(key, items)
 end
 
 -- Network awareness (player API 18). On older players none of this exists and
@@ -2397,6 +2450,7 @@ local function remove_queued(key, id)
   if not latest then return false end
   for i, queued in ipairs(latest) do
     if queued.id == id then
+      latest = { table.unpack(latest) }
       table.remove(latest, i)
       return save_queue(key, latest)
     end
@@ -2445,21 +2499,28 @@ sync_queue = function()
       or not (state.enabled and state.session_key and state.username) then return end
   -- Wi-Fi switched off: nothing to try.
   if wifi_disabled() then return end
-  local pending_import = plugin.storage.get("legacy_queue_account")
-  if pending_import and pending_import:lower() == state.username:lower()
-      and plugin.storage.get("legacy_queue_done") ~= "1" then return end
+  if pending_import and pending_import:lower() == state.username:lower() then
+    if os.time() < next_import_at then return end
+    next_import_at = os.time() + 30
+    migrate_legacy_queue()
+    if pending_import then return end
+  end
   local account_name = state.username
   local key = queue_key(account_name)
   local items, dropped = load_queue(key)
   if not items then return end
-  if dropped and not save_queue(key, items) then return end
+  if dropped then
+    local cached = queues[key]
+    if os.time() < (cached.retry or 0) then return end
+    if not save_queue(key, items) then cached.retry = os.time() + 30; return end
+  end
   while items[1] and sent_ids[items[1].id] do
     if not remove_queued(key, items[1].id) then
       sync_failed("Waiting list could not be updated.")
       if refresh_main_list then refresh_main_list() end
       return
     end
-    table.remove(items, 1)
+    items = load_queue(key)
   end
   local item = items[1]
   if not item then return end
@@ -2491,13 +2552,16 @@ sync_queue = function()
         sync_failures, next_sync_at = 0, 0
         last_failure_network = false
         persistent_error = nil
-        plugin.storage.set("last_sent_at", tostring(os.time()))
-        sent_ids[item.id] = true
+        remember_sent(item.id)
+        local removed = remove_queued(key, item.id)
+        last_sent_at = tostring(os.time())
+        plugin.storage.set("last_sent_at", last_sent_at)
         if current_record and current_record.id == item.id and same_account(current_record_account, account_name) then
           local ignored = body:match('<ignoredMessage[^>]*code="(%d+)"')
           current_delivery = ignored and ignored ~= "0" and "Not counted by Last.fm" or "Sent to Last.fm"
         end
-        if remove_queued(key, item.id) then
+        if removed then
+          retry_queue(key, true)
           if refresh_main_list then refresh_main_list() end
           sync_queue()
         else
@@ -2526,7 +2590,7 @@ sync_queue = function()
         if current_record and current_record.id == item.id and same_account(current_record_account, account_name) then
           current_delivery = "Last.fm rejected this play"
         end
-        sent_ids[item.id] = true
+        remember_sent(item.id)
         if not remove_queued(key, item.id) then sync_failed("Waiting list could not be updated.") end
         if refresh_main_list then refresh_main_list() end
         sync_queue()
@@ -2615,20 +2679,31 @@ local scrobbled_this_track = false
 current_record = nil
 local current_account = nil
 
-local function save_current_play()
+local current_path, saved_track
+local function save_track()
+  if not current_path then return end
+  local raw = table.concat({ track_start_time, listened_now(), scrobbled_this_track and 1 or 0,
+    plugin.get_position() or 0, current_path }, "\t")
+  if raw ~= saved_track and plugin.storage.set("current_track", raw) then saved_track = raw end
+end
+
+local function save_current_play(ending)
   local account = current_account
   if current_audiobook and not scrobble_audiobooks then return end
   if scrobbled_this_track or not state.enabled or not account or not current_title or not current_artist
       or current_duration < 30 or listened_now() < math.min(current_duration / 2, 240) then return end
   current_record = current_record or { timestamp = track_start_time, artist = current_artist,
     title = current_title, album = current_album or "", duration = current_duration }
+  if not ending and current_record.retry and os.time() < current_record.retry then return end
   if enqueue_scrobble(current_record, account) then
     scrobbled_this_track = true
+    if not ending then save_track() end
     current_record_account, current_delivery = account, "Waiting to send"
     if persistent_error == "Waiting list is full or unavailable. Play not saved yet." then persistent_error = nil end
     if refresh_main_list then refresh_main_list() end
     sync_queue()
   else
+    current_record.retry = os.time() + 30
     current_delivery = "Not saved yet"
     persistent_error = "Waiting list is full or unavailable. Play not saved yet."
     if refresh_main_list then refresh_main_list() end
@@ -2677,7 +2752,8 @@ end
 
 plugin.on("track_started", function(title, artist, album, duration_seconds)
   close_stretch()
-  save_current_play()
+  save_current_play(true)
+  current_path = plugin.get_current_track_path()
   current_title, current_artist, current_album, current_duration = title, artist, album, duration_seconds or 0
   current_audiobook = is_audiobook()
   current_account = not session_expired and state.session_key and state.username or nil
@@ -2686,6 +2762,7 @@ plugin.on("track_started", function(title, artist, album, duration_seconds)
   playing_since = state.enabled and plugin.is_playing() and os.time() or nil
   scrobbled_this_track, current_record = false, nil
   current_record_account, current_delivery = nil, nil
+  save_track()
   update_now_playing()
   sync_queue()
   if refresh_main_list then refresh_main_list() end
@@ -2694,14 +2771,13 @@ end)
 local last_backoff_refresh = 0
 
 plugin.set_interval(5, function()
+  for key in pairs(pending) do retry_queue(key) end
   -- A real change while a child was open is rendered once after returning.
   -- This is not a periodic redraw of the dashboard or a ticking countdown.
   if main_refresh_pending and refresh_main_list then refresh_main_list() end
-  if plugin.is_playing() and state.enabled then
-    if not playing_since then playing_since = os.time() end
-  elseif playing_since then
-    close_stretch()
-  end
+  local same_track = plugin.get_current_track_path() == current_path
+  close_stretch()
+  playing_since = same_track and plugin.is_playing() and state.enabled and os.time() or nil
   if not state.enabled then
     return
   end
@@ -2712,7 +2788,7 @@ plugin.set_interval(5, function()
     last_backoff_refresh = os.time()
     if refresh_main_list then refresh_main_list() end
   end
-  if not current_title or not current_artist or scrobbled_this_track then
+  if not same_track or not current_title or not current_artist or scrobbled_this_track then
     return
   end
   if current_duration <= 0 then
@@ -2772,12 +2848,14 @@ local function set_scrobbling(value)
     sync_failures, next_sync_at = 0, 0
     sync_queue()
   end
+  save_track()
   if refresh_main_list then refresh_main_list() end
   return true
 end
 
 local function playback_paused()
   close_stretch()
+  save_track()
   if refresh_main_list then refresh_main_list() end
 end
 plugin.on("paused", playback_paused)
@@ -2899,9 +2977,12 @@ local function do_login(username, password)
       end
 
       local switching_account = current_account and current_account:lower() ~= canon_name:lower()
+      local previous = state.username or last_username
       if valid_key and save_session(key, canon_name) then
+        if not same_account(previous, canon_name) then queues, sent_ids, sent_order = {}, {}, {} end
         if switching_account then
           scrobbled_this_track = true
+          save_track()
           current_record, current_record_account, current_delivery = nil, nil, nil
         end
         if not had_account or enable_pending then
@@ -2914,6 +2995,7 @@ local function do_login(username, password)
           end
           listened_seconds = 0
           playing_since = plugin.is_playing() and os.time() or nil
+          save_track()
         end
         had_account = true
         sync_failures, next_sync_at = 0, 0
@@ -3124,6 +3206,7 @@ local function confirm_sign_out()
     end
     close_stretch()
     scrobbled_this_track = true
+    save_track()
     finish_confirmation(handle, tr("Sign out?"), tr("Signed out. Waiting plays are kept for this account."))
     if refresh_main_list then refresh_main_list() end
   end)
@@ -3147,6 +3230,7 @@ local function confirm_discard_queue()
     -- Cancel and invalidate every reply before replacing the current account's queue.
     cancel_account_requests()
     if save_queue(queue_key(username), {}) then
+      pending[queue_key(username)] = nil
       if current_record_account == username and current_record then current_delivery = "Discarded by you" end
       finish_confirmation(handle, title, tr("Waiting plays discarded."))
       if refresh_main_list then refresh_main_list() end
@@ -3465,7 +3549,7 @@ local function build_main_menu()
         queue_label = queue_label .. " \u{b7} " .. string.format(tr("next try %dm"), math.max(1, math.ceil(remaining / 60)))
       end
     end
-    local last_sent = format_last_sent(plugin.storage.get("last_sent_at", ""))
+    local last_sent = format_last_sent(last_sent_at)
     if last_sent then queue_label = queue_label .. " \u{b7} " .. string.format(tr("sent %s"), last_sent) end
   end
   add_row(queue_label, open_queue_list)
@@ -3568,4 +3652,23 @@ end
 
 if not credentials_rejected and state.enabled and state.session_key then
   sync_queue()
+end
+
+current_path = plugin.get_current_track_path()
+if current_path then
+  current_title, current_artist, current_album, current_duration = plugin.get_now_playing()
+  current_duration = current_duration or 0
+  current_audiobook = is_audiobook()
+  current_account = state.session_key and state.username
+  local pos = plugin.get_position() or 0
+  saved_track = plugin.storage.get("current_track", "")
+  local start, seconds, done, at, file = saved_track:match("^(%d+)\t([%d.]+)\t([01])\t([%d.]+)\t(.*)$")
+  track_start_time = os.time() - math.floor(pos)
+  if file == current_path and tonumber(seconds) and tonumber(at) then
+    track_start_time, scrobbled_this_track = tonumber(start), done == "1"
+    local extra = math.min(pos - tonumber(at), os.time() - track_start_time - tonumber(seconds))
+    listened_seconds = tonumber(seconds) + (state.enabled and math.max(0, extra) or 0)
+  end
+  playing_since = state.enabled and plugin.is_playing() and os.time() or nil
+  save_track()
 end
