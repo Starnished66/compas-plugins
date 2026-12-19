@@ -1,4 +1,4 @@
-plugin.define({ id = "example.audiobooks", name = "Audiobooks", version = "3.10.0", api_min = 19 })
+plugin.define({ id = "example.audiobooks", name = "Audiobooks", version = "3.10.1", api_min = 19 })
 
 local T = {
     de = {
@@ -1372,6 +1372,7 @@ local SECONDS_LABELS = {
 local skip_length = 30
 local rewind_after_pause = 0
 local paused_audiobook_path = nil
+local paused_audiobook_pos = nil
 local playback_speed = 1.0
 local speed_retry_pending = false
 local SPEEDS = { 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0 }
@@ -4380,38 +4381,50 @@ end
 speed_retry_pending = true
 
 plugin.on("track_started", handle_track_started)
-plugin.on("paused", function()
-    progress_save(true, "paused")
-    local path = current_audiobook_path()
-    if path and not pending_seek and counters_trusted(path) then
-        paused_audiobook_path = path
-    else
-        paused_audiobook_path = nil
-    end
-    last_seen = nil
-end)
-plugin.on("resumed", function()
-    local paused_path = paused_audiobook_path
-    paused_audiobook_path = nil
-    if rewind_after_pause <= 0 or not paused_path then
-        return
-    end
-    local path = current_audiobook_path()
-    if not path or path ~= paused_path or pending_seek or not counters_trusted(path) then
-        return
-    end
+-- Current position of the playing audiobook, nil when it is not trustworthy.
+local function active_position(path)
     local pos
     if plugin.has_capability and plugin.has_capability("playback.progress")
         and type(plugin.get_playback_progress) == "function" then
         local ok, sample = pcall(plugin.get_playback_progress, path)
         if not ok or type(sample) ~= "table" or sample.terminal ~= "active" then
-            return
+            return nil
         end
         pos = sample.position
     else
         pos = tonumber(plugin.get_position())
     end
     if not finite(pos, 0, 10000000) then
+        return nil
+    end
+    return pos
+end
+
+plugin.on("paused", function()
+    progress_save(true, "paused")
+    local path = current_audiobook_path()
+    if path and not pending_seek and counters_trusted(path) then
+        paused_audiobook_path = path
+        paused_audiobook_pos = active_position(path)
+    else
+        paused_audiobook_path = nil
+        paused_audiobook_pos = nil
+    end
+    last_seen = nil
+end)
+plugin.on("resumed", function()
+    local paused_path, paused_pos = paused_audiobook_path, paused_audiobook_pos
+    paused_audiobook_path, paused_audiobook_pos = nil, nil
+    if rewind_after_pause <= 0 or not paused_path or not paused_pos then
+        return
+    end
+    local path = current_audiobook_path()
+    if not path or path ~= paused_path or pending_seek or not counters_trusted(path) then
+        return
+    end
+    local pos = active_position(path)
+    -- Moved while paused (native slider or skip): keep the chosen position.
+    if not pos or math.abs(pos - paused_pos) > 2 then
         return
     end
     local target = math.max(0, pos - rewind_after_pause)

@@ -1722,8 +1722,9 @@ to storage, change only the bands that changed.
 Replaces how the volume slider maps to the internal DAC, for example to
 recreate the stock firmware's Low and High Gain modes. `curve` is a table of
 exactly 101 integers (volume 0% to 100%), each a raw register value from 0
-(loudest) to 255 (quietest). `nil` restores the built-in curve. It applies
-immediately but isn't saved, so set it again on every load. It affects only
+(loudest) to 255 (quietest). Volume 0% always mutes, so the first value is
+not used. `nil` restores the built-in curve. It applies immediately but isn't
+saved, so set it again on every load. It affects only
 the headphone and line output, not Bluetooth or USB. See the
 [Gain Mode plugin](https://github.com/Starnished66/compas-plugins/tree/main/plugins/GainMode).
 

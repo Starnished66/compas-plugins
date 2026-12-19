@@ -1,4 +1,4 @@
-plugin.define({ id = "example.podcasts", name = "Podcasts", version = "1.11.0", api_min = 19 })
+plugin.define({ id = "example.podcasts", name = "Podcasts", version = "1.11.1", api_min = 19 })
 
 local T = {
     de = {
@@ -1945,8 +1945,7 @@ local function apply_reading_room(quiet)
     return ok
 end
 
-local function current_download_path()
-    local path = plugin.get_current_track_path()
+local function known_download_path(path)
     if type(path) ~= "string" then
         return nil
     end
@@ -1965,6 +1964,10 @@ local function current_download_path()
         return nil
     end
     return path
+end
+
+local function current_download_path()
+    return known_download_path(plugin.get_current_track_path())
 end
 
 local function apply_speed(value)
@@ -2133,16 +2136,18 @@ local function clear_stop_at_end()
     stop_at_end, stop_at_end_pause = nil, nil
 end
 
-local function episode_playback_sample(path)
-    if pending_seek and not pending_seek.failed and pending_seek.path == path then
-        return nil
-    end
+local SAE = { auto_pause = 0 }
+
+-- Current position and duration of this path alone, nil when not trustworthy.
+-- The duration must be known unless any_duration is set (saving a position).
+-- The one source for saving and for seek confirmation.
+function SAE.sample(path, any_duration)
     if plugin.has_capability and plugin.has_capability("playback.progress") then
         local ok, sample = pcall(plugin.get_playback_progress, path)
         if ok and type(sample) == "table" then
             local pos = tonumber(sample.position)
             local dur = tonumber(sample.duration)
-            if pos and dur and dur > 0 then
+            if pos and dur and (dur > 0 or any_duration) then
                 return pos, dur, sample.terminal
             end
         end
@@ -2153,13 +2158,20 @@ local function episode_playback_sample(path)
     end
     local pos = tonumber(plugin.get_position())
     local dur = tonumber(plugin.get_duration())
-    if pos and dur and dur > 0 then
+    if pos and dur and (dur > 0 or any_duration) then
         return pos, dur, nil
     end
     return nil
 end
 
-local SAE = {}
+-- Position and duration of this episode, nil while its resume seek is pending.
+local function episode_playback_sample(path, any_duration)
+    if pending_seek and not pending_seek.failed and pending_seek.path == path then
+        return nil
+    end
+    return SAE.sample(path, any_duration)
+end
+
 
 function SAE.has_progress()
     return plugin.has_capability and plugin.has_capability("playback.progress")
@@ -2174,77 +2186,117 @@ function SAE.forget(path)
 end
 
 -- True only when the armed episode really ended: a natural EOF sample, or
--- (without samples) the last position was at the end and the next track is
--- another podcast item. Anything else is an unrelated track change.
-function SAE.confirmed(state, next_path)
-    if SAE.has_progress() then
-        local ok, sample = pcall(plugin.get_playback_progress, state.path)
-        if ok and type(sample) == "table" then
-            if sample.terminal == "natural_eof" then
-                return true
-            end
-            if sample.terminal == "manual_stop" then
-                return false
-            end
-        end
-    end
-    if state.ended then
+-- (without samples) the last position was at the end. An active sample never
+-- counts, and a manual stop never does.
+function SAE.confirmed(state)
+    if state.confirmed then
         return true
     end
-    if next_path and is_podcast_path(next_path) and state.end_at and state.end_at > 0 and state.last_pos then
-        return state.last_pos >= state.end_at - math.min(10, state.end_at / 2)
+    if SAE.has_progress() then
+        local ok, sample = pcall(plugin.get_playback_progress, state.path)
+        return ok and type(sample) == "table" and sample.terminal == "natural_eof"
     end
-    return false
+    return state.end_at ~= nil and state.end_at > 0 and state.last_pos ~= nil
+        and state.last_pos >= state.end_at - math.min(10, state.end_at / 2)
+end
+
+-- The armed episode ended: keep the arm. Only a coherent natural_eof is sure
+-- enough to record the completion against its own progress entry (once); the
+-- legacy position guesses only decide the pause, as before.
+function SAE.mark(state)
+    if not state.confirmed then
+        state.confirmed = true
+        if SAE.has_progress() then
+            SAE.record_end(state.path)
+        end
+    end
+end
+
+-- Pause the current track on purpose. Without playback.progress the paused
+-- event this causes skips its forced save, because the legacy getters could
+-- still hold the previous episode's counters. The skip is a countdown of
+-- ticks, cleared at once when the pause did not happen.
+function SAE.pause_now()
+    if not SAE.has_progress() then
+        SAE.auto_pause = 3
+    end
+    plugin.toggle_pause()
+    if SAE.auto_pause > 0 and not plugin.is_paused() then
+        SAE.auto_pause = 0
+    end
 end
 
 local function service_stop_at_end_pause()
     if not stop_at_end_pause then
         return
     end
+    local path = plugin.get_current_track_path()
+    -- Another track, or already paused (the user did it first): nothing to do.
+    if path ~= stop_at_end_pause.path or plugin.is_paused() then
+        stop_at_end_pause = nil
+        return
+    end
+    -- Wait until the resume seek of the new episode has settled.
+    if pending_seek and not pending_seek.failed and pending_seek.path == path then
+        return
+    end
     stop_at_end_pause.tries = stop_at_end_pause.tries + 1
-    if plugin.get_current_track_path() ~= stop_at_end_pause.path then
+    if plugin.is_playing() then
+        SAE.pause_now()
         stop_at_end_pause = nil
-    elseif plugin.is_playing() and not plugin.is_paused() then
-        plugin.toggle_pause()
-        stop_at_end_pause = nil
-    elseif plugin.is_paused() or stop_at_end_pause.tries > 10 then
+    elseif stop_at_end_pause.tries > 10 then
         stop_at_end_pause = nil
     end
 end
 
--- The armed state ends here: pause the track that follows when the episode
--- really ended, otherwise just disarm.
+-- The armed state ends here. A confirmed end pauses the next track only when
+-- it is the same episode again or a downloaded episode this plugin knows;
+-- anything else just disarms. The pause itself happens on the tick.
+-- The same episode starting over right after its end is a repeat; after a long
+-- idle wait (the queue ended) it is the user playing it again.
+function SAE.repeats(armed, path)
+    return path == armed.path and (armed.ended_idle or 0) <= 5
+end
+
 function SAE.finish(path)
     local armed = stop_at_end
     stop_at_end = nil
-    if path and armed and SAE.confirmed(armed, path) then
+    local ended = armed and SAE.confirmed(armed)
+    if ended then
+        SAE.mark(armed)
+    end
+    if path and ended
+        and (SAE.repeats(armed, path) or path ~= armed.path and known_download_path(path)) then
         stop_at_end_pause = { path = path, tries = 0 }
-        service_stop_at_end_pause()
     end
 end
 
 local function handle_stop_at_end_tick()
+    if SAE.auto_pause > 0 then
+        SAE.auto_pause = SAE.auto_pause - 1
+    end
     service_stop_at_end_pause()
     if not stop_at_end then
         return
     end
     local path = plugin.get_current_track_path()
     if not path or (not plugin.is_playing() and not plugin.is_paused()) then
-        -- Brief idle gap between tracks: keep the armed state, give up after a few seconds.
-        stop_at_end.idle = (stop_at_end.idle or 0) + 1
-        if stop_at_end.idle > 5 then
-            stop_at_end = nil
-        elseif SAE.has_progress() then
-            local ok, sample = pcall(plugin.get_playback_progress, stop_at_end.path)
-            if ok and type(sample) == "table" and sample.terminal == "natural_eof" then
-                stop_at_end.ended = true
+        -- Idle gap between tracks: a confirmed end stays armed until the next
+        -- track starts or playback stops; an unconfirmed arm is dropped.
+        if SAE.confirmed(stop_at_end) then
+            SAE.mark(stop_at_end)
+            stop_at_end.ended_idle = (stop_at_end.ended_idle or 0) + 1
+        else
+            stop_at_end.idle = (stop_at_end.idle or 0) + 1
+            if stop_at_end.idle > 5 then
+                stop_at_end = nil
             end
         end
         return
     end
     stop_at_end.idle = nil
     if path ~= stop_at_end.path then
-        SAE.finish(path)
+        -- Another track: track_started ends the armed state.
         return
     end
     local pos, dur, terminal = episode_playback_sample(path)
@@ -2257,18 +2309,22 @@ local function handle_stop_at_end_tick()
     end
     stop_at_end.end_at = dur
     local margin = math.min(10, dur / 2)
-    local wrapped = false
-    if not SAE.has_progress() then
-        wrapped = stop_at_end.last_pos
-            and stop_at_end.last_pos >= dur - margin
-            and pos < margin
-            and pos + math.min(5, margin) < stop_at_end.last_pos
-    end
-    if terminal == "natural_eof" or pos >= dur or wrapped then
-        if plugin.is_playing() and not plugin.is_paused() then
-            plugin.toggle_pause()
+    local wrapped = not SAE.has_progress()
+        and stop_at_end.last_pos
+        and stop_at_end.last_pos >= dur - margin
+        and pos + math.min(5, margin) < stop_at_end.last_pos
+    if pos < margin and (stop_at_end.confirmed or wrapped) then
+        SAE.mark(stop_at_end)
+        -- The same episode started over without a track change (repeat one).
+        if SAE.repeats(stop_at_end, path) and plugin.is_playing() and not plugin.is_paused() then
+            SAE.pause_now()
         end
         stop_at_end = nil
+        return
+    end
+    if SAE.has_progress() and terminal == "natural_eof" or not SAE.has_progress() and pos >= dur then
+        -- Keep the arm: the next track (or a stop) decides what happens.
+        SAE.mark(stop_at_end)
         return
     end
     stop_at_end.last_pos = pos
@@ -2317,8 +2373,8 @@ local function show_podcast_reading_menu(replace)
     list_handle = plugin.show_list(tr("Podcasts · Reading Room"), rows, function(index)
         if not stop_index or index ~= stop_index then return end
         local active_path = current_download_path()
-        if not active_path or (not plugin.is_playing() and not plugin.is_paused()) then
-            clear_stop_at_end()
+        if active_path ~= download_path or (not plugin.is_playing() and not plugin.is_paused()) then
+            -- The menu was built for another episode, or nothing plays: only refresh it.
             show_podcast_reading_menu(list_handle)
             return
         end
@@ -2329,7 +2385,6 @@ local function show_podcast_reading_menu(replace)
         else
             local pos, dur = episode_playback_sample(active_path)
             stop_at_end = { path = active_path, end_at = dur, last_pos = pos }
-            stop_at_end_pause = nil
             show_podcast_reading_menu(list_handle)
             plugin.show_toast(tr("Will pause at end of episode"))
         end
@@ -2423,7 +2478,17 @@ local function cap(s, n)
     if #s <= n then
         return s
     end
-    return s:sub(1, n)
+    -- Cut on a character boundary: step back off any UTF-8 continuation byte.
+    local cut = n
+    while cut > 0 do
+        local b = s:byte(cut + 1)
+        if b and b >= 0x80 and b < 0xC0 then
+            cut = cut - 1
+        else
+            break
+        end
+    end
+    return s:sub(1, cut)
 end
 
 local function xml_escape(s)
@@ -3460,10 +3525,12 @@ local function ordered_episodes(items)
         indexed[i] = { episode = episode, index = i }
     end
     table.sort(indexed, function(a, b)
-        local ae = a.episode.epoch
-        local be = b.episode.epoch
-        local a_dated = ae ~= nil and ae > 0
-        local b_dated = be ~= nil and be > 0
+        local ae = a.episode.epoch or 0
+        local be = b.episode.epoch or 0
+        -- Any parsed date counts, including before 1970 and 1970-01-01 itself
+        -- (epoch 0 with a date text); an empty date text with epoch 0 is undated.
+        local a_dated = ae ~= 0 or (a.episode.date or "") ~= ""
+        local b_dated = be ~= 0 or (b.episode.date or "") ~= ""
         if a_dated ~= b_dated then
             return a_dated
         end
@@ -4271,13 +4338,22 @@ local function normalize_id(value)
     return nil
 end
 
+-- True when the list a Top podcasts run started from is no longer showing, so a
+-- late answer must stay silent instead of opening or toasting over another screen.
+local function origin_gone(origin)
+    return origin ~= nil and plugin.has_capability("ui.list_showing") and not plugin.is_list_showing(origin)
+end
+
 -- One Apple request: retry, status check, JSON decode, shared failure toast.
 -- on_data(data, fail) gets the decoded table; fail() clears the busy flag and toasts.
-local function apple_request(url, on_data)
+local function apple_request(url, origin, on_data)
     local opts = request_options(url)
     opts.redirect_limit = 5
     local function fail()
         top_running = false
+        if origin_gone(origin) then
+            return
+        end
         plugin.show_toast(tr("Could not load top podcasts. Try again."))
     end
     request_with_retry(opts, function(status, body, err)
@@ -4296,9 +4372,9 @@ local function apple_request(url, on_data)
     end, fail)
 end
 
-local function lookup_top_podcasts(chart, ids)
+local function lookup_top_podcasts(chart, ids, origin)
     local url = "https://itunes.apple.com/lookup?id=" .. table.concat(ids, ",") .. "&country=us"
-    apple_request(url, function(data, fail)
+    apple_request(url, origin, function(data, fail)
         local list = data.results
         if type(list) ~= "table" then
             fail()
@@ -4332,11 +4408,14 @@ local function lookup_top_podcasts(chart, ids)
             end
         end
         top_running = false
+        if origin_gone(origin) then
+            return
+        end
         show_search_results(results, tr("Top podcasts"))
     end)
 end
 
-local function start_top_podcasts()
+local function start_top_podcasts(origin)
     if top_running then
         return
     end
@@ -4344,7 +4423,7 @@ local function start_top_podcasts()
     plugin.show_toast(tr("Loading..."))
     local url = "https://rss.marketingtools.apple.com/api/v2/us/podcasts/top/"
         .. TOP_PODCASTS_LIMIT .. "/podcasts.json"
-    apple_request(url, function(data, fail)
+    apple_request(url, origin, function(data, fail)
         local list = type(data.feed) == "table" and data.feed.results or nil
         if type(list) ~= "table" then
             fail()
@@ -4368,11 +4447,14 @@ local function start_top_podcasts()
         end
         if #ids == 0 then
             top_running = false
+            if origin_gone(origin) then
+                return
+            end
             plugin.show_toast(tr("No podcasts found"))
             return
         end
         defer(function()
-            lookup_top_podcasts(chart, ids)
+            lookup_top_podcasts(chart, ids, origin)
         end)
     end)
 end
@@ -5086,6 +5168,7 @@ end
 
 local function open_home()
     local rows, actions = {}, {}
+    local menu_handle
     local entries = downloaded_entries()
     for _, row in ipairs(sd_progress_rows()) do entries[#entries + 1] = row end
     local cont = continue_episode(entries)
@@ -5141,16 +5224,34 @@ local function open_home()
     rows[#rows + 1] = { label = tr("Discover podcasts"), icon = ICON.search }
     actions[#actions + 1] = start_search
     rows[#rows + 1] = { label = tr("Top podcasts"), icon = ICON.search }
-    actions[#actions + 1] = start_top_podcasts
+    actions[#actions + 1] = function()
+        start_top_podcasts(menu_handle)
+    end
     rows[#rows + 1] = { label = tr("Manage downloads"), icon = ICON.download }
     actions[#actions + 1] = open_download_manager
     rows[#rows + 1] = { label = tr("Manage subscriptions"), icon = ICON.manage }
     actions[#actions + 1] = open_manage_subscriptions
     rows[#rows + 1] = { label = tr("Settings"), icon = ICON.manage }
     actions[#actions + 1] = open_settings
-    plugin.show_list(tr("Podcasts"), rows, function(index)
+    menu_handle = plugin.show_list(tr("Podcasts"), rows, function(index)
         actions[index]()
     end)
+end
+
+-- The played rule: a finished episode restarts from the beginning.
+function SAE.mark_played(p)
+    p.played = true
+    p.position = 0
+end
+
+function SAE.record_end(path)
+    local k = path and path_to_key[path]
+    local p = k and progress[k]
+    if p then
+        SAE.mark_played(p)
+        p.last_played = os.time()
+        save_progress()
+    end
 end
 
 local function save_playback(force)
@@ -5159,13 +5260,15 @@ local function save_playback(force)
     end
     local path = plugin.get_current_track_path()
     local k = path and path_to_key[path]
-    if not k then
+    -- Only a track whose track_started this plugin handled is saved.
+    if not k or path ~= SAE.started_path then
         return
     end
-    -- Until the resume seek lands, the reported position is not ours to save.
-    local position, duration = plugin.get_position(), plugin.get_duration()
+    -- A coherent sample of this episode only; none while the resume seek is pending.
+    local position, duration = episode_playback_sample(path, true)
+    if not position then return end
     if pending_seek and pending_seek.path == path then
-        if not pending_seek.failed or position < pending_seek.position then return end
+        if position < pending_seek.position then return end
         -- Listening forward past the saved point can safely advance progress.
         pending_seek = nil
     end
@@ -5174,9 +5277,8 @@ local function save_playback(force)
     end
     local p = progress[k]
     p.position, p.duration, p.last_played = position, duration, os.time()
-    if duration > 0 and (position >= duration - played_threshold or position / duration >= 0.95) then
-        p.played = true
-        p.position = 0
+    if duration > 0 and (position >= duration - math.min(played_threshold, duration / 4) or position / duration >= 0.95) then
+        SAE.mark_played(p)
     end
     last_saved_position = position
     save_progress()
@@ -5187,6 +5289,9 @@ sort_subscriptions()
 load_progress()
 read_settings()
 speed_retry_pending = true
+-- Loaded while a track plays (plugin update or reload): no track_started comes
+-- for it, and its counters are already its own, so it may be saved.
+SAE.started_path = plugin.get_current_track_path()
 if has_required_capabilities then
     plugin.mkdir(ROOT)
     plugin.mkdir(CATALOG)
@@ -5217,12 +5322,15 @@ local function service_pending_seek()
         plugin.show_toast(tr("Resume did not complete. Retry Resume from the episode."))
         return
     end
-    if plugin.get_current_track_path() ~= pending_seek.path or plugin.get_duration() <= 0 then
+    if plugin.get_current_track_path() ~= pending_seek.path then
         return
     end
     -- Only a position read after our own seek counts, and one far past the
     -- target is the previous track's, still being reported.
-    local position = plugin.get_position()
+    local position = SAE.sample(pending_seek.path)
+    if not position then
+        return
+    end
     if
         pending_seek.seeked
         and position >= pending_seek.position - 3
@@ -5242,6 +5350,7 @@ plugin.on("track_started", function()
     last_saved_position = -1
     speed_retry_pending = true
     local path = plugin.get_current_track_path()
+    SAE.started_path = path
     handle_stop_at_end_track_started(path)
     if is_podcast_path(path) then
         apply_reading_room(true)
@@ -5279,6 +5388,12 @@ plugin.on("track_started", function()
     end
 end)
 plugin.on("paused", function()
+    -- A pause, the user's or ours, uses up the deferred one.
+    stop_at_end_pause = nil
+    if SAE.auto_pause > 0 then
+        SAE.auto_pause = 0
+        return
+    end
     save_playback(true)
 end)
 plugin.on("stopped", function()
