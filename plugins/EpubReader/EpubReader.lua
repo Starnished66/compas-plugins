@@ -553,14 +553,19 @@ local function clip_text(s, max_bytes)
     if not s or #s <= max_bytes then
         return s or ""
     end
-    -- Cut on a character boundary.
-    local clipped = s:sub(1, max_bytes + 1):gsub("[\192-\255][\128-\191]*$", "")
+    -- Cut on a character boundary: drop a character the cut splits.
+    local clipped = s:sub(1, max_bytes)
+    local after = s:byte(max_bytes + 1)
+    if after >= 0x80 and after < 0xC0 then
+        clipped = clipped:gsub("[\192-\255][\128-\191]*$", "")
+    end
     return clipped
 end
 
--- show_list copies a row into a 160-byte buffer. Clip before the spine
--- retains the label, or a slash-free href is kept whole for every itemref.
-local MAX_LABEL_BYTES = 160
+-- show_list copies a row into a 160-byte buffer, so a label holds 159 bytes.
+-- Clip before the spine retains the label, or a slash-free href is kept
+-- whole for every itemref.
+local MAX_LABEL_BYTES = 159
 local ICON_EPUB = plugin.sd_root() .. "/.plugin-assets/EpubReader/epub.png"
 
 -- A chapter href names a ZIP entry. The container path, the document
@@ -1524,7 +1529,7 @@ local function bookmark_label(bm, max_bytes)
         chapter = string.format(tr("Section %d"), bm.index)
     end
     local suffix = bm.page and (" - " .. string.format(tr("Page %d"), bm.page)) or ""
-    return clip_text(chapter, math.max(0, max_bytes - #suffix - 1)) .. suffix
+    return clip_text(chapter, math.max(0, max_bytes - #suffix)) .. suffix
 end
 
 local function chapter_href(book, index)
