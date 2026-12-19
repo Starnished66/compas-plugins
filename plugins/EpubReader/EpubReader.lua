@@ -1,7 +1,7 @@
 plugin.define({
     id = "example.epub_reader",
     name = "EPUB Reader",
-    version = "2.3.1",
+    version = "2.4.0",
     api_min = 19,
 })
 
@@ -39,6 +39,17 @@ local T = {
         ["This book is damaged or not a valid EPUB"] = "Dieses Buch ist beschädigt oder keine gültige EPUB-Datei",
         ["This book is protected (DRM) and cannot be opened"] = "Dieses Buch ist geschützt (DRM) und kann nicht geöffnet werden",
         ["Could not open this book"] = "Dieses Buch konnte nicht geöffnet werden",
+        ["Add bookmark"] = "Lesezeichen hinzufügen",
+        ["Bookmarks"] = "Lesezeichen",
+        ["Bookmark added"] = "Lesezeichen hinzugefügt",
+        ["Bookmark added, oldest removed"] = "Lesezeichen hinzugefügt, ältestes entfernt",
+        ["Bookmark deleted"] = "Lesezeichen gelöscht",
+        ["No bookmarks"] = "Keine Lesezeichen",
+        ["Delete bookmark"] = "Lesezeichen löschen",
+        ["Open the book first"] = "Buch zuerst öffnen",
+        ["Page %d"] = "Seite %d",
+        ["Could not save bookmark"] = "Lesezeichen konnte nicht gespeichert werden",
+        ["Could not delete bookmark"] = "Lesezeichen konnte nicht gelöscht werden",
     },
     es = {
         ["Opening book"] = "Abriendo libro",
@@ -70,6 +81,17 @@ local T = {
         ["This book is damaged or not a valid EPUB"] = "Este libro está dañado o no es un EPUB válido",
         ["This book is protected (DRM) and cannot be opened"] = "Este libro está protegido (DRM) y no se puede abrir",
         ["Could not open this book"] = "No se pudo abrir este libro",
+        ["Add bookmark"] = "Añadir marcador",
+        ["Bookmarks"] = "Marcadores",
+        ["Bookmark added"] = "Marcador añadido",
+        ["Bookmark added, oldest removed"] = "Marcador añadido, se eliminó el más antiguo",
+        ["Bookmark deleted"] = "Marcador eliminado",
+        ["No bookmarks"] = "Sin marcadores",
+        ["Delete bookmark"] = "Eliminar marcador",
+        ["Open the book first"] = "Abre el libro primero",
+        ["Page %d"] = "Página %d",
+        ["Could not save bookmark"] = "No se pudo guardar el marcador",
+        ["Could not delete bookmark"] = "No se pudo eliminar el marcador",
     },
     fi = {
         ["Opening book"] = "Avataan kirjaa",
@@ -101,6 +123,17 @@ local T = {
         ["This book is damaged or not a valid EPUB"] = "Tämä kirja on vioittunut tai ei ole kelvollinen EPUB",
         ["This book is protected (DRM) and cannot be opened"] = "Tämä kirja on suojattu (DRM), eikä sitä voi avata",
         ["Could not open this book"] = "Kirjaa ei voitu avata",
+        ["Add bookmark"] = "Lisää kirjanmerkki",
+        ["Bookmarks"] = "Kirjanmerkit",
+        ["Bookmark added"] = "Kirjanmerkki lisätty",
+        ["Bookmark added, oldest removed"] = "Kirjanmerkki lisätty, vanhin poistettu",
+        ["Bookmark deleted"] = "Kirjanmerkki poistettu",
+        ["No bookmarks"] = "Ei kirjanmerkkejä",
+        ["Delete bookmark"] = "Poista kirjanmerkki",
+        ["Open the book first"] = "Avaa kirja ensin",
+        ["Page %d"] = "Sivu %d",
+        ["Could not save bookmark"] = "Kirjanmerkkiä ei voitu tallentaa",
+        ["Could not delete bookmark"] = "Kirjanmerkkiä ei voitu poistaa",
     },
     fr = {
         ["Opening book"] = "Ouverture du livre",
@@ -132,6 +165,17 @@ local T = {
         ["This book is damaged or not a valid EPUB"] = "Ce livre est endommagé ou n'est pas un EPUB valide",
         ["This book is protected (DRM) and cannot be opened"] = "Ce livre est protégé (DRM) et ne peut pas être ouvert",
         ["Could not open this book"] = "Impossible d'ouvrir ce livre",
+        ["Add bookmark"] = "Ajouter un marque-page",
+        ["Bookmarks"] = "Marque-pages",
+        ["Bookmark added"] = "Marque-page ajouté",
+        ["Bookmark added, oldest removed"] = "Marque-page ajouté, le plus ancien supprimé",
+        ["Bookmark deleted"] = "Marque-page supprimé",
+        ["No bookmarks"] = "Aucun marque-page",
+        ["Delete bookmark"] = "Supprimer le marque-page",
+        ["Open the book first"] = "Ouvrez d'abord le livre",
+        ["Page %d"] = "Page %d",
+        ["Could not save bookmark"] = "Impossible d'enregistrer le marque-page",
+        ["Could not delete bookmark"] = "Impossible de supprimer le marque-page",
     },
     it = {
         ["Opening book"] = "Apertura del libro",
@@ -163,6 +207,17 @@ local T = {
         ["This book is damaged or not a valid EPUB"] = "Questo libro è danneggiato o non è un EPUB valido",
         ["This book is protected (DRM) and cannot be opened"] = "Questo libro è protetto (DRM) e non può essere aperto",
         ["Could not open this book"] = "Impossibile aprire questo libro",
+        ["Add bookmark"] = "Aggiungi segnalibro",
+        ["Bookmarks"] = "Segnalibri",
+        ["Bookmark added"] = "Segnalibro aggiunto",
+        ["Bookmark added, oldest removed"] = "Segnalibro aggiunto, rimosso il più vecchio",
+        ["Bookmark deleted"] = "Segnalibro eliminato",
+        ["No bookmarks"] = "Nessun segnalibro",
+        ["Delete bookmark"] = "Elimina segnalibro",
+        ["Open the book first"] = "Apri prima il libro",
+        ["Page %d"] = "Pagina %d",
+        ["Could not save bookmark"] = "Impossibile salvare il segnalibro",
+        ["Could not delete bookmark"] = "Impossibile eliminare il segnalibro",
     },
     ja = {
         ["Opening book"] = "本を開いています",
@@ -194,6 +249,17 @@ local T = {
         ["This book is damaged or not a valid EPUB"] = "この本は破損しているか、有効な EPUB ではありません",
         ["This book is protected (DRM) and cannot be opened"] = "この本は保護(DRM)されているため開けません",
         ["Could not open this book"] = "この本を開けませんでした",
+        ["Add bookmark"] = "ブックマークを追加",
+        ["Bookmarks"] = "ブックマーク",
+        ["Bookmark added"] = "ブックマークを追加しました",
+        ["Bookmark added, oldest removed"] = "ブックマークを追加し、最も古いものを削除しました",
+        ["Bookmark deleted"] = "ブックマークを削除しました",
+        ["No bookmarks"] = "ブックマークがありません",
+        ["Delete bookmark"] = "ブックマークを削除",
+        ["Open the book first"] = "先に本を開いてください",
+        ["Page %d"] = "%d ページ",
+        ["Could not save bookmark"] = "ブックマークを保存できませんでした",
+        ["Could not delete bookmark"] = "ブックマークを削除できませんでした",
     },
     nl = {
         ["Opening book"] = "Boek openen",
@@ -225,6 +291,17 @@ local T = {
         ["This book is damaged or not a valid EPUB"] = "Dit boek is beschadigd of geen geldige EPUB",
         ["This book is protected (DRM) and cannot be opened"] = "Dit boek is beveiligd (DRM) en kan niet worden geopend",
         ["Could not open this book"] = "Dit boek kon niet worden geopend",
+        ["Add bookmark"] = "Bladwijzer toevoegen",
+        ["Bookmarks"] = "Bladwijzers",
+        ["Bookmark added"] = "Bladwijzer toegevoegd",
+        ["Bookmark added, oldest removed"] = "Bladwijzer toegevoegd, oudste verwijderd",
+        ["Bookmark deleted"] = "Bladwijzer verwijderd",
+        ["No bookmarks"] = "Geen bladwijzers",
+        ["Delete bookmark"] = "Bladwijzer verwijderen",
+        ["Open the book first"] = "Open eerst het boek",
+        ["Page %d"] = "Pagina %d",
+        ["Could not save bookmark"] = "Bladwijzer kon niet worden opgeslagen",
+        ["Could not delete bookmark"] = "Bladwijzer kon niet worden verwijderd",
     },
     pt = {
         ["Opening book"] = "Abrindo livro",
@@ -256,6 +333,17 @@ local T = {
         ["This book is damaged or not a valid EPUB"] = "Este livro está danificado ou não é um EPUB válido",
         ["This book is protected (DRM) and cannot be opened"] = "Este livro é protegido (DRM) e não pode ser aberto",
         ["Could not open this book"] = "Não foi possível abrir este livro",
+        ["Add bookmark"] = "Adicionar marcador",
+        ["Bookmarks"] = "Marcadores",
+        ["Bookmark added"] = "Marcador adicionado",
+        ["Bookmark added, oldest removed"] = "Marcador adicionado, o mais antigo foi removido",
+        ["Bookmark deleted"] = "Marcador excluído",
+        ["No bookmarks"] = "Sem marcadores",
+        ["Delete bookmark"] = "Excluir marcador",
+        ["Open the book first"] = "Abra o livro primeiro",
+        ["Page %d"] = "Página %d",
+        ["Could not save bookmark"] = "Não foi possível salvar o marcador",
+        ["Could not delete bookmark"] = "Não foi possível excluir o marcador",
     },
     ru = {
         ["Opening book"] = "Открытие книги",
@@ -287,6 +375,17 @@ local T = {
         ["This book is damaged or not a valid EPUB"] = "Эта книга повреждена или не является корректным EPUB",
         ["This book is protected (DRM) and cannot be opened"] = "Эта книга защищена (DRM) и не может быть открыта",
         ["Could not open this book"] = "Не удалось открыть эту книгу",
+        ["Add bookmark"] = "Добавить закладку",
+        ["Bookmarks"] = "Закладки",
+        ["Bookmark added"] = "Закладка добавлена",
+        ["Bookmark added, oldest removed"] = "Закладка добавлена, самая старая удалена",
+        ["Bookmark deleted"] = "Закладка удалена",
+        ["No bookmarks"] = "Нет закладок",
+        ["Delete bookmark"] = "Удалить закладку",
+        ["Open the book first"] = "Сначала откройте книгу",
+        ["Page %d"] = "Страница %d",
+        ["Could not save bookmark"] = "Не удалось сохранить закладку",
+        ["Could not delete bookmark"] = "Не удалось удалить закладку",
     },
     uk = {
         ["Opening book"] = "Відкриття книги",
@@ -318,6 +417,17 @@ local T = {
         ["This book is damaged or not a valid EPUB"] = "Ця книга пошкоджена або не є коректним EPUB",
         ["This book is protected (DRM) and cannot be opened"] = "Ця книга захищена (DRM) і не може бути відкрита",
         ["Could not open this book"] = "Не вдалося відкрити цю книгу",
+        ["Add bookmark"] = "Додати закладку",
+        ["Bookmarks"] = "Закладки",
+        ["Bookmark added"] = "Закладку додано",
+        ["Bookmark added, oldest removed"] = "Закладку додано, найстарішу видалено",
+        ["Bookmark deleted"] = "Закладку видалено",
+        ["No bookmarks"] = "Немає закладок",
+        ["Delete bookmark"] = "Видалити закладку",
+        ["Open the book first"] = "Спочатку відкрийте книгу",
+        ["Page %d"] = "Сторінка %d",
+        ["Could not save bookmark"] = "Не вдалося зберегти закладку",
+        ["Could not delete bookmark"] = "Не вдалося видалити закладку",
     },
     vi = {
         ["Opening book"] = "Đang mở sách",
@@ -349,6 +459,17 @@ local T = {
         ["This book is damaged or not a valid EPUB"] = "Sách này bị hỏng hoặc không phải EPUB hợp lệ",
         ["This book is protected (DRM) and cannot be opened"] = "Sách này được bảo vệ (DRM) nên không thể mở",
         ["Could not open this book"] = "Không mở được sách này",
+        ["Add bookmark"] = "Thêm dấu trang",
+        ["Bookmarks"] = "Dấu trang",
+        ["Bookmark added"] = "Đã thêm dấu trang",
+        ["Bookmark added, oldest removed"] = "Đã thêm dấu trang, đã xóa dấu trang cũ nhất",
+        ["Bookmark deleted"] = "Đã xóa dấu trang",
+        ["No bookmarks"] = "Không có dấu trang",
+        ["Delete bookmark"] = "Xóa dấu trang",
+        ["Open the book first"] = "Hãy mở sách trước",
+        ["Page %d"] = "Trang %d",
+        ["Could not save bookmark"] = "Không thể lưu dấu trang",
+        ["Could not delete bookmark"] = "Không thể xóa dấu trang",
     },
     zh_CN = {
         ["Opening book"] = "正在打开图书",
@@ -380,6 +501,17 @@ local T = {
         ["This book is damaged or not a valid EPUB"] = "这本书已损坏或不是有效的 EPUB",
         ["This book is protected (DRM) and cannot be opened"] = "这本书受保护(DRM),无法打开",
         ["Could not open this book"] = "无法打开这本书",
+        ["Add bookmark"] = "添加书签",
+        ["Bookmarks"] = "书签",
+        ["Bookmark added"] = "已添加书签",
+        ["Bookmark added, oldest removed"] = "已添加书签，最早的书签已移除",
+        ["Bookmark deleted"] = "书签已删除",
+        ["No bookmarks"] = "没有书签",
+        ["Delete bookmark"] = "删除书签",
+        ["Open the book first"] = "请先打开这本书",
+        ["Page %d"] = "第 %d 页",
+        ["Could not save bookmark"] = "无法保存书签",
+        ["Could not delete bookmark"] = "无法删除书签",
     },
 }
 local function tr(s)
@@ -390,7 +522,7 @@ end
 -- Scans Books and immediate subfolders, parses container.xml and the OPF,
 -- converts chapters to text blocks, and opens paged text reading straight
 -- at the saved position, continuing across chapters. A long press on a book
--- offers its table of contents, the font size and the background colour.
+-- offers its table of contents, bookmarks, font size and background colour.
 
 -- Last slash, forward only. Lua's pattern matcher backtracks on [^/]+$.
 local function basename(path)
@@ -1269,20 +1401,130 @@ local function parse_book_toc(book_path)
 end
 
 -- Keys are hashed because storage keys are capped at 128 bytes.
+local MAX_BOOKMARKS = 64
+
+local function to_int(n)
+    n = tonumber(n)
+    return n and math.tointeger(n) or nil
+end
+
+local function sanitize_line(s)
+    if not s or s == "" then
+        return ""
+    end
+    return clip_text(collapse_whitespace(s), MAX_LABEL_BYTES)
+end
+
 local function pos_key(book_path)
     return "pos:" .. plugin.md5(book_path)
 end
 
+-- Reads both the legacy "index\noffset" format and the extended format with
+-- page and displayed chapter title on lines 3 and 4.
 local function load_pos(book_path)
     local pos_str = plugin.storage.get(pos_key(book_path))
     if not pos_str then
-        return nil, nil
+        return nil, nil, nil, nil
     end
-    return tonumber(pos_str:match("^(%d+)")), tonumber(pos_str:match("\n(%d+)$"))
+    local idx_s, off_s, rest = pos_str:match("^(%d+)\n(%d+)(.*)$")
+    local index = tonumber(idx_s)
+    local offset = tonumber(off_s)
+    if not index or not offset then
+        return nil, nil, nil, nil
+    end
+    local page, chapter
+    if rest and rest ~= "" then
+        local page_s, title_s = rest:match("^\n(%d*)\n(.*)$")
+        page = tonumber(page_s)
+        if page and page < 1 then
+            page = nil
+        end
+        if title_s and title_s ~= "" then
+            chapter = title_s
+        end
+    end
+    return index, offset, page, chapter
 end
 
-local function save_pos(book_path, index, byte_offset)
-    plugin.storage.set(pos_key(book_path), tostring(index) .. "\n" .. tostring(byte_offset or 0))
+local function save_pos(book_path, index, byte_offset, page, chapter_title)
+    local idx = to_int(index)
+    if not idx or idx < 1 then
+        return
+    end
+    local off = to_int(byte_offset)
+    if not off or off < 0 then
+        off = 0
+    end
+    local p = to_int(page)
+    local p_str = (p and p >= 1) and tostring(p) or ""
+    local c_str = sanitize_line(chapter_title)
+    plugin.storage.set(
+        pos_key(book_path),
+        tostring(idx) .. "\n" .. tostring(off) .. "\n" .. p_str .. "\n" .. c_str
+    )
+end
+
+local function bookmarks_key(book_path)
+    return "bm:" .. plugin.md5(book_path)
+end
+
+-- Stored newest first, one line per bookmark: index\toffset\tpage\tchapter.
+local function load_bookmarks(book_path)
+    local raw, err = plugin.storage.get(bookmarks_key(book_path))
+    if err then
+        return nil, err
+    end
+    local list = {}
+    if not raw or raw == "" then
+        return list
+    end
+    for line in (raw .. "\n"):gmatch("([^\n]*)\n") do
+        if line ~= "" then
+            local idx_s, off_s, page_s, chapter = line:match("^(%d+)\t(%d+)\t(%d*)\t(.*)$")
+            local index = tonumber(idx_s)
+            local offset = tonumber(off_s)
+            if index and index >= 1 and offset and offset >= 0 then
+                local page = tonumber(page_s)
+                if page and page < 1 then
+                    page = nil
+                end
+                list[#list + 1] = {
+                    index = index,
+                    offset = offset,
+                    page = page,
+                    chapter = chapter or "",
+                }
+            end
+        end
+    end
+    return list
+end
+
+local function save_bookmarks(book_path, list)
+    local key = bookmarks_key(book_path)
+    if #list == 0 then
+        return plugin.storage.delete(key)
+    end
+    local lines = {}
+    for i = 1, #list do
+        local bm = list[i]
+        local p = to_int(bm.page)
+        local p_str = (p and p >= 1) and tostring(p) or ""
+        local c_str = sanitize_line(bm.chapter)
+        lines[i] = tostring(bm.index) .. "\t" .. tostring(bm.offset or 0) .. "\t" .. p_str .. "\t" .. c_str
+    end
+    return plugin.storage.set(key, table.concat(lines, "\n"))
+end
+
+-- The chapter part is clipped, never the page suffix. Rows without wrap
+-- hold 159 bytes.
+local function bookmark_label(bm, max_bytes)
+    local chapter = bm.chapter
+    if not chapter or chapter == "" then
+        chapter = string.format(tr("Section %d"), bm.index)
+    end
+    local suffix = bm.page and (" - " .. string.format(tr("Page %d"), bm.page)) or ""
+    return clip_text(chapter, math.max(0, max_bytes - #suffix - 1)) .. suffix
 end
 
 local function chapter_href(book, index)
@@ -1678,16 +1920,28 @@ local function open_chapter(book_path, book, index, step, start, ctx, pending)
             title = ((not book.toc_read or #book.toc == 0) and first_heading(blocks))
                 or clip_text(book.title, MAX_LABEL_BYTES)
         end
+        local turned = false
         local opts = {
             images = images,
             page = start and start.page,
             offset = offset,
-            on_turn = function(_, _, byte_offset)
-                save_pos(book_path, index, byte_offset)
+            on_turn = function(page, _, byte_offset)
+                turned = true
+                save_pos(book_path, index, byte_offset, page, title)
             end,
-            on_close = function(_, byte_offset)
+            on_close = function(page, byte_offset)
                 chapter_generation = chapter_generation + 1
-                save_pos(book_path, index, byte_offset)
+                if not turned and offset and offset > 0 then
+                    -- Closed before reaching the requested spot: the reported page is
+                    -- not for this position, so keep the known one only if it matches.
+                    local old_idx, old_off, old_page = load_pos(book_path)
+                    if old_idx == index and old_off == byte_offset then
+                        page = old_page
+                    else
+                        page = nil
+                    end
+                end
+                save_pos(book_path, index, byte_offset, page, title)
             end,
             replace = ctx.replace,
             on_end = function(direction)
@@ -1839,13 +2093,19 @@ local function open_chapters(book_path)
     end)
 end
 
--- Opens the book at the saved spot, or its start.
-local function open_book(book_path, list_handle)
+-- Parses the OPF and, up to this many chapters, the table of contents in the
+-- same call so chapters get names.
+local function parse_book_named(book_path)
     local book = parse_book(book_path)
-    -- Up to this size the table of contents fits in the same call and names chapters.
     if book and #book.spine <= 1000 then
         book = parse_book_toc(book_path)
     end
+    return book
+end
+
+-- Opens the book at a given spine index and byte offset, or at its start.
+local function open_book_at(book_path, index, offset, list_handle)
+    local book = parse_book_named(book_path)
     if not book then
         return
     end
@@ -1854,11 +2114,16 @@ local function open_book(book_path, list_handle)
         return
     end
 
-    local saved_chap, saved_off = load_pos(book_path)
-    if not saved_chap or saved_chap < 1 or saved_chap > #book.spine then
-        saved_chap, saved_off = 1, 0
+    if not index or index < 1 or index > #book.spine then
+        index, offset = 1, 0
     end
-    open_chapter(book_path, book, saved_chap, 1, { offset = saved_off }, { list = list_handle })
+    open_chapter(book_path, book, index, 1, { offset = offset or 0 }, { list = list_handle })
+end
+
+-- Opens the book at the saved spot, or its start.
+local function open_book(book_path, list_handle)
+    local saved_chap, saved_off = load_pos(book_path)
+    open_book_at(book_path, saved_chap, saved_off, list_handle)
 end
 
 local function book_details(book_path)
@@ -1913,21 +2178,132 @@ local function open_background_menu()
     end, stored_index("bg", #names, 1))
 end
 
+local function add_bookmark(book_path)
+    local saved_chap, saved_off, saved_page, saved_chapter = load_pos(book_path)
+    if not saved_chap or saved_chap < 1 then
+        plugin.show_toast(tr("Open the book first"))
+        return
+    end
+    local chapter = saved_chapter
+    if not chapter or chapter == "" then
+        local book = parse_book_named(book_path)
+        if book then
+            local href = chapter_href(book, saved_chap)
+            if href and book.titles[href] and book.titles[href] ~= "" then
+                chapter = book.titles[href]
+            end
+        end
+    end
+    local list, err = load_bookmarks(book_path)
+    if err then
+        plugin.show_toast(tr("Could not save bookmark"))
+        return
+    end
+    table.insert(list, 1, {
+        index = saved_chap,
+        offset = saved_off or 0,
+        page = saved_page,
+        chapter = sanitize_line(chapter),
+    })
+    local trimmed = false
+    while #list > MAX_BOOKMARKS do
+        list[#list] = nil
+        trimmed = true
+    end
+    if not save_bookmarks(book_path, list) then
+        plugin.show_toast(tr("Could not save bookmark"))
+        return
+    end
+    if trimmed then
+        plugin.show_toast(tr("Bookmark added, oldest removed"))
+    else
+        plugin.show_toast(tr("Bookmark added"))
+    end
+end
+
+local function open_bookmarks(book_path)
+    local list, err = load_bookmarks(book_path)
+    if err then
+        plugin.show_toast(tr("unavailable"))
+        return
+    end
+    if #list == 0 then
+        plugin.show_toast(tr("No bookmarks"))
+        return
+    end
+
+    local list_handle
+    local function render(replace_handle)
+        chapter_generation = chapter_generation + 1 -- drops a chapter still preparing pictures
+        if #list == 0 then
+            if replace_handle then
+                list_handle = plugin.show_list(
+                    tr("Bookmarks"),
+                    { { label = tr("No bookmarks") } },
+                    function() end,
+                    { replace = replace_handle }
+                )
+            end
+            return
+        end
+        local wrap = plugin.has_capability and plugin.has_capability("ui.list_wrap")
+        local rows = {}
+        for i = 1, #list do
+            rows[i] = { label = bookmark_label(list[i], wrap and 511 or 159), wrap = wrap or nil }
+        end
+        local opts = {
+            replace = replace_handle,
+            on_hold = function(i)
+                local bm = list[i]
+                if not bm then
+                    return
+                end
+                show_menu(clip_text(bookmark_label(bm, 159), 80), { tr("Delete bookmark") }, function()
+                    local removed = table.remove(list, i)
+                    if not save_bookmarks(book_path, list) then
+                        table.insert(list, i, removed)
+                        plugin.show_toast(tr("Could not delete bookmark"))
+                        return
+                    end
+                    plugin.show_toast(tr("Bookmark deleted"))
+                    render(list_handle)
+                end)
+            end,
+        }
+        list_handle = plugin.show_list(tr("Bookmarks"), rows, function(i)
+            local bm = list[i]
+            if bm then
+                open_book_at(book_path, bm.index, bm.offset, list_handle)
+            end
+        end, opts)
+    end
+
+    render(nil)
+end
+
 -- Long press on a book.
 local function open_book_menu(book_path)
     -- The OPF is read here so Chapters only adds the table of contents:
     -- one plugin call cannot afford both for a book of thousands of chapters.
     parse_book(book_path)
     local title = book_details(book_path)
-    show_menu(clip_text(title, 80), { tr("Chapters"), tr("Font size"), tr("Background colour") }, function(i)
-        if i == 1 then
-            open_chapters(book_path)
-        elseif i == 2 then
-            open_font_menu()
-        else
-            open_background_menu()
+    show_menu(
+        clip_text(title, 80),
+        { tr("Chapters"), tr("Add bookmark"), tr("Bookmarks"), tr("Font size"), tr("Background colour") },
+        function(i)
+            if i == 1 then
+                open_chapters(book_path)
+            elseif i == 2 then
+                add_bookmark(book_path)
+            elseif i == 3 then
+                open_bookmarks(book_path)
+            elseif i == 4 then
+                open_font_menu()
+            else
+                open_background_menu()
+            end
         end
-    end)
+    )
 end
 
 -- Covers and titles not read yet are prepared in the background and appear
