@@ -1,4 +1,4 @@
-plugin.define({ id = "example.podcasts", name = "Podcasts", version = "1.10.0", api_min = 19 })
+plugin.define({ id = "example.podcasts", name = "Podcasts", version = "1.11.0", api_min = 19 })
 
 local T = {
     de = {
@@ -130,6 +130,24 @@ local T = {
         ["Settings"] = "Einstellungen",
         ["Resume did not complete. Retry Resume from the episode."] = "Fortsetzen fehlgeschlagen. Versuche Fortsetzen in der Folge erneut.",
         ["Podcasts needs a newer player build"] = "Podcasts erfordert eine neuere Player-Version",
+        ["Top podcasts"] = "Top-Podcasts",
+        ["Could not load top podcasts. Try again."] = "Top-Podcasts konnten nicht geladen werden. Erneut versuchen.",
+        ["Episode order"] = "Folgenreihenfolge",
+        ["Episode order: %s"] = "Folgenreihenfolge: %s",
+        ["Newest first"] = "Neueste zuerst",
+        ["Oldest first"] = "Älteste zuerst",
+        ["Played threshold"] = "Als gespielt ab",
+        ["Played threshold: %s"] = "Als gespielt ab: %s",
+        ["Last 30 seconds"] = "Letzte 30 Sekunden",
+        ["Last minute"] = "Letzte Minute",
+        ["Last 2 minutes"] = "Letzte 2 Minuten",
+        ["Played threshold updated"] = "Schwelle für Gespielt aktualisiert",
+        ["Could not save settings. Try again."] = "Einstellungen konnten nicht gespeichert werden. Erneut versuchen.",
+        ["Stop at end of episode: %s"] = "Am Folgenende anhalten: %s",
+        ["On"] = "Ein",
+        ["Off"] = "Aus",
+        ["Will pause at end of episode"] = "Pausiert am Folgenende",
+        ["Stop at end of episode off"] = "Am Folgenende anhalten aus",
     },
     es = {
         ["Podcasts"] = "Podcasts",
@@ -260,6 +278,24 @@ local T = {
         ["Settings"] = "Ajustes",
         ["Resume did not complete. Retry Resume from the episode."] = "No se pudo reanudar. Vuelve a intentar Reanudar desde el episodio.",
         ["Podcasts needs a newer player build"] = "Podcasts requiere una versión más reciente del reproductor",
+        ["Top podcasts"] = "Podcasts destacados",
+        ["Could not load top podcasts. Try again."] = "No se pudieron cargar los podcasts destacados. Inténtalo de nuevo.",
+        ["Episode order"] = "Orden de episodios",
+        ["Episode order: %s"] = "Orden de episodios: %s",
+        ["Newest first"] = "Más recientes primero",
+        ["Oldest first"] = "Más antiguos primero",
+        ["Played threshold"] = "Umbral de reproducido",
+        ["Played threshold: %s"] = "Umbral de reproducido: %s",
+        ["Last 30 seconds"] = "Últimos 30 segundos",
+        ["Last minute"] = "Último minuto",
+        ["Last 2 minutes"] = "Últimos 2 minutos",
+        ["Played threshold updated"] = "Umbral de reproducido actualizado",
+        ["Could not save settings. Try again."] = "No se pudieron guardar los ajustes. Inténtalo de nuevo.",
+        ["Stop at end of episode: %s"] = "Detener al final del episodio: %s",
+        ["On"] = "On",
+        ["Off"] = "Off",
+        ["Will pause at end of episode"] = "Se pausará al final del episodio",
+        ["Stop at end of episode off"] = "Detener al final del episodio: Off",
     },
     fi = {
         ["Podcasts"] = "Podcastit",
@@ -390,6 +426,24 @@ local T = {
         ["Settings"] = "Asetukset",
         ["Resume did not complete. Retry Resume from the episode."] = "Jatkaminen epäonnistui. Yritä Jatka-toimintoa uudelleen jaksosta.",
         ["Podcasts needs a newer player build"] = "Podcastit vaatii uudemman soitinversion",
+        ["Top podcasts"] = "Suosituimmat podcastit",
+        ["Could not load top podcasts. Try again."] = "Suosituimpia podcasteja ei voitu ladata. Yritä uudelleen.",
+        ["Episode order"] = "Jaksojärjestys",
+        ["Episode order: %s"] = "Jaksojärjestys: %s",
+        ["Newest first"] = "Uusimmat ensin",
+        ["Oldest first"] = "Vanhimmat ensin",
+        ["Played threshold"] = "Kuunneltu-raja",
+        ["Played threshold: %s"] = "Kuunneltu-raja: %s",
+        ["Last 30 seconds"] = "Viimeiset 30 sekuntia",
+        ["Last minute"] = "Viimeinen minuutti",
+        ["Last 2 minutes"] = "Viimeiset 2 minuuttia",
+        ["Played threshold updated"] = "Kuunneltu-raja päivitetty",
+        ["Could not save settings. Try again."] = "Asetuksia ei voitu tallentaa. Yritä uudelleen.",
+        ["Stop at end of episode: %s"] = "Pysäytä jakson lopussa: %s",
+        ["On"] = "Päällä",
+        ["Off"] = "Pois",
+        ["Will pause at end of episode"] = "Keskeytetään jakson lopussa",
+        ["Stop at end of episode off"] = "Pysäytys jakson lopussa pois",
     },
     fr = {
         ["Podcasts"] = "Podcasts",
@@ -520,6 +574,24 @@ local T = {
         ["Settings"] = "Paramètres",
         ["Resume did not complete. Retry Resume from the episode."] = "La reprise a échoué. Réessayez Reprendre depuis l'épisode.",
         ["Podcasts needs a newer player build"] = "Podcasts nécessite une version plus récente du lecteur",
+        ["Top podcasts"] = "Top podcasts",
+        ["Could not load top podcasts. Try again."] = "Impossible de charger les top podcasts. Réessayez.",
+        ["Episode order"] = "Ordre des épisodes",
+        ["Episode order: %s"] = "Ordre des épisodes : %s",
+        ["Newest first"] = "Plus récents d'abord",
+        ["Oldest first"] = "Plus anciens d'abord",
+        ["Played threshold"] = "Seuil de lecture",
+        ["Played threshold: %s"] = "Seuil de lecture : %s",
+        ["Last 30 seconds"] = "30 dernières secondes",
+        ["Last minute"] = "Dernière minute",
+        ["Last 2 minutes"] = "2 dernières minutes",
+        ["Played threshold updated"] = "Seuil de lecture mis à jour",
+        ["Could not save settings. Try again."] = "Impossible d'enregistrer les paramètres. Réessayez.",
+        ["Stop at end of episode: %s"] = "Arrêter à la fin de l'épisode : %s",
+        ["On"] = "Activé",
+        ["Off"] = "Désactivé",
+        ["Will pause at end of episode"] = "Mise en pause à la fin de l'épisode",
+        ["Stop at end of episode off"] = "Arrêt en fin d'épisode désactivé",
     },
     it = {
         ["Podcasts"] = "Podcast",
@@ -650,6 +722,24 @@ local T = {
         ["Settings"] = "Impostazioni",
         ["Resume did not complete. Retry Resume from the episode."] = "Ripresa non riuscita. Riprova Riprendi dall'episodio.",
         ["Podcasts needs a newer player build"] = "Podcast richiede una versione più recente del lettore",
+        ["Top podcasts"] = "Podcast popolari",
+        ["Could not load top podcasts. Try again."] = "Impossibile caricare i podcast popolari. Riprova.",
+        ["Episode order"] = "Ordine episodi",
+        ["Episode order: %s"] = "Ordine episodi: %s",
+        ["Newest first"] = "Più recenti prima",
+        ["Oldest first"] = "Meno recenti prima",
+        ["Played threshold"] = "Soglia ascoltato",
+        ["Played threshold: %s"] = "Soglia ascoltato: %s",
+        ["Last 30 seconds"] = "Ultimi 30 secondi",
+        ["Last minute"] = "Ultimo minuto",
+        ["Last 2 minutes"] = "Ultimi 2 minuti",
+        ["Played threshold updated"] = "Soglia ascoltato aggiornata",
+        ["Could not save settings. Try again."] = "Impossibile salvare le impostazioni. Riprova.",
+        ["Stop at end of episode: %s"] = "Ferma a fine episodio: %s",
+        ["On"] = "Attivo",
+        ["Off"] = "Disattivato",
+        ["Will pause at end of episode"] = "In pausa a fine episodio",
+        ["Stop at end of episode off"] = "Stop a fine episodio disattivato",
     },
     ja = {
         ["Podcasts"] = "ポッドキャスト",
@@ -780,6 +870,24 @@ local T = {
         ["Settings"] = "設定",
         ["Resume did not complete. Retry Resume from the episode."] = "再開できませんでした。エピソードからもう一度「再開」をお試しください。",
         ["Podcasts needs a newer player build"] = "ポッドキャストには新しいプレイヤービルドが必要です",
+        ["Top podcasts"] = "人気ポッドキャスト",
+        ["Could not load top podcasts. Try again."] = "人気ポッドキャストを読み込めませんでした。再試行してください。",
+        ["Episode order"] = "エピソードの並び順",
+        ["Episode order: %s"] = "エピソードの並び順: %s",
+        ["Newest first"] = "新しい順",
+        ["Oldest first"] = "古い順",
+        ["Played threshold"] = "再生済みのしきい値",
+        ["Played threshold: %s"] = "再生済みのしきい値: %s",
+        ["Last 30 seconds"] = "残り30秒",
+        ["Last minute"] = "残り1分",
+        ["Last 2 minutes"] = "残り2分",
+        ["Played threshold updated"] = "再生済みのしきい値を更新しました",
+        ["Could not save settings. Try again."] = "設定を保存できませんでした。再試行してください。",
+        ["Stop at end of episode: %s"] = "エピソード終了時に停止: %s",
+        ["On"] = "オン",
+        ["Off"] = "オフ",
+        ["Will pause at end of episode"] = "エピソード終了時に一時停止します",
+        ["Stop at end of episode off"] = "エピソード終了時の停止をオフにしました",
     },
     nl = {
         ["Podcasts"] = "Podcasts",
@@ -910,6 +1018,24 @@ local T = {
         ["Settings"] = "Instellingen",
         ["Resume did not complete. Retry Resume from the episode."] = "Hervatten niet gelukt. Probeer Hervatten opnieuw vanuit de aflevering.",
         ["Podcasts needs a newer player build"] = "Podcasts vereist een nieuwere spelerversie",
+        ["Top podcasts"] = "Populaire podcasts",
+        ["Could not load top podcasts. Try again."] = "Kan populaire podcasts niet laden. Probeer het opnieuw.",
+        ["Episode order"] = "Volgorde afleveringen",
+        ["Episode order: %s"] = "Volgorde afleveringen: %s",
+        ["Newest first"] = "Nieuwste eerst",
+        ["Oldest first"] = "Oudste eerst",
+        ["Played threshold"] = "Drempel afgespeeld",
+        ["Played threshold: %s"] = "Drempel afgespeeld: %s",
+        ["Last 30 seconds"] = "Laatste 30 seconden",
+        ["Last minute"] = "Laatste minuut",
+        ["Last 2 minutes"] = "Laatste 2 minuten",
+        ["Played threshold updated"] = "Drempel afgespeeld bijgewerkt",
+        ["Could not save settings. Try again."] = "Kan instellingen niet opslaan. Probeer het opnieuw.",
+        ["Stop at end of episode: %s"] = "Stop aan einde van aflevering: %s",
+        ["On"] = "Aan",
+        ["Off"] = "Uit",
+        ["Will pause at end of episode"] = "Pauzeert aan het einde van de aflevering",
+        ["Stop at end of episode off"] = "Stop aan einde van aflevering uit",
     },
     pt = {
         ["Podcasts"] = "Podcasts",
@@ -1040,6 +1166,24 @@ local T = {
         ["Settings"] = "Configurações",
         ["Resume did not complete. Retry Resume from the episode."] = "A retomada não foi concluída. Tente Retomar novamente a partir do episódio.",
         ["Podcasts needs a newer player build"] = "Podcasts requer uma versão mais recente do reprodutor",
+        ["Top podcasts"] = "Podcasts populares",
+        ["Could not load top podcasts. Try again."] = "Não foi possível carregar os podcasts populares. Tente novamente.",
+        ["Episode order"] = "Ordem dos episódios",
+        ["Episode order: %s"] = "Ordem dos episódios: %s",
+        ["Newest first"] = "Mais recentes primeiro",
+        ["Oldest first"] = "Mais antigos primeiro",
+        ["Played threshold"] = "Limite de reproduzido",
+        ["Played threshold: %s"] = "Limite de reproduzido: %s",
+        ["Last 30 seconds"] = "Últimos 30 segundos",
+        ["Last minute"] = "Último minuto",
+        ["Last 2 minutes"] = "Últimos 2 minutos",
+        ["Played threshold updated"] = "Limite de reproduzido atualizado",
+        ["Could not save settings. Try again."] = "Não foi possível salvar as configurações. Tente novamente.",
+        ["Stop at end of episode: %s"] = "Parar no fim do episódio: %s",
+        ["On"] = "Ativado",
+        ["Off"] = "Desativado",
+        ["Will pause at end of episode"] = "Vai pausar no fim do episódio",
+        ["Stop at end of episode off"] = "Parar no fim do episódio desativado",
     },
     ru = {
         ["Podcasts"] = "Подкасты",
@@ -1170,6 +1314,24 @@ local T = {
         ["Settings"] = "Настройки",
         ["Resume did not complete. Retry Resume from the episode."] = "Не удалось продолжить. Повторите «Продолжить» из меню выпуска.",
         ["Podcasts needs a newer player build"] = "Для подкастов требуется более новая сборка плеера",
+        ["Top podcasts"] = "Популярные подкасты",
+        ["Could not load top podcasts. Try again."] = "Не удалось загрузить популярные подкасты. Повторите попытку.",
+        ["Episode order"] = "Порядок выпусков",
+        ["Episode order: %s"] = "Порядок выпусков: %s",
+        ["Newest first"] = "Сначала новые",
+        ["Oldest first"] = "Сначала старые",
+        ["Played threshold"] = "Порог прослушивания",
+        ["Played threshold: %s"] = "Порог прослушивания: %s",
+        ["Last 30 seconds"] = "Последние 30 секунд",
+        ["Last minute"] = "Последняя минута",
+        ["Last 2 minutes"] = "Последние 2 минуты",
+        ["Played threshold updated"] = "Порог прослушивания обновлён",
+        ["Could not save settings. Try again."] = "Не удалось сохранить настройки. Повторите попытку.",
+        ["Stop at end of episode: %s"] = "Остановить в конце выпуска: %s",
+        ["On"] = "Вкл.",
+        ["Off"] = "Выкл.",
+        ["Will pause at end of episode"] = "Пауза в конце выпуска",
+        ["Stop at end of episode off"] = "Остановка в конце выпуска выключена",
     },
     uk = {
         ["Podcasts"] = "Подкасти",
@@ -1300,6 +1462,24 @@ local T = {
         ["Settings"] = "Налаштування",
         ["Resume did not complete. Retry Resume from the episode."] = "Не вдалося продовжити. Повторіть «Продовжити» з меню випуску.",
         ["Podcasts needs a newer player build"] = "Для подкастів потрібна новіша збірка плеєра",
+        ["Top podcasts"] = "Популярні подкасти",
+        ["Could not load top podcasts. Try again."] = "Не вдалося завантажити популярні подкасти. Спробуйте ще раз.",
+        ["Episode order"] = "Порядок випусків",
+        ["Episode order: %s"] = "Порядок випусків: %s",
+        ["Newest first"] = "Спочатку нові",
+        ["Oldest first"] = "Спочатку старі",
+        ["Played threshold"] = "Поріг прослуховування",
+        ["Played threshold: %s"] = "Поріг прослуховування: %s",
+        ["Last 30 seconds"] = "Останні 30 секунд",
+        ["Last minute"] = "Остання хвилина",
+        ["Last 2 minutes"] = "Останні 2 хвилини",
+        ["Played threshold updated"] = "Поріг прослуховування оновлено",
+        ["Could not save settings. Try again."] = "Не вдалося зберегти налаштування. Спробуйте ще раз.",
+        ["Stop at end of episode: %s"] = "Зупинити наприкінці випуску: %s",
+        ["On"] = "Увімк.",
+        ["Off"] = "Вимк.",
+        ["Will pause at end of episode"] = "Пауза наприкінці випуску",
+        ["Stop at end of episode off"] = "Зупинку наприкінці випуску вимкнено",
     },
     vi = {
         ["Podcasts"] = "Podcast",
@@ -1430,6 +1610,24 @@ local T = {
         ["Settings"] = "Cài đặt",
         ["Resume did not complete. Retry Resume from the episode."] = "Chưa thể tiếp tục. Hãy thử Tiếp tục lại từ tập đó.",
         ["Podcasts needs a newer player build"] = "Podcast cần bản dựng trình phát mới hơn",
+        ["Top podcasts"] = "Podcast hàng đầu",
+        ["Could not load top podcasts. Try again."] = "Không thể tải podcast hàng đầu. Hãy thử lại.",
+        ["Episode order"] = "Thứ tự tập",
+        ["Episode order: %s"] = "Thứ tự tập: %s",
+        ["Newest first"] = "Mới nhất trước",
+        ["Oldest first"] = "Cũ nhất trước",
+        ["Played threshold"] = "Ngưỡng đã nghe",
+        ["Played threshold: %s"] = "Ngưỡng đã nghe: %s",
+        ["Last 30 seconds"] = "30 giây cuối",
+        ["Last minute"] = "Phút cuối",
+        ["Last 2 minutes"] = "2 phút cuối",
+        ["Played threshold updated"] = "Đã cập nhật ngưỡng đã nghe",
+        ["Could not save settings. Try again."] = "Không thể lưu cài đặt. Hãy thử lại.",
+        ["Stop at end of episode: %s"] = "Dừng ở cuối tập: %s",
+        ["On"] = "Bật",
+        ["Off"] = "Tắt",
+        ["Will pause at end of episode"] = "Sẽ tạm dừng ở cuối tập",
+        ["Stop at end of episode off"] = "Đã tắt dừng ở cuối tập",
     },
     zh_CN = {
         ["Podcasts"] = "播客",
@@ -1560,6 +1758,24 @@ local T = {
         ["Settings"] = "设置",
         ["Resume did not complete. Retry Resume from the episode."] = "未能继续播放。请从单集中重试“继续播放”。",
         ["Podcasts needs a newer player build"] = "播客需要更新的播放器版本",
+        ["Top podcasts"] = "热门播客",
+        ["Could not load top podcasts. Try again."] = "无法加载热门播客。请重试。",
+        ["Episode order"] = "单集排序",
+        ["Episode order: %s"] = "单集排序：%s",
+        ["Newest first"] = "最新优先",
+        ["Oldest first"] = "最早优先",
+        ["Played threshold"] = "已播阈值",
+        ["Played threshold: %s"] = "已播阈值：%s",
+        ["Last 30 seconds"] = "最后 30 秒",
+        ["Last minute"] = "最后 1 分钟",
+        ["Last 2 minutes"] = "最后 2 分钟",
+        ["Played threshold updated"] = "已播阈值已更新",
+        ["Could not save settings. Try again."] = "无法保存设置。请重试。",
+        ["Stop at end of episode: %s"] = "单集结束时暂停：%s",
+        ["On"] = "开启",
+        ["Off"] = "关闭",
+        ["Will pause at end of episode"] = "将在单集结束时暂停",
+        ["Stop at end of episode off"] = "已关闭单集结束时暂停",
     },
 }
 
@@ -1612,7 +1828,8 @@ local MAX_PROGRESS_READ_BYTES = 3145728
 local MAX_DOWNLOADS = 2000
 local MAX_NEW_PER_SHOW = 5
 local subscriptions, catalogs, progress = {}, {}, {}
-local fetching, search_running = {}, false
+local fetching, search_running, top_running = {}, false, false
+local TOP_PODCASTS_LIMIT = 25
 local queue, active_download = {}, nil
 local function update_download_progress(item, message, fraction)
     if not item or not plugin.has_capability("ui.progress") then return false end
@@ -1641,6 +1858,11 @@ local stream_generation = 0
 local last_saved_position, interval_handle = -1, nil
 local playback_speed, speed_retry_pending = 1.0, false
 local SPEEDS = { 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0 }
+local episode_order = "newest"
+local EPISODE_ORDERS = { "newest", "oldest" }
+local played_threshold = 30
+local PLAYED_THRESHOLDS = { 30, 60, 120 }
+local stop_at_end, stop_at_end_pause = nil, nil
 local fetch_feed, feed_response, confirm_unsubscribe, open_episode
 local enqueue_download, cancel_download, resolve_redirect
 local open_settings, open_speed_menu
@@ -1756,12 +1978,24 @@ end
 local function read_settings()
     local f = io.open(SETTINGS, "r")
     if not f then return end
-    for _ = 1, 8 do
+    for _ = 1, 16 do
         local line = f:read("*l")
         if not line then break end
-        local value = tonumber(line:match("^playback_speed\t([%d%.]+)$"))
-        for _, speed in ipairs(SPEEDS) do
-            if value == speed then playback_speed = value end
+        local speed_val = tonumber(line:match("^playback_speed\t([%d%.]+)$"))
+        if speed_val then
+            for _, speed in ipairs(SPEEDS) do
+                if speed_val == speed then playback_speed = speed_val end
+            end
+        end
+        local order_val = line:match("^episode_order\t(%a+)$")
+        if order_val == "newest" or order_val == "oldest" then
+            episode_order = order_val
+        end
+        local threshold_val = tonumber(line:match("^played_threshold\t(%d+)$"))
+        if threshold_val then
+            for _, threshold in ipairs(PLAYED_THRESHOLDS) do
+                if threshold_val == threshold then played_threshold = threshold_val end
+            end
         end
     end
     f:close()
@@ -1770,6 +2004,55 @@ end
 local function save_settings()
     return atomic_write(SETTINGS, function(f)
         f:write("playback_speed\t", tostring(playback_speed), "\n")
+        f:write("episode_order\t", episode_order, "\n")
+        f:write("played_threshold\t", tostring(played_threshold), "\n")
+    end)
+end
+
+local function episode_order_label(value)
+    return value == "oldest" and tr("Oldest first") or tr("Newest first")
+end
+
+local function played_threshold_label(value)
+    if value == 120 then return tr("Last 2 minutes") end
+    if value == 60 then return tr("Last minute") end
+    return tr("Last 30 seconds")
+end
+
+local function open_episode_order_menu()
+    local choices = { tr("Newest first"), tr("Oldest first") }
+    plugin.show_list(tr("Episode order"), choices, function(choice)
+        local order = EPISODE_ORDERS[choice]
+        if not order then return end
+        local previous = episode_order
+        episode_order = order
+        if not save_settings() then
+            episode_order = previous
+            plugin.show_toast(tr("Could not save settings. Try again."))
+            return
+        end
+        open_settings(true)
+        plugin.show_toast(string.format(tr("Episode order: %s"), episode_order_label(episode_order)))
+    end)
+end
+
+local function open_played_threshold_menu()
+    local choices = {}
+    for _, value in ipairs(PLAYED_THRESHOLDS) do
+        choices[#choices + 1] = played_threshold_label(value)
+    end
+    plugin.show_list(tr("Played threshold"), choices, function(choice)
+        local threshold = PLAYED_THRESHOLDS[choice]
+        if not threshold then return end
+        local previous = played_threshold
+        played_threshold = threshold
+        if not save_settings() then
+            played_threshold = previous
+            plugin.show_toast(tr("Could not save settings. Try again."))
+            return
+        end
+        open_settings(true)
+        plugin.show_toast(tr("Played threshold updated"))
     end)
 end
 
@@ -1814,28 +2097,198 @@ open_speed_menu = function(require_download)
 end
 
 open_settings = function(update_existing)
-    local rows = { {
-        type = "row", label = string.format(tr("Playback speed: %sx"), tostring(playback_speed)),
-        icon = ICON.manage, on_select = function() open_speed_menu(false) end,
-    } }
+    local wrap = plugin.has_capability and plugin.has_capability("ui.settings_list_wrap") == true
+    local rows = {
+        {
+            type = "row", label = string.format(tr("Playback speed: %sx"), tostring(playback_speed)),
+            icon = ICON.manage, wrap = wrap, on_select = function() open_speed_menu(false) end,
+        },
+        {
+            type = "row", label = string.format(tr("Episode order: %s"), episode_order_label(episode_order)),
+            icon = ICON.manage, wrap = wrap, on_select = open_episode_order_menu,
+        },
+        {
+            type = "row", label = string.format(tr("Played threshold: %s"), played_threshold_label(played_threshold)),
+            icon = ICON.manage, wrap = wrap, on_select = open_played_threshold_menu,
+        },
+    }
     if type(plugin.show_settings_list) == "function" then
         plugin.show_settings_list(tr("Podcasts settings"), rows,
             update_existing and { update = true } or nil)
     else
-        -- API-min-2 builds predate the settings-list helper. They also lack
-        -- playback.speed, so retain a tappable row that explains the limit.
-        plugin.show_list(tr("Podcasts settings"), { rows[1].label }, function(index)
-            if index == 1 then open_speed_menu(false) end
+        -- API-min-2 builds predate the settings-list helper.
+        local labels = {}
+        for i, row in ipairs(rows) do
+            labels[i] = row.label
+        end
+        plugin.show_list(tr("Podcasts settings"), labels, function(index)
+            if rows[index] and rows[index].on_select then
+                rows[index].on_select()
+            end
         end)
     end
 end
 
-local function show_podcast_reading_menu()
+local function clear_stop_at_end()
+    stop_at_end, stop_at_end_pause = nil, nil
+end
+
+local function episode_playback_sample(path)
+    if pending_seek and not pending_seek.failed and pending_seek.path == path then
+        return nil
+    end
+    if plugin.has_capability and plugin.has_capability("playback.progress") then
+        local ok, sample = pcall(plugin.get_playback_progress, path)
+        if ok and type(sample) == "table" then
+            local pos = tonumber(sample.position)
+            local dur = tonumber(sample.duration)
+            if pos and dur and dur > 0 then
+                return pos, dur, sample.terminal
+            end
+        end
+        return nil
+    end
+    if plugin.get_current_track_path() ~= path then
+        return nil
+    end
+    local pos = tonumber(plugin.get_position())
+    local dur = tonumber(plugin.get_duration())
+    if pos and dur and dur > 0 then
+        return pos, dur, nil
+    end
+    return nil
+end
+
+local SAE = {}
+
+function SAE.has_progress()
+    return plugin.has_capability and plugin.has_capability("playback.progress")
+end
+
+-- Forget the last position of the armed episode after any seek, so a jump is
+-- never read as the end of the episode.
+function SAE.forget(path)
+    if stop_at_end and stop_at_end.path == path then
+        stop_at_end.last_pos = nil
+    end
+end
+
+-- True only when the armed episode really ended: a natural EOF sample, or
+-- (without samples) the last position was at the end and the next track is
+-- another podcast item. Anything else is an unrelated track change.
+function SAE.confirmed(state, next_path)
+    if SAE.has_progress() then
+        local ok, sample = pcall(plugin.get_playback_progress, state.path)
+        if ok and type(sample) == "table" then
+            if sample.terminal == "natural_eof" then
+                return true
+            end
+            if sample.terminal == "manual_stop" then
+                return false
+            end
+        end
+    end
+    if state.ended then
+        return true
+    end
+    if next_path and is_podcast_path(next_path) and state.end_at and state.end_at > 0 and state.last_pos then
+        return state.last_pos >= state.end_at - math.min(10, state.end_at / 2)
+    end
+    return false
+end
+
+local function service_stop_at_end_pause()
+    if not stop_at_end_pause then
+        return
+    end
+    stop_at_end_pause.tries = stop_at_end_pause.tries + 1
+    if plugin.get_current_track_path() ~= stop_at_end_pause.path then
+        stop_at_end_pause = nil
+    elseif plugin.is_playing() and not plugin.is_paused() then
+        plugin.toggle_pause()
+        stop_at_end_pause = nil
+    elseif plugin.is_paused() or stop_at_end_pause.tries > 10 then
+        stop_at_end_pause = nil
+    end
+end
+
+-- The armed state ends here: pause the track that follows when the episode
+-- really ended, otherwise just disarm.
+function SAE.finish(path)
+    local armed = stop_at_end
+    stop_at_end = nil
+    if path and armed and SAE.confirmed(armed, path) then
+        stop_at_end_pause = { path = path, tries = 0 }
+        service_stop_at_end_pause()
+    end
+end
+
+local function handle_stop_at_end_tick()
+    service_stop_at_end_pause()
+    if not stop_at_end then
+        return
+    end
+    local path = plugin.get_current_track_path()
+    if not path or (not plugin.is_playing() and not plugin.is_paused()) then
+        -- Brief idle gap between tracks: keep the armed state, give up after a few seconds.
+        stop_at_end.idle = (stop_at_end.idle or 0) + 1
+        if stop_at_end.idle > 5 then
+            stop_at_end = nil
+        elseif SAE.has_progress() then
+            local ok, sample = pcall(plugin.get_playback_progress, stop_at_end.path)
+            if ok and type(sample) == "table" and sample.terminal == "natural_eof" then
+                stop_at_end.ended = true
+            end
+        end
+        return
+    end
+    stop_at_end.idle = nil
+    if path ~= stop_at_end.path then
+        SAE.finish(path)
+        return
+    end
+    local pos, dur, terminal = episode_playback_sample(path)
+    if not pos or not dur then
+        return
+    end
+    if terminal == "manual_stop" then
+        stop_at_end = nil
+        return
+    end
+    stop_at_end.end_at = dur
+    local margin = math.min(10, dur / 2)
+    local wrapped = false
+    if not SAE.has_progress() then
+        wrapped = stop_at_end.last_pos
+            and stop_at_end.last_pos >= dur - margin
+            and pos < margin
+            and pos + math.min(5, margin) < stop_at_end.last_pos
+    end
+    if terminal == "natural_eof" or pos >= dur or wrapped then
+        if plugin.is_playing() and not plugin.is_paused() then
+            plugin.toggle_pause()
+        end
+        stop_at_end = nil
+        return
+    end
+    stop_at_end.last_pos = pos
+end
+
+local function handle_stop_at_end_track_started(path)
+    if stop_at_end_pause and stop_at_end_pause.path ~= path then
+        stop_at_end_pause = nil
+    end
+    if stop_at_end then
+        SAE.finish(path)
+    end
+end
+
+local function show_podcast_reading_menu(replace)
     if not is_podcast_path(plugin.get_current_track_path()) then
         plugin.show_list(tr("Podcasts · Reading Room"), {
             tr("No podcast episode selected"),
             tr("Choose an episode from Podcasts to see its details"),
-        }, function() end)
+        }, function() end, replace and { replace = replace } or nil)
         return
     end
 
@@ -1850,21 +2303,53 @@ local function show_podcast_reading_menu()
         string.format(tr("Host · %s"), display_value(artist, tr("Unknown host"))),
         string.format(tr("Show · %s"), display_value(album, tr("Unknown show"))),
     }
-    plugin.show_list(tr("Podcasts · Reading Room"), rows, function() end)
+    local download_path = current_download_path()
+    local stop_index = nil
+    if download_path and (plugin.is_playing() or plugin.is_paused()) then
+        local armed = stop_at_end ~= nil and stop_at_end.path == download_path
+        stop_index = #rows + 1
+        rows[stop_index] = string.format(
+            tr("Stop at end of episode: %s"),
+            armed and tr("On") or tr("Off")
+        )
+    end
+    local list_handle
+    list_handle = plugin.show_list(tr("Podcasts · Reading Room"), rows, function(index)
+        if not stop_index or index ~= stop_index then return end
+        local active_path = current_download_path()
+        if not active_path or (not plugin.is_playing() and not plugin.is_paused()) then
+            clear_stop_at_end()
+            show_podcast_reading_menu(list_handle)
+            return
+        end
+        if stop_at_end and stop_at_end.path == active_path then
+            clear_stop_at_end()
+            show_podcast_reading_menu(list_handle)
+            plugin.show_toast(tr("Stop at end of episode off"))
+        else
+            local pos, dur = episode_playback_sample(active_path)
+            stop_at_end = { path = active_path, end_at = dur, last_pos = pos }
+            stop_at_end_pause = nil
+            show_podcast_reading_menu(list_handle)
+            plugin.show_toast(tr("Will pause at end of episode"))
+        end
+    end, replace and { replace = replace } or nil)
 end
 
 local function skip_podcast_seconds(delta)
-    if not is_podcast_path(plugin.get_current_track_path()) then return end
+    local path = plugin.get_current_track_path()
+    if not is_podcast_path(path) then return end
     local position = tonumber(plugin.get_position()) or 0
     local target = math.max(0, position + delta)
     local duration = tonumber(plugin.get_duration()) or 0
     if duration and duration > 0 then target = math.min(target, duration) end
+    SAE.forget(path)
     plugin.seek(target)
 end
 
 -- set_player_layout registers this session-owned layout for the picker.
 plugin.set_player_layout(READING_ROOM)
-plugin.register_player_action("reading_menu", show_podcast_reading_menu)
+plugin.register_player_action("reading_menu", function() show_podcast_reading_menu() end)
 plugin.register_player_action("speed_menu", function()
     if not current_download_path() then
         plugin.show_toast(tr("Podcast speed is available for downloaded episodes"))
@@ -2812,6 +3297,7 @@ local function start_playback(current, path)
     -- Keep the saved point guarded even if native playback refuses
     -- to restart and no track_started event follows.
     pending_seek = { path = path, position = current.position or 0, tries = 0 }
+    clear_stop_at_end()
     plugin.play_file(path)
 end
 
@@ -2961,6 +3447,37 @@ local function get_catalog(show)
     return catalog
 end
 
+local function ordered_episodes(items)
+    local list = {}
+    for i, episode in ipairs(items) do
+        list[i] = episode
+    end
+    if episode_order ~= "oldest" then
+        return list
+    end
+    local indexed = {}
+    for i, episode in ipairs(list) do
+        indexed[i] = { episode = episode, index = i }
+    end
+    table.sort(indexed, function(a, b)
+        local ae = a.episode.epoch
+        local be = b.episode.epoch
+        local a_dated = ae ~= nil and ae > 0
+        local b_dated = be ~= nil and be > 0
+        if a_dated ~= b_dated then
+            return a_dated
+        end
+        if a_dated and ae ~= be then
+            return ae < be
+        end
+        return a.index < b.index
+    end)
+    for i, entry in ipairs(indexed) do
+        list[i] = entry.episode
+    end
+    return list
+end
+
 local function open_show(show, replace)
     local catalog = get_catalog(show)
     if catalog then
@@ -2969,9 +3486,8 @@ local function open_show(show, replace)
         catalog.key = show.key
     end
     if catalog then
-        local labels, episodes = {}, {}
-        for i, episode in ipairs(catalog.items) do
-            episodes[i] = episode
+        local labels, episodes = {}, ordered_episodes(catalog.items)
+        for _, episode in ipairs(episodes) do
             local p = progress[progress_key(show, episode)]
             local status = p and p.played and tr("Played")
                 or (p and p.position > 5 and string.format(tr("Resume at %s"), format_duration(p.position))
@@ -3452,6 +3968,7 @@ open_episode = function(show, episode)
                 if err then
                     plugin.show_toast(tr("Could not stream episode. Try again."))
                 else
+                    clear_stop_at_end()
                     plugin.play_file(url)
                 end
             end, nil, stale)
@@ -3636,7 +4153,7 @@ local function url_encode(s)
     )
 end
 
-local function show_search_results(results)
+local function show_search_results(results, heading)
     if #results == 0 then
         plugin.show_toast(tr("No podcasts found"))
         return
@@ -3649,7 +4166,7 @@ local function show_search_results(results)
             wrap = LIST_WRAP,
         }
     end
-    plugin.show_list(tr("Podcast Search"), labels, function(index)
+    plugin.show_list(heading or tr("Podcast Search"), labels, function(index)
         local r = results[index]
         local show, already = add_subscription(r.url, r.title)
         if show then
@@ -3742,6 +4259,122 @@ local function start_search()
     if opened == false then
         plugin.show_toast(tr("Text input busy"))
     end
+end
+
+local function normalize_id(value)
+    if type(value) == "string" then
+        return value:match("^%d+$")
+    end
+    if type(value) == "number" and value >= 0 and value == math.floor(value) then
+        return string.format("%.0f", value)
+    end
+    return nil
+end
+
+-- One Apple request: retry, status check, JSON decode, shared failure toast.
+-- on_data(data, fail) gets the decoded table; fail() clears the busy flag and toasts.
+local function apple_request(url, on_data)
+    local opts = request_options(url)
+    opts.redirect_limit = 5
+    local function fail()
+        top_running = false
+        plugin.show_toast(tr("Could not load top podcasts. Try again."))
+    end
+    request_with_retry(opts, function(status, body, err)
+        if err or not status or status < 200 or status >= 300 then
+            fail()
+            return
+        end
+        local ok, data = pcall(plugin.json_decode, body or "")
+        body = nil
+        collectgarbage("step")
+        if not ok or type(data) ~= "table" then
+            fail()
+            return
+        end
+        on_data(data, fail)
+    end, fail)
+end
+
+local function lookup_top_podcasts(chart, ids)
+    local url = "https://itunes.apple.com/lookup?id=" .. table.concat(ids, ",") .. "&country=us"
+    apple_request(url, function(data, fail)
+        local list = data.results
+        if type(list) ~= "table" then
+            fail()
+            return
+        end
+        local by_id = {}
+        for i = 1, #list do
+            local row = list[i]
+            if type(row) == "table" then
+                local id = normalize_id(row.collectionId) or normalize_id(row.trackId)
+                if id and not by_id[id] and valid_url(row.feedUrl) then
+                    by_id[id] = row
+                end
+            end
+        end
+        local results = {}
+        for _, entry in ipairs(chart) do
+            local row = by_id[entry.id]
+            if row and valid_url(row.feedUrl) then
+                local title = (type(row.collectionName) == "string" and row.collectionName ~= "" and row.collectionName)
+                    or (entry.title ~= "" and entry.title)
+                    or row.feedUrl
+                local author = (type(row.artistName) == "string" and row.artistName ~= "" and row.artistName)
+                    or entry.author
+                    or ""
+                results[#results + 1] = {
+                    url = row.feedUrl,
+                    title = cap(clean_text(cap(title, 2048)), 200),
+                    author = cap(clean_text(cap(author, 2048)), 200),
+                }
+            end
+        end
+        top_running = false
+        show_search_results(results, tr("Top podcasts"))
+    end)
+end
+
+local function start_top_podcasts()
+    if top_running then
+        return
+    end
+    top_running = true
+    plugin.show_toast(tr("Loading..."))
+    local url = "https://rss.marketingtools.apple.com/api/v2/us/podcasts/top/"
+        .. TOP_PODCASTS_LIMIT .. "/podcasts.json"
+    apple_request(url, function(data, fail)
+        local list = type(data.feed) == "table" and data.feed.results or nil
+        if type(list) ~= "table" then
+            fail()
+            return
+        end
+        local chart, ids, seen = {}, {}, {}
+        for i = 1, math.min(#list, TOP_PODCASTS_LIMIT) do
+            local row = list[i]
+            if type(row) == "table" then
+                local id = normalize_id(row.id)
+                if id and not seen[id] then
+                    seen[id] = true
+                    ids[#ids + 1] = id
+                    chart[#chart + 1] = {
+                        id = id,
+                        title = type(row.name) == "string" and row.name or "",
+                        author = type(row.artistName) == "string" and row.artistName or "",
+                    }
+                end
+            end
+        end
+        if #ids == 0 then
+            top_running = false
+            plugin.show_toast(tr("No podcasts found"))
+            return
+        end
+        defer(function()
+            lookup_top_podcasts(chart, ids)
+        end)
+    end)
 end
 
 local function add_feed_input()
@@ -4466,6 +5099,7 @@ local function open_home()
             -- track_started resumes from the position saved at that moment,
             -- not the one this screen was built with.
             pending_seek = nil
+            clear_stop_at_end()
             plugin.play_file(cont.path)
         end
     end
@@ -4506,6 +5140,8 @@ local function open_home()
     end
     rows[#rows + 1] = { label = tr("Discover podcasts"), icon = ICON.search }
     actions[#actions + 1] = start_search
+    rows[#rows + 1] = { label = tr("Top podcasts"), icon = ICON.search }
+    actions[#actions + 1] = start_top_podcasts
     rows[#rows + 1] = { label = tr("Manage downloads"), icon = ICON.download }
     actions[#actions + 1] = open_download_manager
     rows[#rows + 1] = { label = tr("Manage subscriptions"), icon = ICON.manage }
@@ -4538,7 +5174,7 @@ local function save_playback(force)
     end
     local p = progress[k]
     p.position, p.duration, p.last_played = position, duration, os.time()
-    if duration > 0 and (position >= duration - 30 or position / duration >= 0.95) then
+    if duration > 0 and (position >= duration - played_threshold or position / duration >= 0.95) then
         p.played = true
         p.position = 0
     end
@@ -4596,6 +5232,7 @@ local function service_pending_seek()
         last_saved_position = -1
         return
     end
+    SAE.forget(pending_seek.path)
     plugin.seek(pending_seek.position)
     pending_seek.seeked = true
 end
@@ -4605,6 +5242,7 @@ plugin.on("track_started", function()
     last_saved_position = -1
     speed_retry_pending = true
     local path = plugin.get_current_track_path()
+    handle_stop_at_end_track_started(path)
     if is_podcast_path(path) then
         apply_reading_room(true)
     else
@@ -4644,11 +5282,13 @@ plugin.on("paused", function()
     save_playback(true)
 end)
 plugin.on("stopped", function()
+    clear_stop_at_end()
     save_playback(true)
 end)
 local ticks = 0
 interval_handle = plugin.set_interval(1, function()
     service_pending_seek()
+    handle_stop_at_end_tick()
     if speed_retry_pending and (not pending_seek or pending_seek.failed) then
         local path = current_download_path()
         if path and speed_supported() then
