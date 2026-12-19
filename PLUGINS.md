@@ -1990,6 +1990,9 @@ plugin.secrets.delete("access_token")
 ```
 
 - `get(key [, default])` returns `default` (or `nil`) for a missing key.
+  When the key is there but could not be read, it also returns an error
+  message as a second value: check it before writing over a value you
+  read and then changed. Older players return only the default.
   `list([prefix])` lists all keys when the prefix is omitted or empty.
 - Values are strings (binary is fine), up to 256 KB each. Setting the same
   value again doesn't write to storage again.
