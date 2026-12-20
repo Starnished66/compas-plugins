@@ -1,0 +1,32 @@
+{
+  "author": "Compás",
+  "category": "Listening",
+  "description": "Tracks listening time and top artists, albums, and songs across week, month, year, and all-time periods.",
+  "preview": "preview.png",
+  "files": [
+    {
+      "src": "icon.png",
+      "dest": ".plugins/ListeningStats/icon.png"
+    },
+    {
+      "src": "images/songs.png",
+      "dest": ".plugins/ListeningStats/images/songs.png"
+    },
+    {
+      "src": "images/albums.png",
+      "dest": ".plugins/ListeningStats/images/albums.png"
+    },
+    {
+      "src": "images/artists.png",
+      "dest": ".plugins/ListeningStats/images/artists.png"
+    },
+    {
+      "src": "images/artist.png",
+      "dest": ".plugins/ListeningStats/images/artist.png"
+    },
+    {
+      "src": "images/album.png",
+      "dest": ".plugins/ListeningStats/images/album.png"
+    }
+  ]
+}
