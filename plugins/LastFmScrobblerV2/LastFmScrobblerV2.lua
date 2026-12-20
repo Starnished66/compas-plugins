@@ -1,4 +1,4 @@
-plugin.define({ id = "compas.lastfm_scrobbler_v2", name = "LastFM Scrobbler V2", version = "1.3.1", api_min = 19 })
+plugin.define({ id = "compas.lastfm_scrobbler_v2", name = "LastFM Scrobbler V2", version = "1.3.2", api_min = 19 })
 
 local T = {
   de = {
@@ -2661,6 +2661,16 @@ local function set_scrobble_audiobooks(value)
 end
 
 local current_title, current_artist, current_album, current_duration = nil, nil, nil, 0
+
+local function scrobble_artist(artist, primary)
+  local name = (type(primary) == "string" and primary ~= "") and primary or artist
+  if type(name) ~= "string" then return name end
+  local head = name:match("^([^;]*);")
+  if not head then return name end
+  head = head:gsub("%s+$", "")
+  if head == "" then return name end
+  return head
+end
 local current_audiobook = false
 local track_start_time = 0
 local listened_seconds = 0
@@ -2750,11 +2760,11 @@ local function update_now_playing()
     end)
 end
 
-plugin.on("track_started", function(title, artist, album, duration_seconds)
+plugin.on("track_started", function(title, artist, album, duration_seconds, provider, track_id, primary_artist)
   close_stretch()
   save_current_play(true)
   current_path = plugin.get_current_track_path()
-  current_title, current_artist, current_album, current_duration = title, artist, album, duration_seconds or 0
+  current_title, current_artist, current_album, current_duration = title, scrobble_artist(artist, primary_artist), album, duration_seconds or 0
   current_audiobook = is_audiobook()
   current_account = not session_expired and state.session_key and state.username or nil
   track_start_time = os.time()
@@ -3656,7 +3666,9 @@ end
 
 current_path = plugin.get_current_track_path()
 if current_path then
-  current_title, current_artist, current_album, current_duration = plugin.get_now_playing()
+  local primary_artist
+  current_title, current_artist, current_album, current_duration, primary_artist = plugin.get_now_playing()
+  current_artist = scrobble_artist(current_artist, primary_artist)
   current_duration = current_duration or 0
   current_audiobook = is_audiobook()
   current_account = state.session_key and state.username
