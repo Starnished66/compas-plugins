@@ -4,7 +4,7 @@
 plugin.define({
     id = "org.compasmusic.listening_stats",
     name = "Listening Stats",
-    version = "1.0.0",
+    version = "1.1.0",
     api_min = 21,
 })
 
@@ -23,6 +23,7 @@ local C = {
     MAX_LIST_ROWS = 100,
     MAX_COVER_IN_FLIGHT = 16,
     ICON_BATCH_SIZE = 4,
+    FIRST_ROWS = 7,
     MAX_PACKED_LIB_ID = 0x3FFFFE, -- 4,194,302 (lib_id + 1 fits in 22 bits)
 }
 
@@ -43,7 +44,7 @@ local T = {
         ["%s listened · %s"] = "%s · %s", ["%d min"] = "%d min", ["%d h"] = "%d h",
         ["%d h %d min"] = "%d h %d min", ["%d d"] = "%d d", ["%d d %d h"] = "%d d %d h",
         ["%d song"] = "%d Titel", ["%d songs"] = "%d Titel",
-        ["%d album"] = "%d Album", ["%d albums"] = "%d Alben",
+        ["%d album"] = "%d Album", ["%d albums"] = "%d Alben", ["%d%% of album"] = "%d%% des Albums",
         ["%d artist"] = "%d Interpret", ["%d artists"] = "%d Interpreten",
         ["%d play"] = "%d Wiedergabe", ["%d plays"] = "%d Wiedergaben",
     },
@@ -60,7 +61,7 @@ local T = {
         ["%s listened · %s"] = "%s escuchados · %s", ["%d min"] = "%d min", ["%d h"] = "%d h",
         ["%d h %d min"] = "%d h %d min", ["%d d"] = "%d d", ["%d d %d h"] = "%d d %d h",
         ["%d song"] = "%d canción", ["%d songs"] = "%d canciones",
-        ["%d album"] = "%d álbum", ["%d albums"] = "%d álbumes",
+        ["%d album"] = "%d álbum", ["%d albums"] = "%d álbumes", ["%d%% of album"] = "%d%% del álbum",
         ["%d artist"] = "%d artista", ["%d artists"] = "%d artistas",
         ["%d play"] = "%d reprod.", ["%d plays"] = "%d reprod.",
     },
@@ -77,7 +78,7 @@ local T = {
         ["%s listened · %s"] = "%s kuunneltu · %s", ["%d min"] = "%d min", ["%d h"] = "%d h",
         ["%d h %d min"] = "%d h %d min", ["%d d"] = "%d pv", ["%d d %d h"] = "%d pv %d h",
         ["%d song"] = "%d kappale", ["%d songs"] = "%d kappaletta",
-        ["%d album"] = "%d albumi", ["%d albums"] = "%d albumia",
+        ["%d album"] = "%d albumi", ["%d albums"] = "%d albumia", ["%d%% of album"] = "%d%% albumista",
         ["%d artist"] = "%d esittäjä", ["%d artists"] = "%d esittäjää",
         ["%d play"] = "%d toisto", ["%d plays"] = "%d toistoa",
     },
@@ -94,7 +95,7 @@ local T = {
         ["%s listened · %s"] = "%s d'écoute · %s", ["%d min"] = "%d min", ["%d h"] = "%d h",
         ["%d h %d min"] = "%d h %d min", ["%d d"] = "%d j", ["%d d %d h"] = "%d j %d h",
         ["%d song"] = "%d morceau", ["%d songs"] = "%d morceaux",
-        ["%d album"] = "%d album", ["%d albums"] = "%d albums",
+        ["%d album"] = "%d album", ["%d albums"] = "%d albums", ["%d%% of album"] = "%d%% de l'album",
         ["%d artist"] = "%d artiste", ["%d artists"] = "%d artistes",
         ["%d play"] = "%d lecture", ["%d plays"] = "%d lectures",
     },
@@ -111,7 +112,7 @@ local T = {
         ["%s listened · %s"] = "%s di ascolto · %s", ["%d min"] = "%d min", ["%d h"] = "%d h",
         ["%d h %d min"] = "%d h %d min", ["%d d"] = "%d g", ["%d d %d h"] = "%d g %d h",
         ["%d song"] = "%d brano", ["%d songs"] = "%d brani",
-        ["%d album"] = "%d album", ["%d albums"] = "%d album",
+        ["%d album"] = "%d album", ["%d albums"] = "%d album", ["%d%% of album"] = "%d%% dell'album",
         ["%d artist"] = "%d artista", ["%d artists"] = "%d artisti",
         ["%d play"] = "%d ascolto", ["%d plays"] = "%d ascolti",
     },
@@ -128,7 +129,7 @@ local T = {
         ["%s listened · %s"] = "%s 再生 · %s", ["%d min"] = "%d分", ["%d h"] = "%d時間",
         ["%d h %d min"] = "%d時間%d分", ["%d d"] = "%d日", ["%d d %d h"] = "%d日%d時間",
         ["%d song"] = "%d曲", ["%d songs"] = "%d曲",
-        ["%d album"] = "%dアルバム", ["%d albums"] = "%dアルバム",
+        ["%d album"] = "%dアルバム", ["%d albums"] = "%dアルバム", ["%d%% of album"] = "アルバムの%d%%",
         ["%d artist"] = "%d組", ["%d artists"] = "%d組",
         ["%d play"] = "%d回", ["%d plays"] = "%d回",
     },
@@ -145,7 +146,7 @@ local T = {
         ["%s listened · %s"] = "%s 청취 · %s", ["%d min"] = "%d분", ["%d h"] = "%d시간",
         ["%d h %d min"] = "%d시간 %d분", ["%d d"] = "%d일", ["%d d %d h"] = "%d일 %d시간",
         ["%d song"] = "%d곡", ["%d songs"] = "%d곡",
-        ["%d album"] = "앨범 %d개", ["%d albums"] = "앨범 %d개",
+        ["%d album"] = "앨범 %d개", ["%d albums"] = "앨범 %d개", ["%d%% of album"] = "앨범의 %d%%",
         ["%d artist"] = "아티스트 %d명", ["%d artists"] = "아티스트 %d명",
         ["%d play"] = "%d회 재생", ["%d plays"] = "%d회 재생",
     },
@@ -162,7 +163,7 @@ local T = {
         ["%s listened · %s"] = "%s geluisterd · %s", ["%d min"] = "%d min", ["%d h"] = "%d uur",
         ["%d h %d min"] = "%d uur %d min", ["%d d"] = "%d d", ["%d d %d h"] = "%d d %d uur",
         ["%d song"] = "%d nummer", ["%d songs"] = "%d nummers",
-        ["%d album"] = "%d album", ["%d albums"] = "%d albums",
+        ["%d album"] = "%d album", ["%d albums"] = "%d albums", ["%d%% of album"] = "%d%% van album",
         ["%d artist"] = "%d artiest", ["%d artists"] = "%d artiesten",
         ["%d play"] = "%d× afgespeeld", ["%d plays"] = "%d× afgespeeld",
     },
@@ -179,7 +180,7 @@ local T = {
         ["%s listened · %s"] = "%s ouvidos · %s", ["%d min"] = "%d min", ["%d h"] = "%d h",
         ["%d h %d min"] = "%d h %d min", ["%d d"] = "%d d", ["%d d %d h"] = "%d d %d h",
         ["%d song"] = "%d música", ["%d songs"] = "%d músicas",
-        ["%d album"] = "%d álbum", ["%d albums"] = "%d álbuns",
+        ["%d album"] = "%d álbum", ["%d albums"] = "%d álbuns", ["%d%% of album"] = "%d%% do álbum",
         ["%d artist"] = "%d artista", ["%d artists"] = "%d artistas",
         ["%d play"] = "%d reprod.", ["%d plays"] = "%d reprod.",
     },
@@ -196,7 +197,7 @@ local T = {
         ["%s listened · %s"] = "%s · %s", ["%d min"] = "%d мин", ["%d h"] = "%d ч",
         ["%d h %d min"] = "%d ч %d мин", ["%d d"] = "%d д", ["%d d %d h"] = "%d д %d ч",
         ["%d song"] = "%d песня", ["%d songs (few)"] = "%d песни", ["%d songs"] = "%d песен",
-        ["%d album"] = "%d альбом", ["%d albums (few)"] = "%d альбома", ["%d albums"] = "%d альбомов",
+        ["%d album"] = "%d альбом", ["%d albums (few)"] = "%d альбома", ["%d albums"] = "%d альбомов", ["%d%% of album"] = "%d%% альбома",
         ["%d artist"] = "%d артист", ["%d artists (few)"] = "%d артиста", ["%d artists"] = "%d артистов",
         ["%d play"] = "%d прослуш.", ["%d plays (few)"] = "%d прослуш.", ["%d plays"] = "%d прослуш.",
     },
@@ -213,7 +214,7 @@ local T = {
         ["%s listened · %s"] = "%s · %s", ["%d min"] = "%d хв", ["%d h"] = "%d год",
         ["%d h %d min"] = "%d год %d хв", ["%d d"] = "%d д", ["%d d %d h"] = "%d д %d год",
         ["%d song"] = "%d композиція", ["%d songs (few)"] = "%d композиції", ["%d songs"] = "%d композицій",
-        ["%d album"] = "%d альбом", ["%d albums (few)"] = "%d альбоми", ["%d albums"] = "%d альбомів",
+        ["%d album"] = "%d альбом", ["%d albums (few)"] = "%d альбоми", ["%d albums"] = "%d альбомів", ["%d%% of album"] = "%d%% альбому",
         ["%d artist"] = "%d виконавець", ["%d artists (few)"] = "%d виконавці", ["%d artists"] = "%d виконавців",
         ["%d play"] = "%d прослух.", ["%d plays (few)"] = "%d прослух.", ["%d plays"] = "%d прослух.",
     },
@@ -230,7 +231,7 @@ local T = {
         ["%s listened · %s"] = "Nghe %s · %s", ["%d min"] = "%d phút", ["%d h"] = "%d giờ",
         ["%d h %d min"] = "%d giờ %d phút", ["%d d"] = "%d ngày", ["%d d %d h"] = "%d ngày %d giờ",
         ["%d song"] = "%d bài hát", ["%d songs"] = "%d bài hát",
-        ["%d album"] = "%d album", ["%d albums"] = "%d album",
+        ["%d album"] = "%d album", ["%d albums"] = "%d album", ["%d%% of album"] = "%d%% album",
         ["%d artist"] = "%d nghệ sĩ", ["%d artists"] = "%d nghệ sĩ",
         ["%d play"] = "%d lượt phát", ["%d plays"] = "%d lượt phát",
     },
@@ -247,7 +248,7 @@ local T = {
         ["%s listened · %s"] = "已听 %s · %s", ["%d min"] = "%d 分钟", ["%d h"] = "%d 小时",
         ["%d h %d min"] = "%d 小时 %d 分", ["%d d"] = "%d 天", ["%d d %d h"] = "%d 天 %d 小时",
         ["%d song"] = "%d 首歌曲", ["%d songs"] = "%d 首歌曲",
-        ["%d album"] = "%d 张专辑", ["%d albums"] = "%d 张专辑",
+        ["%d album"] = "%d 张专辑", ["%d albums"] = "%d 张专辑", ["%d%% of album"] = "专辑的 %d%%",
         ["%d artist"] = "%d 位艺术家", ["%d artists"] = "%d 位艺术家",
         ["%d play"] = "%d 次播放", ["%d plays"] = "%d 次播放",
     },
@@ -1171,10 +1172,11 @@ local function build_top_artists(period)
 end
 
 local function build_top_albums(period)
-    local alp, als, top_tid, top_p = counters(), counters(), counters(), counters()
+    local alp, als, top_tid, top_p, played = counters(), counters(), counters(), counters(), counters()
     local function acc_track(tid, p, sc)
         local albid = p > 0 and tr_path[tid] and get_albid(tid) or 0
         if albid > 0 then
+            played[tid] = true
             alp[albid] = (alp[albid] or 0) + p
             als[albid] = (als[albid] or 0) + sc
             local cur_t = top_tid[albid]
@@ -1198,6 +1200,7 @@ local function build_top_albums(period)
             album_artist = album_artist(albid) or "",
             plays = alp[albid] or 0,
             top_tid = top_tid[albid],
+            played = played,
         }
     end
     return out
@@ -1580,6 +1583,32 @@ end
 --------------------------------------------------------------------------------
 -- UI screens
 --------------------------------------------------------------------------------
+-- Share of each album's songs played in the shown period, one database lookup per step.
+-- The list is redrawn once per call, never per row: a long list is slow to rebuild.
+local function queue_album_shares(entries, first, last)
+    queue_probe(function()
+        local found = false
+        for i = first, math.min(last, #entries) do
+            coroutine.yield()
+            if ART.shares ~= entries then return end -- another list was opened
+            local ent = entries[i]
+            -- get_album_tracks() would also open every file.
+            local ok, songs, total = pcall(plugin.library_get_songs, 0, 200, {
+                album = ent.name, album_artist = ent.album_artist,
+            })
+            if ok and type(songs) == "table" and #songs == total then
+                local n = 0
+                for k = 1, #songs do
+                    local tid = id_by_path(songs[k].path)
+                    if tid and ent.played[tid] then n = n + 1 end
+                end
+                if n > 0 then ent.share, found = n * 100 // total, true end
+            end
+        end
+        if found then ART.pending_ui_updates = ART.pending_ui_updates + 1 end
+    end)
+end
+
 local open_artist_songs
 
 local function build_list_rows(st)
@@ -1592,7 +1621,8 @@ local function build_list_rows(st)
     elseif st.kind == "albums" then
         for i = 1, #st.items do
             local ent = st.items[i]
-            rows[i] = { label = display_album(ent.name) .. "\n" .. display_artist(ent.album_artist) .. " · " .. fmt_plays(ent.plays), icon = request_song_cover(ent.top_tid), wrap = true }
+            local share = ent.share and " · " .. string.format(tr("%d%% of album"), ent.share) or ""
+            rows[i] = { label = display_album(ent.name) .. "\n" .. display_artist(ent.album_artist) .. " · " .. fmt_plays(ent.plays) .. share, icon = request_song_cover(ent.top_tid), wrap = true }
         end
     else
         for i = 1, #st.items do
@@ -1681,7 +1711,13 @@ end
 
 open_artist_songs = function(ent) show_ranked_list("songs", display_artist(ent.name), build_top_songs(meta.period, ent.aid), play_song_entry) end
 local function open_all_artists() show_ranked_list("artists", tr("All artists"), build_top_artists(meta.period), open_artist_songs) end
-local function open_top_albums() show_ranked_list("albums", tr("Top albums"), build_top_albums(meta.period), play_album_entry) end
+local function open_top_albums()
+    local entries = build_top_albums(meta.period)
+    ART.shares = entries
+    queue_album_shares(entries, 1, C.FIRST_ROWS) -- before the covers, for the rows on screen
+    show_ranked_list("albums", tr("Top albums"), entries, play_album_entry)
+    queue_album_shares(entries, C.FIRST_ROWS + 1, #entries)
+end
 local function open_top_songs() show_ranked_list("songs", tr("Top songs"), build_top_songs(meta.period, nil), play_song_entry) end
 
 local function do_reset()
