@@ -202,7 +202,7 @@ plugin.define({
   | Storage | `storage.namespaced`, `storage.secrets`, `storage.secrets_get` |
   | Network | `network.http.async`, `network.http.download`, `network.http.download_progress`, `network.status` |
   | Data | `data.json`, `crypto.md5`, `data.zip`, `data.zip_image`, `data.image_thumbnail`, `data.wallpaper`, `data.html` |
-  | Library | `library.album_cover`, `library.artist_albums`, `library.paged`, `library.refresh`, `library.track_metadata`, `library.files_root` |
+  | Library | `library.album_cover`, `library.artist_albums`, `library.paged`, `library.refresh`, `library.refresh_folder`, `library.track_metadata`, `library.files_root` |
   | Input | `input.wake_any_key` |
   | Apps | `apps.list`, `apps.launch` |
 
@@ -232,7 +232,7 @@ plugin.define({
 | 19 | `show_list` `on_hold` (capability `ui.list_hold`), `plugin.show_menu()` (`ui.menu`), and the `show_text_view` options `text_size` and `colors` (`ui.text_view_style`) and `on_end` and `replace` (`ui.text_view_replace`), and `plugin.language()` / `plugin.tr()` (`i18n.tr`). |
 | 20 | Native status settings layout (`ui.settings_status`), settings-list handles and `is_settings_showing(handle)`, and AAP headset control (`headset.aap`); status `tabs_title`, non-interactive rows (`ui.settings_text`), explicit backend selection via `headset_open`, Galaxy control (`headset.galaxy`), headset `noise_modes` and `settings`, `headset_set_setting`, shared pages (`headset.page`), and the `"bluetooth"` list target (8 shared rows). Also `primary_artist` as the fifth value of `get_now_playing()` and the seventh argument of `track_started`. Declarative XML player-layout top and bottom cover scrims (`compas_scrim_*`), and `show_lock_screen({ mode = "off" })`. |
 | 21 | More ways to show numbers on settings pages: status gauges without a ring, with a large number, or no gauges at all; a display-only dashboard dial; section header rows; and a value and bar on list rows. See [Page styles](#page-styles-api-21). |
-| 22 | `plugin.queue_add` (capability `playback.queue_add`), a `genre` field on library songs, channel balance (`plugin.get_balance`, `plugin.set_balance`, capability `audio.balance`), the EQ lock (`plugin.eq_set_locked`, capability `audio.peq.lock`), waking the screen with any key (`plugin.set_wake_screen_any_key`, `plugin.get_wake_screen_any_key`, capability `input.wake_any_key`), and the Files root folder (`plugin.get_files_root`, `plugin.set_files_root`, capability `library.files_root`). |
+| 22 | `plugin.queue_add` (capability `playback.queue_add`), a `genre` field on library songs, channel balance (`plugin.get_balance`, `plugin.set_balance`, capability `audio.balance`), the EQ lock (`plugin.eq_set_locked`, capability `audio.peq.lock`), waking the screen with any key (`plugin.set_wake_screen_any_key`, `plugin.get_wake_screen_any_key`, capability `input.wake_any_key`), the Files root folder (`plugin.get_files_root`, `plugin.set_files_root`, capability `library.files_root`), and updating the music database for one folder (the optional `folder` argument of `plugin.refresh_library`, capability `library.refresh_folder`). |
 
 All of these are additions; older plugins keep working.
 
@@ -1498,8 +1498,9 @@ and is capped at, 200; use `offset` to page. Check `library.paged`.
 
 A **song** is `{ id, path, title, artist, album, album_artist, genre }` (`genre`
 from API 22, empty when untagged). Its `id`
-survives rescans: keep it to look the song up later with
-`library_get_song(id)`. A **group** is
+survives ordinary rescans, so it can look the song up later with
+`library_get_song(id)`, but a full database rebuild numbers the songs again:
+store the `path` for anything you keep. A **group** is
 `{ name, count, first_song_id, album_artist }`; `album_artist` tells apart
 same-named albums by different artists.
 
@@ -1508,13 +1509,25 @@ local songs, total = plugin.library_get_songs(0, 50, { artist = "Boards of Canad
 plugin.show_toast(("Found %d songs"):format(total))
 ```
 
-### `plugin.refresh_library()`
+### `plugin.refresh_library([folder])`
 
 Rescans the music library, like Settings > Library > Update Music Database,
 with the same progress screen. Needed after a plugin adds music files, since
 the library doesn't watch for changes. Returns `true, "started"`, or
 `false, "already_running"` or `false, "rate_limited"` (one scan per minute per
 plugin). Check `library.refresh`.
+
+`folder` (API 22, check `library.refresh_folder`) limits the update to one
+folder, like Files > folder menu > Update this folder: it is relative to the
+SD root, as in `plugin.set_files_root`. Only songs inside that folder are
+added, changed or removed; the rest of the library is left as it is, so far
+fewer files are checked. It returns `false, "invalid_folder"` for a folder that
+doesn't exist or is not valid, and for the SD root, the Audiobooks folder or
+anything inside it (use no argument or `""` to update everything). The scan
+refuses, with the usual "library unavailable" message, when there is no saved
+music database yet, after it was recovered, or while it waits for its format
+update; run the full update then. Older players ignore the argument and
+update everything.
 
 ## Files and playlists
 
