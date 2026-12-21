@@ -231,6 +231,7 @@ plugin.define({
 | 19 | `show_list` `on_hold` (capability `ui.list_hold`), `plugin.show_menu()` (`ui.menu`), and the `show_text_view` options `text_size` and `colors` (`ui.text_view_style`) and `on_end` and `replace` (`ui.text_view_replace`), and `plugin.language()` / `plugin.tr()` (`i18n.tr`). |
 | 20 | Native status settings layout (`ui.settings_status`), settings-list handles and `is_settings_showing(handle)`, and AAP headset control (`headset.aap`); status `tabs_title`, non-interactive rows (`ui.settings_text`), explicit backend selection via `headset_open`, Galaxy control (`headset.galaxy`), headset `noise_modes` and `settings`, `headset_set_setting`, shared pages (`headset.page`), and the `"bluetooth"` list target (8 shared rows). Also `primary_artist` as the fifth value of `get_now_playing()` and the seventh argument of `track_started`. Declarative XML player-layout top and bottom cover scrims (`compas_scrim_*`), and `show_lock_screen({ mode = "off" })`. |
 | 21 | More ways to show numbers on settings pages: status gauges without a ring, with a large number, or no gauges at all; a display-only dashboard dial; section header rows; and a value and bar on list rows. See [Page styles](#page-styles-api-21). |
+| 22 | `plugin.queue_add` (capability `playback.queue_add`), and a `genre` field on library songs. |
 
 All of these are additions; older plugins keep working.
 
@@ -1222,6 +1223,13 @@ and [Mountain Sunset](https://github.com/Starnished66/compas-plugins/tree/main/p
   for a plugin that plays audio from its own screen. Check
   `plugin.has_capability("playback.stay_on_screen")` first; older players
   ignore the table and open Now Playing.
+- `plugin.queue_add(paths [, options])` (API 22, check `playback.queue_add`):
+  appends local files to Up Next without touching the playing track and
+  without a toast. Up to 500 entries. With `options.replace = true`, Up Next is
+  cleared first, as Clear queue does, keeping the playing track. Returns
+  `true`, or `false` and a reason: `not_playing` (nothing is loaded; it never
+  starts a queue), `not_allowed` (local playback is off, as with a Bluetooth
+  DAC or AirPlay) or `failed`.
 
 **Stream URLs** (`http://` or `https://`) support live streams and finite files:
 
@@ -1472,7 +1480,8 @@ and is capped at, 200; use `offset` to page. Check `library.paged`.
   `true`, or `nil, "busy"` while 32 requests are pending. Unloading the plugin
   drops its pending callbacks.
 
-A **song** is `{ id, path, title, artist, album, album_artist }`. Its `id`
+A **song** is `{ id, path, title, artist, album, album_artist, genre }` (`genre`
+from API 22, empty when untagged). Its `id`
 survives rescans: keep it to look the song up later with
 `library_get_song(id)`. A **group** is
 `{ name, count, first_song_id, album_artist }`; `album_artist` tells apart

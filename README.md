@@ -85,6 +85,7 @@ These plugins require Plugin API 16 or 17, as declared by each package.
 | Audiobooks | Books | Browse audiobook files with File Manager; resume playback, use bookmarks and chapters, and set a sleep timer. Includes Reading Room layouts and icons. |
 | Podcasts | Stream Media | Search and subscribe, download episodes with progress, manage files with File Manager, and resume playback. Includes Reading Room layouts and icons. |
 | Listening Stats | Music | API 21. Listening time, plays, and your top artists, albums and songs for the last week, month and year or all time. Everything stays on the player. |
+| Song Radio | Now Playing menu | Fills Up Next with similar songs from your card and keeps topping it up as you listen. Works offline, on current players and smoother on newer ones. |
 
 Automatic EQ tools preserve later manual changes. If another tool changes EQ,
 automation suspends rather than continually overwriting it; use the plugin's
