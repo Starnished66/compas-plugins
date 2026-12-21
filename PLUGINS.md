@@ -202,7 +202,8 @@ plugin.define({
   | Storage | `storage.namespaced`, `storage.secrets`, `storage.secrets_get` |
   | Network | `network.http.async`, `network.http.download`, `network.http.download_progress`, `network.status` |
   | Data | `data.json`, `crypto.md5`, `data.zip`, `data.zip_image`, `data.image_thumbnail`, `data.wallpaper`, `data.html` |
-  | Library | `library.album_cover`, `library.artist_albums`, `library.paged`, `library.refresh`, `library.track_metadata` |
+  | Library | `library.album_cover`, `library.artist_albums`, `library.paged`, `library.refresh`, `library.track_metadata`, `library.files_root` |
+  | Input | `input.wake_any_key` |
   | Apps | `apps.list`, `apps.launch` |
 
 - LEDs depend on the model: check `plugin.led_available()` instead.
@@ -231,7 +232,7 @@ plugin.define({
 | 19 | `show_list` `on_hold` (capability `ui.list_hold`), `plugin.show_menu()` (`ui.menu`), and the `show_text_view` options `text_size` and `colors` (`ui.text_view_style`) and `on_end` and `replace` (`ui.text_view_replace`), and `plugin.language()` / `plugin.tr()` (`i18n.tr`). |
 | 20 | Native status settings layout (`ui.settings_status`), settings-list handles and `is_settings_showing(handle)`, and AAP headset control (`headset.aap`); status `tabs_title`, non-interactive rows (`ui.settings_text`), explicit backend selection via `headset_open`, Galaxy control (`headset.galaxy`), headset `noise_modes` and `settings`, `headset_set_setting`, shared pages (`headset.page`), and the `"bluetooth"` list target (8 shared rows). Also `primary_artist` as the fifth value of `get_now_playing()` and the seventh argument of `track_started`. Declarative XML player-layout top and bottom cover scrims (`compas_scrim_*`), and `show_lock_screen({ mode = "off" })`. |
 | 21 | More ways to show numbers on settings pages: status gauges without a ring, with a large number, or no gauges at all; a display-only dashboard dial; section header rows; and a value and bar on list rows. See [Page styles](#page-styles-api-21). |
-| 22 | `plugin.queue_add` (capability `playback.queue_add`), a `genre` field on library songs, channel balance (`plugin.get_balance`, `plugin.set_balance`, capability `audio.balance`), and the EQ lock (`plugin.eq_set_locked`, capability `audio.peq.lock`). |
+| 22 | `plugin.queue_add` (capability `playback.queue_add`), a `genre` field on library songs, channel balance (`plugin.get_balance`, `plugin.set_balance`, capability `audio.balance`), the EQ lock (`plugin.eq_set_locked`, capability `audio.peq.lock`), waking the screen with any key (`plugin.set_wake_screen_any_key`, `plugin.get_wake_screen_any_key`, capability `input.wake_any_key`), and the Files root folder (`plugin.get_files_root`, `plugin.set_files_root`, capability `library.files_root`). |
 
 All of these are additions; older plugins keep working.
 
@@ -790,6 +791,17 @@ Disabling the plugin or calling `configure_button_lock(false)` unlocks and
 clears queued gestures. Configuration belongs to the calling plugin; a failed
 load or plugin teardown releases it, and a different plugin cannot disarm or
 take over an existing owner.
+
+### `plugin.set_wake_screen_any_key(on)` / `plugin.get_wake_screen_any_key()`
+
+API 22, capability `input.wake_any_key`. While `on` is `true` and the screen is
+off, a press of a built-in key only wakes the screen; the press does nothing
+else. Power, the in-line remote, external and Bluetooth keys, and locked
+buttons behave as before. Not saved by the player: the plugin sets it on load,
+and it is released when the plugin unloads or fails to load. One owner at a
+time: returns `false` and changes nothing if another plugin holds it, `true`
+otherwise.
+`get_wake_screen_any_key()` returns whether it is on.
 
 ## Theming
 
@@ -1457,6 +1469,10 @@ For browsing the whole library without loading it all. `limit` defaults to,
 and is capped at, 200; use `offset` to page. Check `library.paged`.
 
 - `plugin.library_song_count()`: number of songs.
+- `plugin.get_files_root()` / `plugin.set_files_root(path)` (API 22, check
+  `library.files_root`): the top folder of Music > Files, relative to the SD
+  root (`""` is the SD root). `set_files_root` saves it like Settings does and
+  returns `false` for an invalid or missing folder; `""` resets it.
 - `plugin.library_get_songs([offset], [limit], [filters])`: returns
   `songs, total`. `filters` may contain `query` (part of the title or artist),
   `artist`, `album_artist` and `album` (exact matches). `total` counts all
