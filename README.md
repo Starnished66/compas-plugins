@@ -86,6 +86,7 @@ These plugins require Plugin API 16 or 17, as declared by each package.
 | Podcasts | Stream Media | Search and subscribe, download episodes with progress, manage files with File Manager, and resume playback. Includes Reading Room layouts and icons. |
 | Listening Stats | Music | API 21. Listening time, plays, and your top artists, albums and songs for the last week, month and year or all time. Top albums show how much of each album you have played. Everything stays on the player. |
 | Song Radio | Now Playing menu | Fills Up Next with similar songs from your card and keeps topping it up as you listen. Works offline, on current players and smoother on newer ones. |
+| Bit Perfect Toggle | Settings > Sound > Advanced sound, and the quick drawer | One switch that turns off the EQ, mono, crossfeed, balance, ReplayGain, crossfade, MSEB, Soundstage and speed changes, and puts your settings back when off. A status page lists what still stops the output from being bit-perfect (Bluetooth, resampling, digital volume, reduced bit depth, DSD converted to PCM). |
 
 Automatic EQ tools preserve later manual changes. If another tool changes EQ,
 automation suspends rather than continually overwriting it; use the plugin's
