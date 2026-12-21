@@ -195,7 +195,7 @@ plugin.define({
 
   | Area | Tokens |
   | --- | --- |
-  | UI | `ui.list`, `ui.settings`, `ui.settings_status`, `ui.settings_status_no_ring`, `ui.settings_status_value`, `ui.settings_status_no_gauges`, `ui.settings_status_low_warning`, `ui.settings_dashboard_display`, `ui.settings_header_row`, `ui.settings_row_value_bar`, `ui.row_width`, `ui.text_input`, `ui.confirmation`, `ui.toast`, `ui.progress`, `ui.screenshot`, `ui.theme`, `ui.theme_refresh`, `ui.reload`, `ui.home_layout`, `ui.home_tiles`, `ui.launcher_layout`, `ui.home_background`, `ui.lock_screen`, `ui.button_lock`, `ui.quick_toggle`, `ui.text_view`, `ui.text_view_images`, `ui.list_grid`, `ui.list_showing`, `ui.list_update`, `ui.list_scroll_reset`, `ui.list_wrap`, `ui.settings_list_wrap`, `ui.settings_list_10_sliders`, `ui.order_editor`, `ui.player_layout_xml`, `ui.now_playing.set_image`, `ui.now_playing.set_text`, `ui.file_manager`, `ui.file_picker`, `ui.color_picker`, `ui.list_hold`, `ui.menu`, `ui.text_view_style`, `ui.text_view_replace`, `ui.startup_image` |
+  | UI | `ui.list`, `ui.settings`, `ui.settings_status`, `ui.settings_status_no_ring`, `ui.settings_status_value`, `ui.settings_status_no_gauges`, `ui.settings_status_low_warning`, `ui.settings_dashboard_display`, `ui.settings_header_row`, `ui.settings_row_value_bar`, `ui.row_width`, `ui.text_input`, `ui.confirmation`, `ui.toast`, `ui.progress`, `ui.screenshot`, `ui.theme`, `ui.theme_refresh`, `ui.reload`, `ui.home_layout`, `ui.home_tiles`, `ui.launcher_layout`, `ui.home_background`, `ui.lock_screen`, `ui.button_lock`, `ui.quick_toggle`, `ui.text_view`, `ui.text_view_images`, `ui.list_grid`, `ui.list_showing`, `ui.list_update`, `ui.list_scroll_reset`, `ui.list_wrap`, `ui.settings_list_wrap`, `ui.settings_list_10_sliders`, `ui.settings_list_faders`, `ui.order_editor`, `ui.player_layout_xml`, `ui.now_playing.set_image`, `ui.now_playing.set_text`, `ui.file_manager`, `ui.file_picker`, `ui.color_picker`, `ui.list_hold`, `ui.menu`, `ui.text_view_style`, `ui.text_view_replace`, `ui.startup_image` |
   | Playback and audio | `playback.control`, `playback.state`, `playback.events`, `playback.lyrics_refresh`, `playback.progress`, `playback.remote`, `playback.remote_resolve`, `playback.transport_skip`, `playback.speed`, `playback.format`, `playback.output_info`, `playback.silent_volume`, `playback.transient_volume`, `playback.output_events`, `playback.settings`, `playback.ab_loop`, `playback.ab_switch`, `playback.http_seek`, `audio.loop`, `audio.peq`, `audio.peq.transient`, `audio.peq.state`, `audio.stereo_width`, `audio.mono`, `audio.crossfeed`, `audio.crossfeed.angle`, `audio.hw_volume_curve`, `audio.mseb.stock`, `audio.soundstage` |
   | Files | `filesystem.sd`, `filesystem.realpath`, `filesystem.mkdir`, `filesystem.playlists`, `filesystem.file_ops` |
   | Language | `i18n.tr` |
@@ -483,6 +483,16 @@ is true only while that handle belongs to this plugin's foremost settings
 page; an update supersedes its previous handle. Poll only while it is showing.
 Gate this layout and handle API with `ui.settings_status` for an older-player
 list fallback, or require `api_min = 20`.
+
+`options.layout = "faders"` (`ui.settings_list_faders`) draws the `slider`
+rows as vertical faders side by side, each labelled underneath. The faders
+take the place of the first slider row and the other rows keep their order.
+Keep labels to a few characters. A fader is never narrower than its value and
+label need, and if they don't all fit the faders scroll sideways. Values and
+`on_change` work as they do for list sliders. A slider row's `icon`, `width`,
+`height` and `text_size` are ignored on a fader. A faders screen can't include
+a preview. Check the capability before asking for the layout, since older
+builds raise on unknown layouts.
 
 #### Page styles (API 21)
 
