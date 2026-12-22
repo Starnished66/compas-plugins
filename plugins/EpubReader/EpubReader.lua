@@ -1,7 +1,7 @@
 plugin.define({
     id = "example.epub_reader",
     name = "EPUB Reader",
-    version = "2.4.0",
+    version = "2.4.1",
     api_min = 19,
 })
 
@@ -518,6 +518,8 @@ local function tr(s)
     return plugin.tr(s, T)
 end
 
+local find, byte = string.find, string.byte
+
 -- EPUB reader for unencrypted books stored under <SD card>/Books.
 -- Scans Books and immediate subfolders, parses container.xml and the OPF,
 -- converts chapters to text blocks, and opens paged text reading straight
@@ -598,10 +600,38 @@ local function take_href(href)
     return href:sub(1, hash - 1)
 end
 
+-- True when resolve_href returns s unchanged: no escapes, leading or
+-- doubled slashes, or "." and ".." segments.
+local function is_plain_path(s)
+    return s ~= ""
+        and not find(s, "%", 1, true)
+        and not find(s, "^/")
+        and not find(s, "//", 1, true)
+        and not find("/" .. s .. "/", "/%.%.?/")
+end
+
+local plain_dir, plain_dir_ok
+
 local function resolve_href(opf_dir, href)
     href = take_href(href)
     if href == "" then
         return ""
+    end
+    -- Nearly every href is plain and the directory is the same one each time.
+    if is_plain_path(href) then
+        local dir = opf_dir or ""
+        if dir ~= plain_dir then
+            plain_dir, plain_dir_ok = dir, dir == "" or (is_plain_path(dir) and byte(dir, -1) ~= 47)
+        end
+        if plain_dir_ok then
+            if dir ~= "" then
+                if #dir + 1 + #href <= MAX_HREF_BYTES then
+                    return dir .. "/" .. href
+                end
+            elseif #href <= MAX_HREF_BYTES then
+                return href
+            end
+        end
     end
     href = percent_decode(href)
     local is_dir = (href:sub(-1) == "/")
@@ -675,6 +705,29 @@ local function resolved_href(item, base_dir)
     return href
 end
 
+-- Parsing a book of thousands of chapters takes longer than one plugin call
+-- may run. Long loops count their steps and, every 64, call maybe_yield: once
+-- the current slice (SLICE_SECONDS of os.clock) is used up it yields, so the
+-- coroutine the work runs in (see step_job) goes on from the timer. Outside a
+-- coroutine nothing ever yields.
+local SLICE_SECONDS = 0.4
+local slice_end = 0
+local ticks = 0
+
+local function maybe_yield()
+    ticks = 0
+    if os.clock() >= slice_end and coroutine.isyieldable() then
+        coroutine.yield()
+    end
+end
+
+local function tick()
+    ticks = ticks + 1
+    if ticks >= 64 then
+        maybe_yield()
+    end
+end
+
 -- Quoted '>' is attribute data, not the tag terminator. XML has no
 -- backslash escapes, so a quote ends only at the same quote. One scan
 -- for the next of '>', '"' or "'": separate suffix searches are quadratic.
@@ -683,15 +736,16 @@ local GT_OR_QUOTE = "[>\"']"
 local function find_unquoted_gt(data, p)
     local n = #data
     while p <= n do
+        tick()
         local i = data:find(GT_OR_QUOTE, p)
         if not i then
             return nil
         end
-        local q = data:sub(i, i)
-        if q == ">" then
+        local q = byte(data, i)
+        if q == 62 then -- ">"
             return i
         end
-        local close = data:find(q, i + 1, true)
+        local close = find(data, q == 34 and '"' or "'", i + 1, true)
         if not close then
             return nil
         end
@@ -742,10 +796,7 @@ local function skip_special(data, lt)
 end
 
 -- One pass, so "&amp;lt;" stays "&lt;".
-local function decode_entities(s)
-    if not s or not s:find("&", 1, true) then
-        return s or ""
-    end
+local function decode_chunk(s)
     return (
         s:gsub("&(#?%w+);", function(e)
             local named = ENTITIES[e]
@@ -766,6 +817,27 @@ local function decode_entities(s)
     )
 end
 
+-- A long text is decoded in pieces that each start at an "&", so no entity
+-- is split and the work can yield between pieces.
+local DECODE_CHUNK = 4096
+
+local function decode_entities(s)
+    if not s or not s:find("&", 1, true) then
+        return s or ""
+    end
+    if #s <= DECODE_CHUNK then
+        return decode_chunk(s)
+    end
+    local out, pos = {}, 1
+    while pos <= #s do
+        maybe_yield() -- a piece is thousands of steps: check the clock each time
+        local stop = find(s, "&", pos + DECODE_CHUNK, true) or (#s + 1)
+        out[#out + 1] = decode_chunk(s:sub(pos, stop - 1))
+        pos = stop
+    end
+    return table.concat(out)
+end
+
 -- Text content of markup: tags and comments dropped, entities decoded,
 -- CDATA kept literally (it is not entity-decoded).
 local function markup_text(s)
@@ -773,6 +845,7 @@ local function markup_text(s)
     local p = 1
     local len = #s
     while p <= len do
+        tick()
         local lt = s:find("<", p, true)
         if not lt then
             parts[#parts + 1] = decode_entities(s:sub(p))
@@ -809,6 +882,7 @@ local function parse_attributes(s)
     local attrs = {}
     local p = 1
     while true do
+        tick()
         local ns, ne = s:find("[%w_:%.%-]+", p)
         if not ns then
             break
@@ -836,6 +910,7 @@ local function has_property(props, wanted)
         return false
     end
     for word in props:gmatch("%S+") do
+        tick()
         if word == wanted then
             return true
         end
@@ -865,23 +940,28 @@ end
 local function next_start_tag(data, p)
     local n = #data
     while p <= n do
-        local lt = data:find("<", p, true)
+        tick()
+        local lt = find(data, "<", p, true)
         if not lt then
             return nil
         end
-        local after = skip_special(data, lt)
+        -- Only "<!" and "<?" can start markup that is not a tag.
+        local c = byte(data, lt + 1)
+        local after
+        if c == 33 or c == 63 then
+            after = skip_special(data, lt)
+        end
         if after == false then
             return nil
         elseif after then
             p = after
         else
-            local c = data:sub(lt + 1, lt + 1)
             local gt = find_unquoted_gt(data, lt + 1)
             if not gt then
                 return nil
             end
             p = gt + 1
-            if c ~= "/" then
+            if c ~= 47 then -- "/"
                 local name = data:match("^[%w_:%.%-]+", lt + 1)
                 if name then
                     name = name:lower()
@@ -899,6 +979,7 @@ end
 local function find_close(data, p, local_name)
     local n = #data
     while p <= n do
+        tick()
         local lt = data:find("<", p, true)
         if not lt then
             return nil
@@ -971,6 +1052,7 @@ local function new_title_resolver(base_dir, titles)
 
     local ids = {}
     for href in pairs(titles) do
+        tick()
         local k, rest = 0, href
         if nb > 0 and href:sub(1, #bnorm + 1) == bnorm .. "/" then
             k, rest = nb, href:sub(#bnorm + 2)
@@ -1079,6 +1161,14 @@ end
 local MAX_SPINE = 10000
 local MAX_OPF_ITEMS = 25000 -- manifest items plus spine itemrefs
 
+-- The usual shape of a manifest item and a spine itemref, matched in one
+-- call: plain quoted values (no entities, nested quotes or markup) in the
+-- common attribute order. Anything else takes the general tag scan.
+local FAST_ITEMREF = '^%s*<itemref idref="([^"&<>\']*)"%s*/?>'
+local FAST_ITEM = '^%s*<item id="([^"&<>\']*)" href="([^"&<>\']*)" media%-type="([^"&<>\']*)"%s*/?>'
+local FAST_ITEM_PROPS = '^%s*<item id="([^"&<>\']*)" href="([^"&<>\']*)" media%-type="([^"&<>\']*)"'
+    .. ' properties="([^"&<>\']*)"%s*/?>'
+
 local function parse_opf(opf, book_path, opf_dir)
     local unclosed = {}
     local dc_title, fallback_title, creator
@@ -1089,70 +1179,100 @@ local function parse_opf(opf, book_path, opf_dir)
     local ncx_item, nav_item
     local cover_meta_id, cover_property_item, cover_named_item
 
+    local function add_item(id, raw_href, media_type, properties)
+        if id and id ~= "" then
+            local href = take_href(raw_href or "")
+            local media = (media_type or ""):lower()
+            manifest[id] = href
+            if media == "application/x-dtbncx+xml" and not ncx_item then
+                ncx_item = { href = href }
+            end
+            if has_property(properties, "nav") and not nav_item then
+                nav_item = { href = href }
+            end
+            images[id] = media:find("^image/") and true or nil
+            if images[id] then
+                if has_property(properties, "cover-image") then
+                    cover_property_item = cover_property_item or { href = href }
+                elseif not cover_named_item
+                    and (id:lower():find("cover", 1, true) or href:lower():find("cover", 1, true)) then
+                    cover_named_item = { href = href }
+                end
+            end
+        end
+    end
+
+    local function add_itemref(idref)
+        if idref and idref ~= "" then
+            if #spine < MAX_SPINE then
+                spine[#spine + 1] = idref
+            elseif not spine_truncated then
+                plugin.show_toast(tr("Spine truncated"))
+                spine_truncated = true
+            end
+        end
+    end
+
     local p = 1
     while true do
-        local lt, gt, name, lname = next_start_tag(opf, p)
-        if not lt then
-            break
+        ticks = ticks + 1
+        if ticks >= 64 then
+            maybe_yield()
         end
-        p = gt + 1
-        if lname == "item" or lname == "itemref" then
+        local s, e, a, b, c, d = find(opf, FAST_ITEMREF, p)
+        local is_ref = s ~= nil
+        if not s then
+            s, e, a, b, c = find(opf, FAST_ITEM, p)
+            if not s then
+                s, e, a, b, c, d = find(opf, FAST_ITEM_PROPS, p)
+            end
+        end
+        if s then
             item_count = item_count + 1
             if item_count > MAX_OPF_ITEMS then
                 return nil, "entry_too_large"
             end
-        end
-        if lname == "title" or lname == "creator" then
-            local text
-            text, p = element_text(opf, gt, lname, unclosed)
-            if text and text ~= "" then
-                if name == "dc:title" then
-                    dc_title = dc_title or text
-                elseif lname == "title" then
-                    fallback_title = fallback_title or text
-                else
-                    creator = creator or text
+            if is_ref then
+                add_itemref(a)
+            else
+                add_item(a, b, c, d)
+            end
+            p = e + 1
+        else
+            local lt, gt, name, lname = next_start_tag(opf, p)
+            if not lt then
+                break
+            end
+            p = gt + 1
+            if lname == "item" or lname == "itemref" then
+                item_count = item_count + 1
+                if item_count > MAX_OPF_ITEMS then
+                    return nil, "entry_too_large"
                 end
             end
-        elseif lname == "item" then
-            local attrs = parse_attributes(opf:sub(lt, gt))
-            local id = attrs["id"]
-            if id and id ~= "" then
-                local href = take_href(attrs["href"] or "")
-                local media = (attrs["media-type"] or ""):lower()
-                local properties = attrs["properties"]
-                manifest[id] = href
-                if media == "application/x-dtbncx+xml" and not ncx_item then
-                    ncx_item = { href = href }
-                end
-                if has_property(properties, "nav") and not nav_item then
-                    nav_item = { href = href }
-                end
-                images[id] = media:find("^image/") and true or nil
-                if images[id] then
-                    if has_property(properties, "cover-image") then
-                        cover_property_item = cover_property_item or { href = href }
-                    elseif not cover_named_item
-                        and (id:lower():find("cover", 1, true) or href:lower():find("cover", 1, true)) then
-                        cover_named_item = { href = href }
+            if lname == "title" or lname == "creator" then
+                local text
+                text, p = element_text(opf, gt, lname, unclosed)
+                if text and text ~= "" then
+                    if name == "dc:title" then
+                        dc_title = dc_title or text
+                    elseif lname == "title" then
+                        fallback_title = fallback_title or text
+                    else
+                        creator = creator or text
                     end
                 end
-            end
-        elseif lname == "meta" then
-            -- EPUB 2 names its cover image with <meta name="cover" content="id">.
-            local attrs = parse_attributes(opf:sub(lt, gt))
-            if attrs["name"] == "cover" and attrs["content"] and attrs["content"] ~= "" then
-                cover_meta_id = cover_meta_id or attrs["content"]
-            end
-        elseif lname == "itemref" then
-            local idref = parse_attributes(opf:sub(lt, gt))["idref"]
-            if idref and idref ~= "" then
-                if #spine < MAX_SPINE then
-                    spine[#spine + 1] = idref
-                elseif not spine_truncated then
-                    plugin.show_toast(tr("Spine truncated"))
-                    spine_truncated = true
+            elseif lname == "item" then
+                local attrs = parse_attributes(opf:sub(lt, gt))
+                add_item(attrs["id"], attrs["href"], attrs["media-type"], attrs["properties"])
+            elseif lname == "meta" then
+                -- EPUB 2 names its cover image with <meta name="cover" content="id">.
+                local attrs = parse_attributes(opf:sub(lt, gt))
+                if attrs["name"] == "cover" and attrs["content"] and attrs["content"] ~= "" then
+                    cover_meta_id = cover_meta_id or attrs["content"]
                 end
+            elseif lname == "itemref" then
+                add_itemref(parse_attributes(opf:sub(lt, gt))["idref"])
             end
         end
     end
@@ -1167,11 +1287,21 @@ local function parse_opf(opf, book_path, opf_dir)
     -- Resolve each ID once, including repeated chapters with long paths.
     -- IDs and unused manifest entries are transient; false preserves missing slots.
     local resolved = {}
-    for i, id in ipairs(spine) do
-        if resolved[id] == nil then
-            resolved[id] = resolved_href({ href = manifest[id] or "" }, opf_dir) or false
+    for i = 1, #spine do
+        ticks = ticks + 1
+        if ticks >= 64 then
+            maybe_yield()
         end
-        spine[i] = resolved[id]
+        local id = spine[i]
+        local href = resolved[id]
+        if href == nil then
+            href = resolve_href(opf_dir, manifest[id] or "")
+            if href == "" then
+                href = false
+            end
+            resolved[id] = href
+        end
+        spine[i] = href
     end
 
     return {
@@ -1211,6 +1341,7 @@ local function parse_ncx_toc(ncx, resolve, book)
     local pending
     local p = 1
     while true do
+        tick()
         local lt, gt, _, lname = next_start_tag(ncx, p)
         if not lt then
             break
@@ -1236,6 +1367,7 @@ local function parse_nav_toc(nav, resolve, book)
     -- Landmarks and page lists link into the book too: read only the toc nav.
     local p = 1
     while true do
+        tick()
         local lt, gt, _, lname = next_start_tag(nav, p)
         if not lt then
             break
@@ -1250,6 +1382,7 @@ local function parse_nav_toc(nav, resolve, book)
     local unclosed = {}
     p = 1
     while true do
+        tick()
         local lt, gt, _, lname = next_start_tag(nav, p)
         if not lt then
             break
@@ -1269,12 +1402,16 @@ end
 -- Larger tables of contents fall back to numbered chapters.
 local MAX_TOC_LINKS = 3000
 
--- Occurrences of pattern in s, counted without parsing. Patterns allow a
--- namespace prefix (opf:item) like the parser does.
-local function count_matches(s, pattern)
+-- Occurrences of pattern in s, counted without parsing and only past limit:
+-- more than that is all the caller needs to know. Patterns allow a namespace
+-- prefix (opf:item) like the parser does.
+local function count_matches(s, pattern, limit)
     local count = 0
     for _ in s:gmatch(pattern) do
         count = count + 1
+        if count > limit then
+            break
+        end
     end
     return count
 end
@@ -1355,6 +1492,7 @@ local function parse_book(book_path)
     -- toc every entry in order, spine_of the first spine index of a chapter.
     local titles, spine_of = {}, {}
     for i, href in ipairs(book.spine) do
+        tick()
         if href then
             titles[href] = ""
             spine_of[href] = spine_of[href] or i
@@ -1387,7 +1525,7 @@ local function parse_book_toc(book_path)
             data, err = plugin.zip_read(book_path, path)
         end
         retry = retry or is_temporary(err) or err == "io_error"
-        if data and count_matches(data, link_pattern) > MAX_TOC_LINKS then
+        if data and count_matches(data, link_pattern, MAX_TOC_LINKS) > MAX_TOC_LINKS then
             data = nil -- chapters are listed by number instead
         end
         local dir = data and document_dir(path)
@@ -1600,9 +1738,11 @@ local function stop_timer_if_idle()
     end
 end
 
--- job = { book, entry, dest, w, h, done(path_or_nil, err) } or { prep = fn }.
--- Preparation steps parse a book, so they run only from the timer or an
--- image callback, one at a time; queueing never parses on the caller's tap.
+-- job = { book, entry, dest, w, h, done(path_or_nil, err) } or { prep = fn,
+-- gone = fn, done = fn, quiet }. Preparation steps may parse a book, so they
+-- run in a coroutine, one slice per timer tick or image callback (see
+-- step_job); gone() true drops a step that is no longer wanted, done(ok) tells
+-- how it ended, and an error shows a message unless quiet.
 local function queue_job(job, urgent)
     table.insert(jobs, urgent and 1 or (#jobs + 1), job)
     run_jobs(false)
@@ -1616,16 +1756,42 @@ local function retry_later(job)
     ensure_timer()
 end
 
+-- Runs one slice of a preparation step. A step that is not finished goes
+-- back to the front of the queue for the next tick. Returns whether it is.
+local function step_job(job)
+    job.co = job.co or coroutine.create(job.prep)
+    slice_end = os.clock() + SLICE_SECONDS
+    local ok = coroutine.resume(job.co)
+    if coroutine.status(job.co) == "dead" then
+        if not ok and not job.quiet then
+            plugin.show_toast(open_error_text())
+        end
+        if job.done then
+            job.done(ok)
+        end
+        return false
+    end
+    table.insert(jobs, 1, job)
+    ensure_timer()
+    return true
+end
+
 run_jobs = function(allow_prep)
     while not job_running and not jobs_held and #jobs > 0 do
         local job = jobs[1]
         if job.prep then
-            if not allow_prep then
+            if job.gone and job.gone() then
+                table.remove(jobs, 1)
+                if job.done then
+                    job.done(true)
+                end
+            elseif not allow_prep then
                 break
+            else
+                allow_prep = false
+                table.remove(jobs, 1)
+                step_job(job)
             end
-            allow_prep = false
-            table.remove(jobs, 1)
-            job.prep()
         elseif file_exists(job.dest) then
             table.remove(jobs, 1)
             job.done(job.dest)
@@ -1672,6 +1838,14 @@ local function queue_cover(book_path)
     end
     covers_queued[key] = true
     queue_job({
+        book_path = book_path,
+        quiet = true,
+        done = function(ok)
+            if not ok then -- a failure in the parser: do not try this book again
+                plugin.storage.set("nocover:" .. key, "1")
+                covers_queued[key] = nil
+            end
+        end,
         prep = function()
             local book, err = read_opf(book_path, true)
             if not book then
@@ -1708,6 +1882,52 @@ local function queue_cover(book_path)
             }, true)
         end,
     })
+end
+
+-- What the reader asked for last (open a book at a spot, its chapters, a
+-- bookmark). It runs as a preparation step, so a book that takes more than
+-- one slice to read goes on from the timer. Asking for the same again from the
+-- same screen while it is still wanted does nothing; asking for anything
+-- else (another spot included), or leaving the screen it was asked from
+-- (origin, a list handle), drops it. Accepting a request also drops chapters
+-- and pictures still pending from an earlier one.
+local current_action = nil
+local chapter_generation = 0 -- bumped to drop chapters and pictures still pending
+
+local function run_action(book_path, kind, origin, fn, spot)
+    local key = kind .. "\0" .. book_path .. "\0" .. (spot or "")
+    local act = { key = key, origin = origin }
+    act.gone = function()
+        return current_action ~= act or (origin ~= nil and not plugin.is_list_showing(origin))
+    end
+    local old = current_action
+    if old and old.key == key and old.origin == origin and not old.gone() then
+        return
+    end
+    current_action = act
+    chapter_generation = chapter_generation + 1
+    -- Only one parse of a book at a time: a cover step part way through this
+    -- book starts over after the action.
+    for i = #jobs, 1, -1 do
+        local other = jobs[i]
+        if other.book_path == book_path and other.co then
+            table.remove(jobs, i)
+            covers_queued[plugin.md5(book_path)] = nil
+            queue_cover(book_path)
+        end
+    end
+    local pending = step_job({
+        prep = fn,
+        gone = act.gone,
+        done = function()
+            if current_action == act then
+                current_action = nil
+            end
+        end,
+    })
+    if pending then
+        plugin.show_toast(tr("Opening book"))
+    end
 end
 
 -- Reading style, shared by all books and kept in plugin.storage. Normal
@@ -1813,7 +2033,6 @@ local function fold(s)
     return (s:lower():gsub("%s+", ""):gsub("\194\160", ""))
 end
 
-local chapter_generation = 0
 local LAST_PAGE = 9999 -- the view lands on its last page
 
 -- The first non-empty heading of a chapter, clipped for a list row or title.
@@ -2021,7 +2240,7 @@ end
 -- of ranges comes first.
 local MAX_LIST_ROWS = 500
 
-local function open_chapters(book_path)
+local function show_chapters(book_path)
     local book = parse_book_toc(book_path)
     if not book then
         return
@@ -2098,8 +2317,14 @@ local function open_chapters(book_path)
     end)
 end
 
--- Parses the OPF and, up to this many chapters, the table of contents in the
--- same call so chapters get names.
+local function open_chapters(book_path, origin)
+    run_action(book_path, "chapters", origin, function()
+        show_chapters(book_path)
+    end)
+end
+
+-- Parses the OPF and, up to this many chapters, the table of contents so
+-- chapters get names.
 local function parse_book_named(book_path)
     local book = parse_book(book_path)
     if book and #book.spine <= 1000 then
@@ -2110,19 +2335,21 @@ end
 
 -- Opens the book at a given spine index and byte offset, or at its start.
 local function open_book_at(book_path, index, offset, list_handle)
-    local book = parse_book_named(book_path)
-    if not book then
-        return
-    end
-    if #book.spine == 0 then
-        plugin.show_toast(tr("Empty spine"))
-        return
-    end
+    run_action(book_path, "open", list_handle, function()
+        local book = parse_book_named(book_path)
+        if not book then
+            return
+        end
+        if #book.spine == 0 then
+            plugin.show_toast(tr("Empty spine"))
+            return
+        end
 
-    if not index or index < 1 or index > #book.spine then
-        index, offset = 1, 0
-    end
-    open_chapter(book_path, book, index, 1, { offset = offset or 0 }, { list = list_handle })
+        if not index or index < 1 or index > #book.spine then
+            index, offset = 1, 0
+        end
+        open_chapter(book_path, book, index, 1, { offset = offset or 0 }, { list = list_handle })
+    end, tostring(index) .. ":" .. tostring(offset))
 end
 
 -- Opens the book at the saved spot, or its start.
@@ -2183,7 +2410,7 @@ local function open_background_menu()
     end, stored_index("bg", #names, 1))
 end
 
-local function add_bookmark(book_path)
+local function add_bookmark_now(book_path)
     local saved_chap, saved_off, saved_page, saved_chapter = load_pos(book_path)
     if not saved_chap or saved_chap < 1 then
         plugin.show_toast(tr("Open the book first"))
@@ -2223,6 +2450,17 @@ local function add_bookmark(book_path)
         plugin.show_toast(tr("Bookmark added, oldest removed"))
     else
         plugin.show_toast(tr("Bookmark added"))
+    end
+end
+
+-- Not a run_action: it goes nowhere, so a book or chapter still opening stays
+-- wanted. Only a position saved without a chapter title needs the book read.
+local function add_bookmark(book_path)
+    local index, _, _, chapter = load_pos(book_path)
+    if not index or (chapter and chapter ~= "") then
+        add_bookmark_now(book_path)
+    else
+        queue_job({ prep = function() add_bookmark_now(book_path) end }, true)
     end
 end
 
@@ -2287,17 +2525,14 @@ local function open_bookmarks(book_path)
 end
 
 -- Long press on a book.
-local function open_book_menu(book_path)
-    -- The OPF is read here so Chapters only adds the table of contents:
-    -- one plugin call cannot afford both for a book of thousands of chapters.
-    parse_book(book_path)
+local function open_book_menu(book_path, origin)
     local title = book_details(book_path)
     show_menu(
         clip_text(title, 80),
         { tr("Chapters"), tr("Add bookmark"), tr("Bookmarks"), tr("Font size"), tr("Background colour") },
         function(i)
             if i == 1 then
-                open_chapters(book_path)
+                open_chapters(book_path, origin)
             elseif i == 2 then
                 add_bookmark(book_path)
             elseif i == 3 then
@@ -2332,6 +2567,7 @@ end
 -- opens at its own saved position; a long press offers its menu.
 local function open_library()
     book_memo.path, book_memo.book = nil, nil
+    current_action = nil
     local paths = scan_epub_files()
     if #paths == 0 then
         local items = {
@@ -2371,16 +2607,16 @@ local function open_library()
     queue_missing_covers(paths)
 
     chapter_generation = chapter_generation + 1 -- drops a chapter still preparing pictures
+    local grid_handle
     local opts = {
         layout = "grid",
         columns = 2,
         on_hold = function(index)
             if paths[index] then
-                open_book_menu(paths[index])
+                open_book_menu(paths[index], grid_handle)
             end
         end,
     }
-    local grid_handle
     grid_handle = plugin.show_list(tr("EPUB Reader"), items, function(index)
         if paths[index] then
             open_book(paths[index], grid_handle)
