@@ -1,4 +1,5 @@
 {
+  "publish": false,
   "description": "With the screen off, any built-in key only wakes it; the press does nothing else. Power, the in-line remote and locked buttons work as before. Needs a current player.",
   "category": "Customization",
   "author": "Starnished66",

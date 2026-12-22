@@ -1,4 +1,5 @@
 {
+  "publish": false,
   "description": "One switch for bit-perfect playback: turns off the EQ, mono, crossfeed, balance, ReplayGain, crossfade, MSEB, Soundstage and speed changes, locks the EQ screen, and puts your settings back when it is off. A status page lists what still stops the output from being bit-perfect.",
   "category": "Audio",
   "author": "Starnished66",
