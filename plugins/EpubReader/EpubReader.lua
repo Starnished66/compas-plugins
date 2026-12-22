@@ -1,7 +1,7 @@
 plugin.define({
     id = "example.epub_reader",
     name = "EPUB Reader",
-    version = "2.4.1",
+    version = "2.4.2",
     api_min = 19,
 })
 
@@ -1512,9 +1512,12 @@ local function parse_book_toc(book_path)
     if not book or book.toc_read then
         return book
     end
-    book.toc = {}
+    -- Built apart and set when complete: another step may read or parse the
+    -- same book while this one waits for its next slice.
+    local draft = { toc = {}, titles = {} }
     for href in pairs(book.titles) do
-        book.titles[href] = ""
+        tick()
+        draft.titles[href] = ""
     end
     local retry = false
 
@@ -1530,16 +1533,18 @@ local function parse_book_toc(book_path)
         end
         local dir = data and document_dir(path)
         if dir then
-            parse(data, new_title_resolver(dir, book.titles), book)
+            parse(data, new_title_resolver(dir, draft.titles), draft)
         end
     end
     if book.ncx_item then
         read_toc(book.ncx_item, parse_ncx_toc, "<[%w_%.%-]*:?navPoint")
     end
-    if #book.toc == 0 and book.nav_item then
+    if #draft.toc == 0 and book.nav_item then
         read_toc(book.nav_item, parse_nav_toc, "<[%w_%.%-]*:?a[%s>]")
     end
-    book.toc_read = not retry
+    if not (retry and book.toc_read) then -- a failed read never replaces a complete one
+        book.toc, book.titles, book.toc_read = draft.toc, draft.titles, not retry
+    end
     return book
 end
 
