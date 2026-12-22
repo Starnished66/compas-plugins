@@ -1,0 +1,12 @@
+{
+  "publish": false,
+  "description": "Hides the rating star in Now Playing, in every layout. You can still rate songs from the song menu. Needs a current player.",
+  "category": "Customization",
+  "author": "Starnished66",
+  "files": [
+    {
+      "src": "icon.png",
+      "dest": ".plugins/HideRatingStar/icon.png"
+    }
+  ]
+}

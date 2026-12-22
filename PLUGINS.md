@@ -195,7 +195,7 @@ plugin.define({
 
   | Area | Tokens |
   | --- | --- |
-  | UI | `ui.list`, `ui.settings`, `ui.settings_status`, `ui.settings_status_no_ring`, `ui.settings_status_value`, `ui.settings_status_no_gauges`, `ui.settings_status_low_warning`, `ui.settings_dashboard_display`, `ui.settings_header_row`, `ui.settings_row_value_bar`, `ui.row_width`, `ui.text_input`, `ui.confirmation`, `ui.toast`, `ui.progress`, `ui.screenshot`, `ui.theme`, `ui.theme_refresh`, `ui.reload`, `ui.home_layout`, `ui.home_tiles`, `ui.launcher_layout`, `ui.home_background`, `ui.lock_screen`, `ui.button_lock`, `ui.quick_toggle`, `ui.text_view`, `ui.text_view_images`, `ui.list_grid`, `ui.list_showing`, `ui.list_update`, `ui.list_scroll_reset`, `ui.list_wrap`, `ui.settings_list_wrap`, `ui.settings_list_10_sliders`, `ui.settings_list_faders`, `ui.order_editor`, `ui.player_layout_xml`, `ui.now_playing.set_image`, `ui.now_playing.set_text`, `ui.file_manager`, `ui.file_picker`, `ui.color_picker`, `ui.list_hold`, `ui.menu`, `ui.text_view_style`, `ui.text_view_replace`, `ui.startup_image` |
+  | UI | `ui.list`, `ui.settings`, `ui.settings_status`, `ui.settings_status_no_ring`, `ui.settings_status_value`, `ui.settings_status_no_gauges`, `ui.settings_status_low_warning`, `ui.settings_dashboard_display`, `ui.settings_header_row`, `ui.settings_row_value_bar`, `ui.row_width`, `ui.text_input`, `ui.confirmation`, `ui.toast`, `ui.progress`, `ui.screenshot`, `ui.theme`, `ui.theme_refresh`, `ui.reload`, `ui.home_layout`, `ui.home_tiles`, `ui.launcher_layout`, `ui.home_background`, `ui.lock_screen`, `ui.button_lock`, `ui.quick_toggle`, `ui.text_view`, `ui.text_view_images`, `ui.list_grid`, `ui.list_showing`, `ui.list_update`, `ui.list_scroll_reset`, `ui.list_wrap`, `ui.settings_list_wrap`, `ui.settings_list_10_sliders`, `ui.settings_list_faders`, `ui.order_editor`, `ui.player_layout_xml`, `ui.now_playing.set_image`, `ui.now_playing.set_text`, `ui.now_playing.rating`, `ui.file_manager`, `ui.file_picker`, `ui.color_picker`, `ui.list_hold`, `ui.menu`, `ui.text_view_style`, `ui.text_view_replace`, `ui.startup_image` |
   | Playback and audio | `playback.control`, `playback.state`, `playback.events`, `playback.lyrics_refresh`, `playback.progress`, `playback.remote`, `playback.remote_resolve`, `playback.transport_skip`, `playback.speed`, `playback.format`, `playback.output_info`, `playback.silent_volume`, `playback.transient_volume`, `playback.output_events`, `playback.settings`, `playback.ab_loop`, `playback.ab_switch`, `playback.http_seek`, `audio.loop`, `audio.peq`, `audio.peq.transient`, `audio.peq.state`, `audio.stereo_width`, `audio.mono`, `audio.crossfeed`, `audio.crossfeed.angle`, `audio.hw_volume_curve`, `audio.mseb.stock`, `audio.soundstage`, `audio.balance`, `audio.peq.lock` |
   | Files | `filesystem.sd`, `filesystem.realpath`, `filesystem.mkdir`, `filesystem.playlists`, `filesystem.file_ops` |
   | Language | `i18n.tr` |
@@ -232,7 +232,7 @@ plugin.define({
 | 19 | `show_list` `on_hold` (capability `ui.list_hold`), `plugin.show_menu()` (`ui.menu`), and the `show_text_view` options `text_size` and `colors` (`ui.text_view_style`) and `on_end` and `replace` (`ui.text_view_replace`), and `plugin.language()` / `plugin.tr()` (`i18n.tr`). |
 | 20 | Native status settings layout (`ui.settings_status`), settings-list handles and `is_settings_showing(handle)`, and AAP headset control (`headset.aap`); status `tabs_title`, non-interactive rows (`ui.settings_text`), explicit backend selection via `headset_open`, Galaxy control (`headset.galaxy`), headset `noise_modes` and `settings`, `headset_set_setting`, shared pages (`headset.page`), and the `"bluetooth"` list target (8 shared rows). Also `primary_artist` as the fifth value of `get_now_playing()` and the seventh argument of `track_started`. Declarative XML player-layout top and bottom cover scrims (`compas_scrim_*`), and `show_lock_screen({ mode = "off" })`. |
 | 21 | More ways to show numbers on settings pages: status gauges without a ring, with a large number, or no gauges at all; a display-only dashboard dial; section header rows; and a value and bar on list rows. See [Page styles](#page-styles-api-21). |
-| 22 | `plugin.queue_add` (capability `playback.queue_add`), a `genre` field on library songs, channel balance (`plugin.get_balance`, `plugin.set_balance`, capability `audio.balance`), the EQ lock (`plugin.eq_set_locked`, capability `audio.peq.lock`), waking the screen with any key (`plugin.set_wake_screen_any_key`, `plugin.get_wake_screen_any_key`, capability `input.wake_any_key`), the Files root folder (`plugin.get_files_root`, `plugin.set_files_root`, capability `library.files_root`), and updating the music database for one folder (the optional `folder` argument of `plugin.refresh_library`, capability `library.refresh_folder`). |
+| 22 | `plugin.queue_add` (capability `playback.queue_add`), a `genre` field on library songs, channel balance (`plugin.get_balance`, `plugin.set_balance`, capability `audio.balance`), the EQ lock (`plugin.eq_set_locked`, capability `audio.peq.lock`), waking the screen with any key (`plugin.set_wake_screen_any_key`, `plugin.get_wake_screen_any_key`, capability `input.wake_any_key`), the Files root folder (`plugin.get_files_root`, `plugin.set_files_root`, capability `library.files_root`), updating the music database for one folder (the optional `folder` argument of `plugin.refresh_library`, capability `library.refresh_folder`), and hiding the Now Playing rating star (`plugin.set_now_playing_rating_visible`, `plugin.get_now_playing_rating_visible`, capability `ui.now_playing.rating`). |
 
 All of these are additions; older plugins keep working.
 
@@ -1098,6 +1098,16 @@ if plugin.has_capability("ui.player_layout_xml") then
     })
 end
 ```
+
+### `plugin.set_now_playing_rating_visible(visible)` / `plugin.get_now_playing_rating_visible()`
+
+API 22, capability `ui.now_playing.rating`. `false` hides the rating star, its
+disc and its touch area in Now Playing, in every layout; songs can still be
+rated from the song menu. A layout that places the star in a row gives its
+space to the other items. Not saved by the player: call it on load. The star
+comes back when the plugin unloads or fails to load. One owner at a time:
+returns `false` and changes nothing if another plugin hides it, `true`
+otherwise. The getter returns whether the star is shown.
 
 ### `plugin.now_playing.set_image(name, path)` / `plugin.now_playing.set_text(name, text)`
 

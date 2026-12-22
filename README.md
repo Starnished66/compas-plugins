@@ -88,6 +88,7 @@ These plugins require Plugin API 16 or 17, as declared by each package.
 | Song Radio | Now Playing menu | Fills Up Next with similar songs from your card and keeps topping it up as you listen. Works offline, on current players and smoother on newer ones. |
 | Bit Perfect Toggle | Settings > Sound > Advanced sound, and the quick drawer | One switch that turns off the EQ, mono, crossfeed, balance, ReplayGain, crossfade, MSEB, Soundstage and speed changes, and puts your settings back when off. A status page lists what still stops the output from being bit-perfect (Bluetooth, resampling, digital volume, reduced bit depth, DSD converted to PCM). |
 | Wake With Any Key | Always on | With the screen off, any built-in key only wakes it; the press does nothing else. Power, the in-line remote and locked buttons work as before. Needs a current player. |
+| Hide Rating Star | Always on | Hides the rating star in Now Playing, in every layout. Songs can still be rated from the song menu. Needs a current player. |
 
 Automatic EQ tools preserve later manual changes. If another tool changes EQ,
 automation suspends rather than continually overwriting it; use the plugin's
