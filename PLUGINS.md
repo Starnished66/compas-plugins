@@ -204,6 +204,7 @@ plugin.define({
   | Data | `data.json`, `crypto.md5`, `data.zip`, `data.zip_image`, `data.image_thumbnail`, `data.wallpaper`, `data.html` |
   | Library | `library.album_cover`, `library.artist_albums`, `library.paged`, `library.refresh`, `library.refresh_folder`, `library.track_metadata`, `library.files_root`, `library.auto_update` |
   | Input | `input.wake_any_key` |
+  | Power | `power.charge_limit` |
   | Apps | `apps.list`, `apps.launch` |
 
 - LEDs depend on the model: check `plugin.led_available()` instead.
@@ -232,7 +233,7 @@ plugin.define({
 | 19 | `show_list` `on_hold` (capability `ui.list_hold`), `plugin.show_menu()` (`ui.menu`), and the `show_text_view` options `text_size` and `colors` (`ui.text_view_style`) and `on_end` and `replace` (`ui.text_view_replace`), and `plugin.language()` / `plugin.tr()` (`i18n.tr`). |
 | 20 | Native status settings layout (`ui.settings_status`), settings-list handles and `is_settings_showing(handle)`, and AAP headset control (`headset.aap`); status `tabs_title`, non-interactive rows (`ui.settings_text`), explicit backend selection via `headset_open`, Galaxy control (`headset.galaxy`), headset `noise_modes` and `settings`, `headset_set_setting`, shared pages (`headset.page`), and the `"bluetooth"` list target (8 shared rows). Also `primary_artist` as the fifth value of `get_now_playing()` and the seventh argument of `track_started`. Declarative XML player-layout top and bottom cover scrims (`compas_scrim_*`), and `show_lock_screen({ mode = "off" })`. |
 | 21 | More ways to show numbers on settings pages: status gauges without a ring, with a large number, or no gauges at all; a display-only dashboard dial; section header rows; and a value and bar on list rows. See [Page styles](#page-styles-api-21). |
-| 22 | `plugin.queue_add` (capability `playback.queue_add`), a `genre` field on library songs, channel balance (`plugin.get_balance`, `plugin.set_balance`, capability `audio.balance`), the EQ lock (`plugin.eq_set_locked`, capability `audio.peq.lock`), waking the screen with any key (`plugin.set_wake_screen_any_key`, `plugin.get_wake_screen_any_key`, capability `input.wake_any_key`), the Files root folder (`plugin.get_files_root`, `plugin.set_files_root`, capability `library.files_root`), updating the music database for one folder (the optional `folder` argument of `plugin.refresh_library`, capability `library.refresh_folder`), updating the library after card changes (`plugin.get_auto_update_library`, `plugin.set_auto_update_library`, capability `library.auto_update`), and hiding the Now Playing rating star (`plugin.set_now_playing_rating_visible`, `plugin.get_now_playing_rating_visible`, capability `ui.now_playing.rating`). |
+| 22 | `plugin.queue_add` (capability `playback.queue_add`), a `genre` field on library songs, channel balance (`plugin.get_balance`, `plugin.set_balance`, capability `audio.balance`), the EQ lock (`plugin.eq_set_locked`, capability `audio.peq.lock`), waking the screen with any key (`plugin.set_wake_screen_any_key`, `plugin.get_wake_screen_any_key`, capability `input.wake_any_key`), the Files root folder (`plugin.get_files_root`, `plugin.set_files_root`, capability `library.files_root`), updating the music database for one folder (the optional `folder` argument of `plugin.refresh_library`, capability `library.refresh_folder`), updating the library after card changes (`plugin.get_auto_update_library`, `plugin.set_auto_update_library`, capability `library.auto_update`), the charge limit (`plugin.get_charge_limit`, `plugin.set_charge_limit`, capability `power.charge_limit`), and hiding the Now Playing rating star (`plugin.set_now_playing_rating_visible`, `plugin.get_now_playing_rating_visible`, capability `ui.now_playing.rating`). |
 
 All of these are additions; older plugins keep working.
 
@@ -1865,6 +1866,11 @@ end
 `plugin.get_battery()` returns `{ level, charging, full, external_power }`,
 `level` being 0 to 100 (0 without a battery). See also the `battery_changed`
 event.
+
+`plugin.get_charge_limit()` returns Settings > Power > Charge limit: 80, 85 or
+90, or 0 when it is off. `plugin.set_charge_limit(percent)` saves and applies
+one of those values, and returns `false` for any other. API 22, check
+`power.charge_limit`.
 
 ### External apps
 
