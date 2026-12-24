@@ -87,6 +87,7 @@ These plugins require Plugin API 16 or 17, as declared by each package.
 | Listening Stats | Music | API 21. Listening time, plays, and your top artists, albums and songs for the last week, month and year or all time. Top albums show how much of each album you have played. Everything stays on the player. |
 | Song Radio | Now Playing menu | Fills Up Next with similar songs from your card and keeps topping it up as you listen. Works offline, on current players and smoother on newer ones. |
 | Bit Perfect Toggle | Settings > Sound > Advanced sound, and the quick drawer | One switch that turns off the EQ, mono, crossfeed, balance, ReplayGain, crossfade, MSEB, Soundstage and speed changes, and puts your settings back when off. A status page lists what still stops the output from being bit-perfect (Bluetooth, resampling, digital volume, reduced bit depth, DSD converted to PCM). |
+| Speed & Pitch | Now Playing menu | Sliders for playback speed and pitch, 50% to 200%, for your whole card, with reset. Pitch needs a current player; older ones change speed only. |
 | Wake With Any Key | Always on | With the screen off, any built-in key only wakes it; the press does nothing else. Power, the in-line remote and locked buttons work as before. Needs a current player. |
 | Hide Rating Star | Always on | Hides the rating star in Now Playing, in every layout. Songs can still be rated from the song menu. Needs a current player. |
 
