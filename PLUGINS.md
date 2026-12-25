@@ -233,7 +233,7 @@ plugin.define({
 | 19 | `show_list` `on_hold` (capability `ui.list_hold`), `plugin.show_menu()` (`ui.menu`), and the `show_text_view` options `text_size` and `colors` (`ui.text_view_style`) and `on_end` and `replace` (`ui.text_view_replace`), and `plugin.language()` / `plugin.tr()` (`i18n.tr`). |
 | 20 | Native status settings layout (`ui.settings_status`), settings-list handles and `is_settings_showing(handle)`, and AAP headset control (`headset.aap`); status `tabs_title`, non-interactive rows (`ui.settings_text`), explicit backend selection via `headset_open`, Galaxy control (`headset.galaxy`), headset `noise_modes` and `settings`, `headset_set_setting`, shared pages (`headset.page`), and the `"bluetooth"` list target (8 shared rows). Also `primary_artist` as the fifth value of `get_now_playing()` and the seventh argument of `track_started`. Declarative XML player-layout top and bottom cover scrims (`compas_scrim_*`), and `show_lock_screen({ mode = "off" })`. |
 | 21 | More ways to show numbers on settings pages: status gauges without a ring, with a large number, or no gauges at all; a display-only dashboard dial; section header rows; and a value and bar on list rows. See [Page styles](#page-styles-api-21). |
-| 22 | `plugin.queue_add` (capability `playback.queue_add`), a `genre` field on library songs, playback pitch (`plugin.set_playback_speed` third argument, `plugin.get_playback_pitch`, capability `playback.pitch`), channel balance (`plugin.get_balance`, `plugin.set_balance`, capability `audio.balance`), the EQ lock (`plugin.eq_set_locked`, capability `audio.peq.lock`), waking the screen with any key (`plugin.set_wake_screen_any_key`, `plugin.get_wake_screen_any_key`, capability `input.wake_any_key`), the Files root folder (`plugin.get_files_root`, `plugin.set_files_root`, capability `library.files_root`), updating the music database for one folder (the optional `folder` argument of `plugin.refresh_library`, capability `library.refresh_folder`), updating the library after card changes (`plugin.get_auto_update_library`, `plugin.set_auto_update_library`, capability `library.auto_update`), the charge limit (`plugin.get_charge_limit`, `plugin.set_charge_limit`, capability `power.charge_limit`), hiding the Now Playing rating star (`plugin.set_now_playing_rating_visible`, `plugin.get_now_playing_rating_visible`, capability `ui.now_playing.rating`), and the page a right swipe on Home opens (`plugin.get_home_swipe_page`, `plugin.set_home_swipe_page`, capability `ui.home_swipe_page`). |
+| 22 | `plugin.queue_add` (capability `playback.queue_add`), a `genre` field on library songs, playback pitch (`plugin.set_playback_speed` third argument, `plugin.get_playback_pitch`, capability `playback.pitch`), channel balance (`plugin.get_balance`, `plugin.set_balance`, capability `audio.balance`), the EQ lock (`plugin.eq_set_locked`, capability `audio.peq.lock`), waking the screen with any key (`plugin.set_wake_screen_any_key`, `plugin.get_wake_screen_any_key`, capability `input.wake_any_key`), the Files root folder (`plugin.get_files_root`, `plugin.set_files_root`, capability `library.files_root`), updating the music database for one folder (the optional `folder` argument of `plugin.refresh_library`, capability `library.refresh_folder`), updating the library after card changes (`plugin.get_auto_update_library`, `plugin.set_auto_update_library`, capability `library.auto_update`), the charge limit (`plugin.get_charge_limit`, `plugin.set_charge_limit`, capability `power.charge_limit`), hiding the Now Playing rating star (`plugin.set_now_playing_rating_visible`, `plugin.get_now_playing_rating_visible`, capability `ui.now_playing.rating`), and the page a right swipe on Home opens (`plugin.set_home_swipe_page`, `plugin.get_home_swipe_page`, `plugin.get_home_swipe_pages`, capability `ui.home_swipe_page`). |
 
 All of these are additions; older plugins keep working.
 
@@ -1100,19 +1100,24 @@ if plugin.has_capability("ui.player_layout_xml") then
 end
 ```
 
-### `plugin.get_home_swipe_page()` / `plugin.set_home_swipe_page(key)`
+### `plugin.set_home_swipe_page(key)` / `plugin.get_home_swipe_page()` / `plugin.get_home_swipe_pages()`
 
 API 22, capability `ui.home_swipe_page`. The page a left-to-right swipe on Home
-opens, the same saved choice as Settings > Display > Swipe right on Home. `key`
-is `"none"`, `"queue"` (the default), `"books"`, `"equalizer"`,
-`"sleep_timer"`, `"bluetooth"`, `"wifi"`, a Music menu entry (`"files"`,
-`"artists"`, `"albums"`, `"album_artist"`, `"genres"`, `"all_songs"`,
-`"playlists"`, `"cover_flow"`) or `"plugin:<plugin id>"`. The setter returns
-`false` when that page is not offered.
+opens. Without a plugin the swipe does nothing. `key` is `"queue"`, `"books"`,
+`"equalizer"`, `"sleep_timer"`, `"bluetooth"`, `"wifi"`, a Music menu entry
+(`"files"`, `"artists"`, `"albums"`, `"album_artist"`, `"genres"`,
+`"all_songs"`, `"playlists"`, `"cover_flow"`) or `"plugin:<plugin id>"`; `nil`
+turns the swipe off. A page that is not offered when the swipe comes opens the
+queue. Not saved by the player: call it on load. The swipe is off again when the
+plugin unloads or fails to load. One owner at a time: returns `false` and
+changes nothing if another plugin holds it, `true` otherwise.
 
-Every plugin with an entry is offered to the user without extra code: its Home
-or Stream Media tile, else its Music, Books, More, settings or Now Playing menu
-entry.
+`get_home_swipe_page()` returns the current key, or `nil`.
+`get_home_swipe_pages()` returns the pages offered now, as a list of
+`{ key = "albums", label = "Albums" }` with translated labels. Call it when
+opening your menu, once every plugin has loaded. Every plugin with an entry is
+offered without extra code: its Home or Stream Media tile, else its Music,
+Books, More, settings or Now Playing menu entry.
 
 ### `plugin.set_now_playing_rating_visible(visible)` / `plugin.get_now_playing_rating_visible()`
 

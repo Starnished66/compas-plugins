@@ -90,6 +90,7 @@ These plugins require Plugin API 16 or 17, as declared by each package.
 | Speed & Pitch | Now Playing menu | Sliders for playback speed and pitch, 50% to 200%, for your whole card, with reset. Pitch needs a current player; older ones change speed only. |
 | Wake With Any Key | Always on | With the screen off, any built-in key only wakes it; the press does nothing else. Power, the in-line remote and locked buttons work as before. Needs a current player. |
 | Hide Rating Star | Always on | Hides the rating star in Now Playing, in every layout. Songs can still be rated from the song menu. Needs a current player. |
+| Home Swipe | Settings > Personalize | Swipe right on Home to open the queue, or another page you choose: a Music page, Books, the equalizer, Bluetooth, Wi-Fi or another plugin. Needs a current player. |
 
 Automatic EQ tools preserve later manual changes. If another tool changes EQ,
 automation suspends rather than continually overwriting it; use the plugin's
