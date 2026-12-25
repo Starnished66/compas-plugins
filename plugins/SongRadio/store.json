@@ -1,11 +1,5 @@
 {
   "description": "Song radio from Now Playing: keeps the current song playing and fills Up Next with songs that fit it, topping up as you listen. Works offline from your tags and listening.",
   "category": "Listening",
-  "author": "Starnished66",
-  "files": [
-    {
-      "src": "icon.png",
-      "dest": ".plugins/SongRadio/icon.png"
-    }
-  ]
+  "author": "Starnished66"
 }

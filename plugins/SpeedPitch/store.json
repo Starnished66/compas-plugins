@@ -2,11 +2,5 @@
   "publish": false,
   "description": "Change playback speed and pitch for your music card from the Now Playing menu. Two sliders from 50% to 200% and a reset. Pitch needs a recent player; older ones change speed only. Audiobooks and Podcasts use the same speed setting, so the one changed last applies.",
   "category": "Audio",
-  "author": "Starnished66",
-  "files": [
-    {
-      "src": "icon.png",
-      "dest": ".plugins/SpeedPitch/icon.png"
-    }
-  ]
+  "author": "Starnished66"
 }
